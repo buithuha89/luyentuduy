@@ -59,10 +59,6 @@
         </button>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="switchTab('books')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition hover:opacity-90 cursor-pointer" style="border-color: rgba(180,83,9,0.45); background-color: rgba(180,83,9,0.1); color: #D97706;">
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span>Góc Sách</span>
-          </button>
           <button onclick="startQuiz()" class="px-3.5 py-2 rounded-xl text-white font-semibold text-xs hover:opacity-90 transition shadow-sm cursor-pointer flex items-center gap-1.5" style="background-color: #4F46E5;">
             <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>Đo Tư Duy (3p)</span>
@@ -86,6 +82,69 @@
       <!-- HERO SECTION WITH LUMINOUS INLINE SVG ARTWORK & 15s TEASER -->
       <div class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 relative overflow-hidden space-y-6">
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #4F46E5 0%, transparent 70%);"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-5 relative">
+          <div class="lg:col-span-7 space-y-4 lg:self-end">
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.15] tracking-tight">
+              AI viết báo cáo giúp bạn.<br />
+              <span style="color: var(--link);">Sếp hỏi vặn một câu, bạn trả lời được không?</span>
+            </h1>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              Có AI, ai cũng làm được bản báo cáo đẹp. Người được tin là người <strong class="text-[var(--foreground)]">nhìn ra chỗ sai</strong> trong đó. Thử ngay một tình huống phòng họp, mất 15 giây.
+            </p>
+          </div>
+
+          <!-- INTERACTIVE 15-SECOND REFLEX HOOK: second on mobile, right column on desktop -->
+          <div class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: #E11D48;">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Thử phản xạ 15 giây
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">Bẫy công sở #01</span>
+            </div>
+
+            <p class="text-sm font-medium leading-relaxed">
+              Trong cuộc họp, trưởng nhóm nói: <em>“Tháng này tăng tiền quảng cáo gấp đôi và doanh số tăng 40%. Tháng sau cứ nhân đôi ngân sách tiếp để bứt phá!”</em>
+            </p>
+            <p class="text-xs text-[var(--muted-foreground)]">Phản xạ đầu tiên của bạn là gì?</p>
+
+            <div class="space-y-2">
+              <button onclick="answerHeroTeaser(0)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>A.</strong> Đồng ý. Doanh số tăng 40% là quá rõ rồi, phải làm nhanh.
+              </button>
+              <button onclick="answerHeroTeaser(1)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>B.</strong> Hỏi lại: mỗi đơn hàng tốn bao nhiêu tiền quảng cáo, có còn lãi không?
+              </button>
+              <button onclick="answerHeroTeaser(2)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>C.</strong> Đề nghị cắt quảng cáo để tiết kiệm, giữ tiền cho an toàn.
+              </button>
+            </div>
+
+            <div id="hero-teaser-feedback" class="hidden rounded-xl p-3.5 border border-[var(--border)] bg-[var(--card)] text-xs space-y-2 animate-in">
+              <div id="hero-teaser-verdict" class="font-bold"></div>
+              <p id="hero-teaser-explain" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+              <button onclick="startQuiz()" class="font-bold hover:underline cursor-pointer" style="color: #4F46E5;">
+                Làm tiếp 12 tình huống, xem mình hay mắc bẫy nào →
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4 lg:self-start">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="startQuiz()" class="px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition shadow-md flex items-center justify-center gap-2 cursor-pointer" style="background-color: #4F46E5;">
+                <span>Tìm bẫy tư duy của tôi (3 phút, miễn phí)</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button onclick="switchTab('books')" class="px-5 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-sm hover:bg-[var(--secondary)] transition cursor-pointer">Xem Góc Sách</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> 12 tình huống đi làm</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Không cần đăng nhập</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Có kết quả ngay, chỉ rõ bạn mắc bẫy nào</span>
+            </div>
+          </div>
+        </div>
 
         <!-- HERO VISUAL SHOWCASE BANNER (100% Native Luminous SVG — Zero Broken Images!) -->
         <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0B1026]">
@@ -188,75 +247,9 @@
             <div class="space-y-1">
               <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background-color: rgba(79,70,229,0.9);">
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse-soft"></span>
-                Chuẩn hóa từ OECD · WEF · UNESCO · McKinsey (2025–2026)
+                Tham khảo từ OECD · WEF · UNESCO · McKinsey
               </div>
               <p class="text-xs sm:text-sm text-white/95 font-medium">Lăng kính nhận thức sắc bén giúp bạn làm chủ công nghệ thay vì bị AI dẫn dắt.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
-          <div class="lg:col-span-7 space-y-5">
-            <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight">
-              AI càng thông minh,<br />
-              <span style="color: #4F46E5;">não bạn càng cần một hệ điều hành tư duy sắc bén.</span>
-            </h1>
-
-            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-              Không bỏ qua lý thuyết gốc — chúng tôi trang bị <strong class="text-[var(--foreground)]">nền tảng nhận thức chuẩn khoa học</strong> về 6 năng lực tư duy cốt lõi, sau đó chuyển hóa thành <strong class="text-[var(--foreground)]">phản xạ thực chiến</strong> qua bài tập tình huống và AI phản biện ngược.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <button onclick="startQuiz()" class="px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition shadow-md flex items-center justify-center gap-2 cursor-pointer" style="background-color: #4F46E5;">
-                <span>Làm Bài Test 6 Năng Lực Ngay (Miễn phí)</span>
-                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </button>
-              <button onclick="switchTab('books')" class="px-5 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-sm hover:bg-[var(--secondary)] transition flex items-center justify-center gap-2 cursor-pointer">
-                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#B45309" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                <span>Khám phá Góc Sách & Checklist</span>
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)] pt-1">
-              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> 12 tình huống thực tế (3 phút)</span>
-              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Không cần đăng nhập trước</span>
-              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Vẽ Biểu đồ Radar Lục giác 6 cạnh</span>
-            </div>
-          </div>
-
-          <!-- RIGHT: INTERACTIVE 15-SECOND REFLEX HOOK -->
-          <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: #E11D48;">
-                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                Thử phản xạ 15 giây
-              </span>
-              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">Bẫy công sở #01</span>
-            </div>
-
-            <p class="text-sm font-medium leading-relaxed">
-              Trong cuộc họp, trưởng nhóm nói: <em>“Tháng này tăng tiền quảng cáo gấp đôi và doanh số tăng 40%. Tháng sau cứ nhân đôi ngân sách tiếp để bứt phá!”</em>
-            </p>
-            <p class="text-xs text-[var(--muted-foreground)]">Phản xạ đầu tiên của bạn là gì?</p>
-
-            <div class="space-y-2">
-              <button onclick="answerHeroTeaser(0)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>A.</strong> Đồng ý ngay — có số liệu tăng 40% rõ ràng rồi, cần chớp thời cơ mở rộng.
-              </button>
-              <button onclick="answerHeroTeaser(1)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>B.</strong> Hỏi ngay biên lợi nhuận ròng, chi phí/đơn hàng (CAC) đang tăng hay giảm và yếu tố mùa vụ là gì?
-              </button>
-              <button onclick="answerHeroTeaser(2)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>C.</strong> Đề xuất cắt luôn quảng cáo để tiết kiệm chi phí cho an toàn.
-              </button>
-            </div>
-
-            <div id="hero-teaser-feedback" class="hidden rounded-xl p-3.5 border border-[var(--border)] bg-[var(--card)] text-xs space-y-2 animate-in">
-              <div id="hero-teaser-verdict" class="font-bold"></div>
-              <p id="hero-teaser-explain" class="text-[var(--muted-foreground)] leading-relaxed"></p>
-              <button onclick="startQuiz()" class="font-bold hover:underline cursor-pointer" style="color: #4F46E5;">
-                Đo đầy đủ 6 năng lực tư duy ngay →
-              </button>
             </div>
           </div>
         </div>
@@ -337,7 +330,7 @@
               <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
             </div>
             <h3 class="font-bold text-sm">Nợ Nhận Thức (Cognitive Debt)</h3>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Khoán việc nghĩ cho AI làm mạng lưới thần kinh tư duy độc lập yếu đi (-32% tải nhận thức theo nghiên cứu EEG của MIT).</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Khoán hết việc nghĩ cho AI, ta dễ mất thói quen tự nghĩ. Nghiên cứu nhỏ của MIT Media Lab (54 người) ghi nhận nhóm viết luận bằng ChatGPT có mức kết nối não thấp nhất trong ba nhóm.</p>
           </div>
 
           <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #7C3AED;">
@@ -345,7 +338,7 @@
               <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             </div>
             <h3 class="font-bold text-sm">Tư duy "Đồng phục hóa"</h3>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">BCG (2026) cảnh báo: khi ai cũng hỏi cùng một AI, mọi bản kế hoạch và ý tưởng đều na ná nhau, mất sạch lợi thế cạnh tranh.</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">BCG (2026) cảnh báo: khi ai cũng dùng chung công cụ AI, kết quả dễ na ná nhau và đồng nghiệp ít phản biện nhau hơn.</p>
           </div>
 
           <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #D97706;">
@@ -353,7 +346,7 @@
               <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <h3 class="font-bold text-sm">"Brain Rot" & Quá tải nhiễu</h3>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Video 30 giây bào mòn sức bền tập trung sâu. Não ưu tiên kết luận nhanh theo cảm xúc thay vì kiên nhẫn bóc tách đa chiều.</p>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Lướt video ngắn liên tục khiến ta khó tập trung lâu. Khi quá tải, ta dễ ưu tiên kết luận nhanh theo cảm xúc thay vì kiên nhẫn bóc tách đa chiều.</p>
           </div>
 
           <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #0D9488;">
@@ -372,7 +365,7 @@
           <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Nền tảng bài bản · Thực chiến sắc bén</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Vững nền tảng nhận thức & hệ thống tư duy — sắc phản xạ qua tình huống thật</h2>
           <p class="text-sm text-[var(--muted-foreground)]">
-            Phân loại khoa học dựa trên <strong>Bloom’s Revised Taxonomy</strong>, <strong>OECD/EU AILit 2026</strong>, <strong>WEF Future of Jobs</strong> và <strong>McKinsey DELTAs</strong>. Bấm vào từng thẻ để khám phá định nghĩa, sơ đồ mô hình và bài tập của riêng hệ tư duy đó:
+            Phân loại có tham khảo <strong>Bloom’s Revised Taxonomy</strong>, <strong>OECD/EU AILit 2026</strong>, <strong>WEF Future of Jobs</strong> và <strong>McKinsey DELTAs</strong>. Bấm vào từng thẻ để khám phá định nghĩa, sơ đồ mô hình và bài tập của riêng hệ tư duy đó:
           </p>
         </div>
 
@@ -461,7 +454,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs"><strong style="color:#E11D48;">MIT Media Lab</strong><span class="text-[var(--muted-foreground)]">2025</span></div>
               <h3 class="text-xs font-bold leading-snug group-hover:underline">Your Brain on ChatGPT: Tích tụ "Nợ Nhận Thức"</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Đo EEG cho thấy lệ thuộc LLM làm suy giảm kết nối thần kinh tư duy độc lập.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Đo EEG trên 54 người: nhóm viết luận bằng ChatGPT có mức kết nối não thấp nhất.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">media.mit.edu ↗</span>
           </a>
@@ -469,8 +462,8 @@
           <a href="https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs"><strong style="color:#2563EB;">Microsoft & CMU</strong><span class="text-[var(--muted-foreground)]">CHI 2025</span></div>
-              <h3 class="text-xs font-bold leading-snug group-hover:underline">Càng tin AI, tư duy phản biện càng suy giảm</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Khảo sát 319 nhân sự tri thức trên 936 tác vụ thật tại nơi làm việc.</p>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Càng tin AI, càng ít dùng tư duy phản biện</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Khảo sát 319 người lao động tri thức, với 936 ví dụ dùng AI trong công việc.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">microsoft.com ↗</span>
           </a>
@@ -478,17 +471,17 @@
           <a href="https://www.oecd.org/en/publications/assessing-students-in-an-age-of-ai_880142bc-en/full-report.html" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs"><strong style="color:#0284C7;">OECD Education</strong><span class="text-[var(--muted-foreground)]">12/2026</span></div>
-              <h3 class="text-xs font-bold leading-snug group-hover:underline">Siêu nhận thức & Đánh giá tư duy thời AI</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Lệ thuộc GenAI làm đứt gãy tiến trình tự nhận thức và học hiểu thực chất.</p>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Đánh giá người học trong thời AI</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Cảnh báo bài làm tốt nhờ AI có thể che khuất năng lực thật của người học.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">oecd.org ↗</span>
           </a>
 
           <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
-              <div class="flex justify-between text-xs"><strong style="color:#0D9488;">World Economic Forum</strong><span class="text-[var(--muted-foreground)]">2025–2027</span></div>
-              <h3 class="text-xs font-bold leading-snug group-hover:underline">7/10 DN chọn Tư duy Phân tích là số 1</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Tư duy phân tích, sáng tạo và thích nghi đứng đầu bảng kỹ năng toàn cầu.</p>
+              <div class="flex justify-between text-xs"><strong style="color:#0D9488;">World Economic Forum</strong><span class="text-[var(--muted-foreground)]">2025</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">7/10 DN coi Tư duy Phân tích là thiết yếu</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Tư duy phân tích đứng đầu nhóm kỹ năng cốt lõi mà doanh nghiệp cần.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">weforum.org ↗</span>
           </a>
@@ -506,16 +499,16 @@
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs"><strong style="color:#D97706;">McKinsey & Co.</strong><span class="text-[var(--muted-foreground)]">56 DELTAs</span></div>
               <h3 class="text-xs font-bold leading-snug group-hover:underline">Đặt câu hỏi đúng & Đối diện bất định</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Nhóm năng lực gắn trực tiếp với top thu nhập và sự hài lòng sự nghiệp.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Người thành thạo 56 kỹ năng nền tảng hơn thường có thu nhập và mức hài lòng công việc cao hơn.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">mckinsey.com ↗</span>
           </a>
 
           <a href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
-              <div class="flex justify-between text-xs"><strong style="color:#059669;">UNESCO</strong><span class="text-[var(--muted-foreground)]">01/2026</span></div>
-              <h3 class="text-xs font-bold leading-snug group-hover:underline">Khung năng lực AI lấy con người làm trung tâm</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Nhấn mạnh tư duy phản biện, đạo đức và quyền tự chủ nhận thức.</p>
+              <div class="flex justify-between text-xs"><strong style="color:#059669;">UNESCO</strong><span class="text-[var(--muted-foreground)]">2024</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Khung năng lực AI cho học sinh</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Giúp nhà trường đưa mục tiêu học về AI vào chương trình chính khóa.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">unesco.org ↗</span>
           </a>
@@ -524,7 +517,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs"><strong style="color:#B45309;">APA Psychology</strong><span class="text-[var(--muted-foreground)]">07/2026</span></div>
               <h3 class="text-xs font-bold leading-snug group-hover:underline">AI đang định hình lại cách con người tư duy</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Giải mã cơ chế tâm lý "khoán việc nghĩ" và cách phục hồi tư duy sâu.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Khi nào "khoán việc nghĩ" cho AI làm yếu tư duy phản biện, khi nào thì không.</p>
             </div>
             <span class="text-xs font-medium text-[var(--link)]">apa.org ↗</span>
           </a>
@@ -534,10 +527,10 @@
       <!-- SECTION 5: BOTTOM TEST INVITATION BANNER (Enterprise Positioning) -->
       <div class="rounded-3xl border-2 bg-[var(--card)] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center" style="border-color: rgba(79,70,229,0.45);">
         <div class="md:col-span-7 space-y-3">
-          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(79,70,229,0.12); color: #6366F1;">Chẩn đoán năng lực nhận thức chuẩn 6 chiều</span>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(79,70,229,0.12); color: #6366F1;">Tự đánh giá tư duy theo 6 chiều</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bản đồ tư duy lục giác của bạn đang nghiêng về đâu?</h2>
           <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Giải <strong>12 tình huống thực chiến (3 phút)</strong> phủ đủ 6 trụ cột tư duy cốt lõi để nhận đánh giá tổng quan, phát hiện điểm mù nhận thức và mở lộ trình rèn luyện cá nhân hóa cùng AI Socratic Coach.
+            Giải <strong>12 tình huống thực chiến (3 phút)</strong> phủ đủ 6 trụ cột tư duy cốt lõi để nhận đánh giá tổng quan, phát hiện điểm mù nhận thức và biết nên rèn năng lực nào trước.
           </p>
           <button onclick="startQuiz()" class="mt-1 px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition cursor-pointer shadow-sm" style="background-color: #4F46E5;">
             Bắt đầu Bài Test 12 Tình Huống →
@@ -571,7 +564,7 @@
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Góc Sách Tư Duy Tuyển Chọn & Công Cụ Thực Hành Đi Kèm</h1>
             <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-              Đọc sách hay là nền tảng nhận thức không thể thay thế — nhưng 80% người đọc quên sạch sau 2 tuần. Tại đây, mỗi cuốn sách chính hãng đều đi kèm <strong>Review bóc tách thực tế VN</strong> và <strong>Bộ Checklist Hành Vi 7 Ngày</strong> để biến tri thức thành phản xạ thật.
+              Đọc sách hay là nền tảng nhận thức không thể thay thế — nhưng đọc xong mà không áp dụng thì rất dễ quên. Tại đây, mỗi cuốn sách chính hãng đều đi kèm <strong>Review bóc tách thực tế VN</strong> và <strong>Bộ Checklist Hành Vi 7 Ngày</strong> để biến tri thức thành phản xạ thật.
             </p>
           </div>
 
@@ -682,9 +675,6 @@
           <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
             ← Câu trước
           </button>
-          <button onclick="quickFillDemo()" class="text-xs text-[var(--muted-foreground)] hover:underline cursor-pointer" style="color: #4F46E5;">
-            Điền nhanh mẫu thử để xem kết quả →
-          </button>
         </div>
       </div>
     </section>
@@ -735,29 +725,6 @@
       <div class="space-y-4">
         <h3 class="text-xl font-bold">Bóc tách các bẫy tư duy bạn vừa dính & Mô hình sửa lỗi</h3>
         <div id="rp-autopsy-list" class="space-y-3"></div>
-      </div>
-
-      <!-- AI Socratic Coach -->
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider" style="color: #0284C7;">Đi kèm Báo cáo Chẩn đoán</span>
-            <h3 class="text-lg font-bold mt-0.5">AI Socratic Coach — Hỏi vặn ngược để tự vỡ ra</h3>
-          </div>
-          <span id="coach-turns-badge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)]">Còn 2/2 lượt thử</span>
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button onclick="useCoachPrompt('Tôi muốn nghỉ việc văn phòng để ra kinh doanh riêng nhưng sợ thất bại.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Muốn nghỉ việc ra làm riêng</button>
-          <button onclick="useCoachPrompt('Doanh số sản phẩm giảm 2 tháng nay, tôi định giảm giá 25% để kéo khách.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Doanh số giảm, định giảm giá 25%</button>
-          <button onclick="useCoachPrompt('Tôi dùng AI nhiều nhưng thấy đầu óc bị bí ý tưởng độc lập.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Dùng AI nhiều thấy bí ý tưởng</button>
-        </div>
-        <div id="coach-chat-log" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3 text-xs min-h-[100px]">
-          <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">AI Socratic Coach:</strong> Chọn 1 tình huống trên hoặc nhập quyết định bạn đang phân vân — mình sẽ không giải hộ mà chỉ đặt câu hỏi soi đúng điểm mù của bạn.</div>
-        </div>
-        <div class="flex gap-2">
-          <input id="coach-input" type="text" placeholder="Nhập ngắn tình huống bạn đang phân vân..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm focus:outline-none focus:border-[#0284C7]" onkeydown="if(event.key==='Enter') sendCoachMessage()" />
-          <button onclick="sendCoachMessage()" class="px-4 py-2.5 rounded-xl text-white font-semibold text-xs sm:text-sm hover:opacity-90 cursor-pointer shrink-0" style="background-color: #0284C7;">Hỏi vặn tôi →</button>
-        </div>
       </div>
 
     </section>
@@ -821,7 +788,7 @@
             desc: 'Năng lực bóc tách một vấn đề phức tạp thành các cấu phần nhỏ hơn, không trùng lặp và không bỏ sót (MECE), nhận diện mối liên hệ giữa dữ kiện để tìm ra bản chất.'
           }
         ],
-        whyNow: 'Trong thời AI, người có Tư duy Logic & Phân tích biết chia nhỏ bài toán trước khi viết prompt, nhận ra ngay chỗ AI suy luận "nhảy cóc" và trình bày báo cáo sắc gọn gấp 3 lần.',
+        whyNow: 'Trong thời AI, người có Tư duy Logic & Phân tích biết chia nhỏ bài toán trước khi viết prompt, nhận ra ngay chỗ AI suy luận "nhảy cóc" và trình bày báo cáo sắc gọn hơn.',
         models: ['Nguyên tắc MECE (Không trùng, không sót)', 'Cây vấn đề (Issue Tree)', 'Tam đoạn luận & Suy diễn – Quy nạp', 'Nguyên lý Kim tự tháp (Minto Pyramid)'],
         pitfalls: ['Đánh đồng Tương quan (Correlation) với Nhân quả (Causation)', 'Liệt kê dài dòng nhưng trùng lặp ý và thiếu dữ kiện trọng tâm', 'Nhầm giữa Sự thật (Fact) và Diễn giải cá nhân (Opinion)'],
         challenge: 'Thử thách 7 Ngày: Cấu Trúc Hóa & Phân Tích Sắc Bén',
@@ -984,7 +951,7 @@
         short: 'Sáng tạo',
         color: '#D97706',
         colorNote: 'Hổ Phách Ấm (Warm Amber) — Khơi nguồn năng lượng tích cực, kích thích liên tưởng mở và phá khung lối mòn.',
-        source: 'Bloom’s Top Level (Creating) · J.P. Guilford (Divergent Thinking) · Stanford d.school / IDEO · UNESCO Human-Centric Mindset (2026)',
+        source: 'Bloom’s Top Level (Creating) · J.P. Guilford (Divergent Thinking) · Stanford d.school / IDEO · UNESCO Human-Centric Mindset (2024)',
         definitions: [
           {
             term: 'Tư duy Sáng tạo (Creative Thinking)',
@@ -1323,7 +1290,6 @@
     let bookFilter = 'all';
     let currentQ = 0;
     let answers = new Array(QUESTIONS.length).fill(null);
-    let coachTurnsLeft = 2;
 
     function renderTabBar() {
       const bar = document.getElementById('main-tab-bar');
@@ -1473,7 +1439,7 @@
           <div class="grid grid-cols-1 ${p.definitions.length > 1 ? 'md:grid-cols-2' : ''} gap-4">
             ${p.definitions.map(d => `
               <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color: ${p.color};">
-                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${p.color};">Định nghĩa chuẩn học thuật</span>
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${p.color};">Định nghĩa</span>
                 <h2 class="text-base font-extrabold">${d.term}</h2>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
               </div>
@@ -1695,17 +1661,17 @@
       const e = document.getElementById('hero-teaser-explain');
       fb.classList.remove('hidden');
       if (idx === 1) {
-        v.textContent = '🎯 Rất sắc! Bạn đã né được bẫy Tương quan ≠ Nhân quả.';
+        v.textContent = '🎯 Chuẩn! Con số 40% không đánh lừa được bạn.';
         v.style.color = '#10B981';
-        e.textContent = 'Chỉ ~29% người đi làm hỏi ngay về biên lợi nhuận & CAC trước khi nhân đôi ngân sách. Thử đo đủ 6 năng lực tư duy xem bạn có bị hổng mảng nào khác không!';
+        e.textContent = 'Quảng cáo tăng gấp đôi mà doanh số chỉ tăng 40%, tức mỗi đồng quảng cáo đang mang về ít hơn trước. Bạn đã hỏi đúng chỗ.';
       } else if (idx === 0) {
-        v.textContent = '⚠️ Bạn vừa dính bẫy "Tương quan ≠ Nhân quả" (71% dân văn phòng hay mắc)!';
+        v.textContent = '⚠️ Khoan! Con số 40% vừa đánh lừa bạn.';
         v.style.color = '#E11D48';
-        e.textContent = 'Chi phí quảng cáo tăng 100% nhưng doanh số chỉ tăng 40% nghĩa là hiệu suất trên mỗi đồng chi ra đang GIẢM mạnh — nhân đôi tiếp có thể lỗ biên lãi.';
+        e.textContent = 'Quảng cáo tăng gấp đôi mà doanh số chỉ tăng 40%, tức mỗi đồng quảng cáo đang mang về ít hơn trước. Nhân đôi tiếp có thể lỗ.';
       } else {
-        v.textContent = '⚠️ Phản xạ phòng thủ cảm tính — dễ bỏ lỡ điểm tối ưu!';
+        v.textContent = '⚠️ Hơi vội. Cắt hết cũng là đoán mò.';
         v.style.color = '#D97706';
-        e.textContent = 'Phản biện không phải là phủ định mọi thứ. Người tư duy phân tích sẽ đo CAC và biên lợi nhuận trước khi quyết định tăng hay giảm.';
+        e.textContent = 'Doanh số vẫn đang tăng. Cần biết mỗi đơn hàng còn lãi không, rồi mới quyết tăng, giữ hay giảm quảng cáo.';
       }
     }
 
@@ -1764,13 +1730,6 @@
       if (currentQ > 0) { currentQ--; renderQuestion(); }
     }
 
-    function ensureDemoAnswers() {
-      const preset = [1, 0, 1, 1, 0, 0, 0, 1, 1, 2, 0, 2];
-      for (let i = 0; i < QUESTIONS.length; i++) if (answers[i] === null) answers[i] = preset[i];
-    }
-
-    function quickFillDemo() { ensureDemoAnswers(); runAnalyzing(); }
-
     function runAnalyzing() {
       hideAllSections();
       applyThemeIdentity('#4F46E5');
@@ -1815,7 +1774,7 @@
       const weakest = PILLAR_DATA[sorted[0]];
       const strongest = PILLAR_DATA[sorted[sorted.length - 1]];
 
-      let archetype = total >= 85 ? 'Bộ Não Đa Chiều Sắc Bén (Top 10%)'
+      let archetype = total >= 85 ? 'Bộ Não Đa Chiều Sắc Bén'
         : total >= 62 ? 'Người Thực Chiến Giàu Tiềm Năng — Lệch Nhịp Hệ Thống'
         : 'Người Phản Xạ Nhanh — Dễ Dính Bẫy Nhận Thức';
       let summary = `Thế mạnh nổi bật nhất của bạn là ${strongest.name} (${pctScores[strongest.id]}/100), nhưng điểm nghẽn lớn nhất hiện tại nằm ở ${weakest.name} (${pctScores[weakest.id]}/100).`;
@@ -1873,39 +1832,8 @@
     }
 
     // =========================================================
-    // 10. AI COACH, SUB PLAN & UNIVERSAL MODAL
+    // 10. UNIVERSAL MODAL
     // =========================================================
-    function useCoachPrompt(txt) {
-      document.getElementById('coach-input').value = txt;
-      sendCoachMessage();
-    }
-
-    function sendCoachMessage() {
-      const inp = document.getElementById('coach-input');
-      const msg = inp.value.trim();
-      if (!msg) return;
-      const log = document.getElementById('coach-chat-log');
-      if (coachTurnsLeft <= 0) {
-        log.innerHTML += `<div class="p-3 rounded-lg border text-xs" style="border-color:#4F46E5; background-color:rgba(79,70,229,0.08);">🔒 Đã hết 2/2 lượt thử đi kèm báo cáo.</div>`;
-        return;
-      }
-      log.innerHTML += `<div class="p-3 rounded-lg bg-[var(--secondary)]"><strong>Bạn:</strong> ${msg.replace(/</g, '&lt;')}</div>`;
-      inp.value = '';
-      coachTurnsLeft--;
-      document.getElementById('coach-turns-badge').textContent = `Còn ${coachTurnsLeft}/2 lượt thử`;
-
-      const l = msg.toLowerCase();
-      let r = l.includes('nghỉ việc') || l.includes('kinh doanh')
-        ? 'Hãy soi qua <strong>Tư duy Xác suất & Nghịch đảo</strong>:<br/>1. Nếu 6 tháng đầu doanh thu bằng 0đ, quỹ dự phòng của bạn chịu được bao lâu?<br/>2. Có cách nào kiểm chứng khách trả tiền ngay khi vẫn đi làm thay vì đặt cược 100% không?'
-        : l.includes('giảm giá') || l.includes('doanh số')
-        ? 'Soi bằng <strong>Tư duy Hệ thống & Bậc 2</strong>:<br/>1. Doanh số giảm là do ít khách biết, tỷ lệ chốt giảm hay khách cũ không quay lại?<br/>2. Nếu bạn giảm 25% và đối thủ cũng giảm 25% ngày mai, ai sẽ sống sót?'
-        : 'Theo khung <strong>Siêu nhận thức & Phản biện</strong>:<br/>1. Giả định ngầm nào trong tình huống này bạn đang tin là hiển nhiên nhưng chưa có dữ kiện kiểm chứng?<br/>2. Nếu quyết định này sai sau 3 tháng nữa, nguyên nhân lớn nhất sẽ là gì?';
-
-      setTimeout(() => {
-        log.innerHTML += `<div class="p-3 rounded-lg border bg-[var(--card)] leading-relaxed animate-in" style="border-color:rgba(2,132,199,0.35);"><strong style="color:#0284C7;">AI Socratic Coach:</strong> ${r}</div>`;
-      }, 300);
-    }
-
     function showModal(eyebrow, title, bodyHtml, accent = '#4F46E5') {
       const eb = document.getElementById('modal-eyebrow');
       eb.textContent = eyebrow;
