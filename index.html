@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuyenTuDuy.com — Hệ Sinh Thái Rèn Tư Duy Sắc Bén Thời AI</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #09090b;
+      --foreground: #fafafa;
+      --card: #131316;
+      --secondary: #1f1f23;
+      --sidebar: #09090b;
+      --border: #27272a;
+      --muted-foreground: #a1a1aa;
+      --link: #818cf8;
+    }
+    .blur-locked {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft { animation: pulseSoft 1.8s ease-in-out infinite; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- TOP HEADER + COLOR-CODED TAB BAR MENU -->
+  <header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--sidebar)]/95 backdrop-blur">
+    <!-- Dynamic Sheet Identity Accent Stripe -->
+    <div id="top-accent-stripe" class="h-1 w-full transition-colors duration-300" style="background-color: #4F46E5;"></div>
+
+    <div class="max-w-6xl mx-auto px-4">
+      <!-- Brand & Clean Enterprise Action Row -->
+      <div class="py-2.5 flex items-center justify-between gap-3 border-b border-[var(--border)]/60">
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left cursor-pointer group min-w-0">
+          <div id="brand-logo-box" class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-extrabold text-xs shadow-sm transition-colors duration-300 shrink-0" style="background-color: #4F46E5;">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm tracking-tight leading-none">LuyenTuDuy<span id="brand-dot" style="color:#4F46E5;">.com</span></div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">Nền tảng nhận thức & Rèn tư duy sắc bén</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="switchTab('books')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition hover:opacity-90 cursor-pointer" style="border-color: rgba(180,83,9,0.45); background-color: rgba(180,83,9,0.1); color: #D97706;">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Góc Sách</span>
+          </button>
+          <button onclick="startQuiz()" class="px-3.5 py-2 rounded-xl text-white font-semibold text-xs hover:opacity-90 transition shadow-sm cursor-pointer flex items-center gap-1.5" style="background-color: #4F46E5;">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Đo Tư Duy (3p)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB BAR MENU: Trang chủ + 6 Nhóm Năng lực Tư duy + Góc Sách (luôn hiển thị đủ) -->
+      <nav id="main-tab-bar" class="flex flex-wrap items-center gap-1 py-2 text-xs" aria-label="Menu năng lực tư duy"></nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 min-w-0">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: TRANG CHỦ (HOME) + FUNNEL                          -->
+    <!-- ========================================================= -->
+    <section id="tab-home" class="space-y-12 animate-in">
+
+      <!-- HERO SECTION WITH LUMINOUS INLINE SVG ARTWORK & 15s TEASER -->
+      <div class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 relative overflow-hidden space-y-6">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #4F46E5 0%, transparent 70%);"></div>
+
+        <!-- HERO VISUAL SHOWCASE BANNER (100% Native Luminous SVG — Zero Broken Images!) -->
+        <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0B1026]">
+          <svg viewBox="0 0 1120 340" class="w-full h-44 sm:h-56 lg:h-64 block" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh họa hệ điều hành tư duy sắc bén thời AI">
+            <defs>
+              <radialGradient id="heroBg" cx="50%" cy="48%" r="65%">
+                <stop offset="0%" stop-color="#1E2759"/>
+                <stop offset="55%" stop-color="#111738"/>
+                <stop offset="100%" stop-color="#080C1F"/>
+              </radialGradient>
+              <linearGradient id="beamRight1" x1="0%" y1="50%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.7"/>
+                <stop offset="50%" stop-color="#818CF8" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamRight2" x1="0%" y1="50%" x2="100%" y2="75%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65"/>
+                <stop offset="55%" stop-color="#A78BFA" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamLeft" x1="100%" y1="50%" x2="0%" y2="65%">
+                <stop offset="0%" stop-color="#818CF8" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="prismFace1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.22"/>
+              </linearGradient>
+              <linearGradient id="prismFace2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.32"/>
+              </linearGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+                <stop offset="40%" stop-color="#60A5FA" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="1120" height="340" fill="url(#heroBg)"/>
+
+            <!-- Subtle Circuit Lines -->
+            <g stroke="#6366F1" stroke-opacity="0.25" stroke-width="1.2" fill="none">
+              <path d="M120 85 H310 L355 120 H445"/>
+              <path d="M80 185 H260 L300 155 H430"/>
+              <path d="M160 260 H340 L390 215 H465"/>
+              <path d="M675 115 H790 L835 80 H990"/>
+              <path d="M685 180 H825 L865 215 H1030"/>
+              <path d="M655 240 H760 L810 275 H940"/>
+            </g>
+            <g fill="#93C5FD" opacity="0.65">
+              <circle cx="120" cy="85" r="3"/><circle cx="80" cy="185" r="3"/><circle cx="160" cy="260" r="3"/>
+              <circle cx="990" cy="80" r="3.5"/><circle cx="1030" cy="215" r="3.5"/><circle cx="940" cy="275" r="3"/>
+            </g>
+
+            <!-- Refracted Light Beams -->
+            <polygon points="565,155 1120,10 1120,115 585,172" fill="url(#beamRight1)"/>
+            <polygon points="575,168 1120,145 1120,255 565,186" fill="url(#beamRight2)"/>
+            <polygon points="510,165 0,210 0,310 520,192" fill="url(#beamLeft)"/>
+
+            <!-- Glowing Core Aura -->
+            <circle cx="560" cy="162" r="115" fill="url(#coreGlow)"/>
+
+            <!-- Faceted Crystalline Mind Prism (Geometric Head + Inner Crystal) -->
+            <g stroke="#BAE6FD" stroke-width="1.35" stroke-linejoin="round">
+              <!-- Outer faceted head geometry -->
+              <polygon points="545,42 615,58 648,105 585,112 522,82" fill="url(#prismFace1)"/>
+              <polygon points="545,42 522,82 465,112 492,62" fill="url(#prismFace2)"/>
+              <polygon points="465,112 522,82 540,152 462,165" fill="url(#prismFace1)"/>
+              <polygon points="522,82 585,112 595,165 540,152" fill="url(#prismFace2)"/>
+              <polygon points="585,112 648,105 662,158 644,174 595,165" fill="url(#prismFace1)"/>
+              <!-- Nose / Jaw profile facets -->
+              <polygon points="644,174 662,158 674,196 654,205 636,225 595,165" fill="url(#prismFace2)"/>
+              <polygon points="595,165 636,225 628,256 575,248 540,152" fill="url(#prismFace1)"/>
+              <polygon points="462,165 540,152 575,248 515,242 478,208" fill="url(#prismFace2)"/>
+              <!-- Neck prism -->
+              <polygon points="515,242 575,248 564,302 512,286" fill="url(#prismFace1)"/>
+              <polygon points="575,248 612,254 585,294 564,302" fill="url(#prismFace2)"/>
+              <!-- Central Luminous Crystal Diamond -->
+              <polygon points="562,102 606,158 562,216 518,158" fill="#E0F2FE" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="1.8"/>
+              <polygon points="562,102 584,158 562,216" fill="#60A5FA" fill-opacity="0.45" stroke="#E0F2FE" stroke-width="1.2"/>
+            </g>
+
+            <!-- Floating Clarity Nodes on Right -->
+            <g>
+              <circle cx="775" cy="96" r="14" fill="#2563EB" fill-opacity="0.35" stroke="#93C5FD" stroke-width="1.5"/>
+              <circle cx="882" cy="148" r="18" fill="#0D9488" fill-opacity="0.35" stroke="#5EEAD4" stroke-width="1.5"/>
+              <circle cx="805" cy="212" r="13" fill="#7C3AED" fill-opacity="0.35" stroke="#DDD6FE" stroke-width="1.5"/>
+              <circle cx="962" cy="112" r="11" fill="#D97706" fill-opacity="0.4" stroke="#FDE68A" stroke-width="1.4"/>
+            </g>
+
+            <!-- Bottom gradient scrim for caption readability -->
+            <linearGradient id="scrimHero" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#080C1F" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#080C1F" stop-opacity="0.82"/>
+            </linearGradient>
+            <rect x="0" y="210" width="1120" height="130" fill="url(#scrimHero)"/>
+          </svg>
+          <div class="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background-color: rgba(79,70,229,0.9);">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse-soft"></span>
+                Chuẩn hóa từ OECD · WEF · UNESCO · McKinsey (2025–2026)
+              </div>
+              <p class="text-xs sm:text-sm text-white/95 font-medium">Lăng kính nhận thức sắc bén giúp bạn làm chủ công nghệ thay vì bị AI dẫn dắt.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
+          <div class="lg:col-span-7 space-y-5">
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight">
+              AI càng thông minh,<br />
+              <span style="color: #4F46E5;">não bạn càng cần một hệ điều hành tư duy sắc bén.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              Không bỏ qua lý thuyết gốc — chúng tôi trang bị <strong class="text-[var(--foreground)]">nền tảng nhận thức chuẩn khoa học</strong> về 6 năng lực tư duy cốt lõi, sau đó chuyển hóa thành <strong class="text-[var(--foreground)]">phản xạ thực chiến</strong> qua bài tập tình huống và AI phản biện ngược.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button onclick="startQuiz()" class="px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition shadow-md flex items-center justify-center gap-2 cursor-pointer" style="background-color: #4F46E5;">
+                <span>Làm Bài Test 6 Năng Lực Ngay (Miễn phí)</span>
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button onclick="switchTab('books')" class="px-5 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-sm hover:bg-[var(--secondary)] transition flex items-center justify-center gap-2 cursor-pointer">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#B45309" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Khám phá Góc Sách & Checklist</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)] pt-1">
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> 12 tình huống thực tế (3 phút)</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Không cần đăng nhập trước</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Vẽ Biểu đồ Radar Lục giác 6 cạnh</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE 15-SECOND REFLEX HOOK -->
+          <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style="color: #E11D48;">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Thử phản xạ 15 giây
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">Bẫy công sở #01</span>
+            </div>
+
+            <p class="text-sm font-medium leading-relaxed">
+              Trong cuộc họp, trưởng nhóm nói: <em>“Tháng này tăng tiền quảng cáo gấp đôi và doanh số tăng 40%. Tháng sau cứ nhân đôi ngân sách tiếp để bứt phá!”</em>
+            </p>
+            <p class="text-xs text-[var(--muted-foreground)]">Phản xạ đầu tiên của bạn là gì?</p>
+
+            <div class="space-y-2">
+              <button onclick="answerHeroTeaser(0)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>A.</strong> Đồng ý ngay — có số liệu tăng 40% rõ ràng rồi, cần chớp thời cơ mở rộng.
+              </button>
+              <button onclick="answerHeroTeaser(1)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>B.</strong> Hỏi ngay biên lợi nhuận ròng, chi phí/đơn hàng (CAC) đang tăng hay giảm và yếu tố mùa vụ là gì?
+              </button>
+              <button onclick="answerHeroTeaser(2)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
+                <strong>C.</strong> Đề xuất cắt luôn quảng cáo để tiết kiệm chi phí cho an toàn.
+              </button>
+            </div>
+
+            <div id="hero-teaser-feedback" class="hidden rounded-xl p-3.5 border border-[var(--border)] bg-[var(--card)] text-xs space-y-2 animate-in">
+              <div id="hero-teaser-verdict" class="font-bold"></div>
+              <p id="hero-teaser-explain" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+              <button onclick="startQuiz()" class="font-bold hover:underline cursor-pointer" style="color: #4F46E5;">
+                Đo đầy đủ 6 năng lực tư duy ngay →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: 4 PAIN POINTS THỜI AI + EDITORIAL TRANSFORMATION VISUAL -->
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Pain Point & Insight Thời Đại AI (2025–2026)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">4 "điểm mù nhận thức" đang khiến người giỏi cũng tụt lại</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Chúng ta không thiếu câu trả lời từ AI — chúng ta đang thiếu bộ lọc tư duy để biến dòng nhiễu thông tin hỗn loạn thành cấu trúc mạch lạc và quyết định đúng đắn.</p>
+          </div>
+          <!-- Native SVG: Chaos -> Crystal Prism Filter -> Isometric Order -->
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0A1024] relative">
+            <svg viewBox="0 0 600 220" class="w-full h-44 sm:h-52 block" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Từ nhiễu thông tin tới trật tự tư duy qua lăng kính nhận thức">
+              <defs>
+                <linearGradient id="painBg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#190E23"/>
+                  <stop offset="50%" stop-color="#0E1730"/>
+                  <stop offset="100%" stop-color="#091C26"/>
+                </linearGradient>
+                <linearGradient id="diamondGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.8"/>
+                  <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.6"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="220" fill="url(#painBg)"/>
+              <!-- Left Chaos Vortex & Shards -->
+              <g fill="none" stroke="#F43F5E" stroke-opacity="0.45" stroke-width="1.4">
+                <ellipse cx="120" cy="110" rx="85" ry="52" transform="rotate(-18 120 110)" stroke-dasharray="6,6"/>
+                <ellipse cx="125" cy="110" rx="58" ry="34" transform="rotate(22 125 110)" stroke="#A855F7" stroke-opacity="0.5"/>
+              </g>
+              <g opacity="0.85">
+                <polygon points="48,66 72,54 66,82" fill="#F43F5E" fill-opacity="0.65"/>
+                <polygon points="94,148 118,136 108,166" fill="#FB7185" fill-opacity="0.55"/>
+                <polygon points="150,52 174,64 156,78" fill="#A855F7" fill-opacity="0.6"/>
+                <polygon points="178,132 204,122 195,150" fill="#F59E0B" fill-opacity="0.6"/>
+                <polygon points="62,118 88,108 82,130" fill="#6366F1" fill-opacity="0.55"/>
+                <polygon points="196,86 226,95 208,112" fill="#E11D48" fill-opacity="0.5"/>
+              </g>
+              <!-- Center Luminous Filter Prism -->
+              <polygon points="296,22 338,110 296,198 254,110" fill="url(#diamondGrad)" stroke="#E0F2FE" stroke-width="1.8"/>
+              <polygon points="296,22 316,110 296,198 276,110" fill="#FFFFFF" fill-opacity="0.22" stroke="#BAE6FD" stroke-width="1"/>
+              <line x1="254" y1="110" x2="338" y2="110" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2"/>
+              <!-- Right Structured Isometric Order -->
+              <g stroke="#2DD4BF" stroke-width="1.4" fill="none">
+                <path d="M338 92 H410 L432 62 H472"/>
+                <path d="M338 110 H488"/>
+                <path d="M338 128 H410 L432 158 H472"/>
+              </g>
+              <!-- Neat Isometric Cubes -->
+              <g stroke-width="1.3">
+                <polygon points="495,38 525,52 495,66 465,52" fill="#0D9488" fill-opacity="0.5" stroke="#5EEAD4"/>
+                <polygon points="465,52 495,66 495,90 465,76" fill="#0F766E" fill-opacity="0.55" stroke="#5EEAD4"/>
+                <polygon points="525,52 495,66 495,90 525,76" fill="#14B8A6" fill-opacity="0.45" stroke="#5EEAD4"/>
+
+                <polygon points="522,88 552,102 522,116 492,102" fill="#4F46E5" fill-opacity="0.55" stroke="#A5B4FC"/>
+                <polygon points="492,102 522,116 522,140 492,126" fill="#3730A3" fill-opacity="0.6" stroke="#A5B4FC"/>
+                <polygon points="552,102 522,116 522,140 552,126" fill="#6366F1" fill-opacity="0.5" stroke="#A5B4FC"/>
+
+                <polygon points="495,138 525,152 495,166 465,152" fill="#0284C7" fill-opacity="0.5" stroke="#7DD3FC"/>
+                <polygon points="465,152 495,166 495,190 465,176" fill="#0369A1" fill-opacity="0.55" stroke="#7DD3FC"/>
+                <polygon points="525,152 495,166 495,190 525,176" fill="#38BDF8" fill-opacity="0.45" stroke="#7DD3FC"/>
+              </g>
+            </svg>
+            <div class="absolute bottom-2.5 left-3 right-3 flex justify-between text-xs font-semibold text-white/95">
+              <span class="px-2 py-0.5 rounded bg-black/60">Nhiễu thông tin & AI rác</span>
+              <span class="px-2 py-0.5 rounded bg-black/60">Cấu trúc tư duy sắc bén</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #E11D48;">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: rgba(225,29,72,0.12); color: #E11D48;">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+            </div>
+            <h3 class="font-bold text-sm">Nợ Nhận Thức (Cognitive Debt)</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Khoán việc nghĩ cho AI làm mạng lưới thần kinh tư duy độc lập yếu đi (-32% tải nhận thức theo nghiên cứu EEG của MIT).</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #7C3AED;">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: rgba(124,58,237,0.12); color: #7C3AED;">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="font-bold text-sm">Tư duy "Đồng phục hóa"</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">BCG (2026) cảnh báo: khi ai cũng hỏi cùng một AI, mọi bản kế hoạch và ý tưởng đều na ná nhau, mất sạch lợi thế cạnh tranh.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #D97706;">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: rgba(217,119,6,0.12); color: #D97706;">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="font-bold text-sm">"Brain Rot" & Quá tải nhiễu</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Video 30 giây bào mòn sức bền tập trung sâu. Não ưu tiên kết luận nhanh theo cảm xúc thay vì kiên nhẫn bóc tách đa chiều.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 border-t-4" style="border-top-color: #0D9488;">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background-color: rgba(13,148,136,0.12); color: #0D9488;">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </div>
+            <h3 class="font-bold text-sm">Tư duy "Chữa cháy" ngắn hạn</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Thấy triệu chứng đâu sửa đó mà không nhìn ra vòng lặp nhân quả, độ trễ hệ thống và tác dụng phụ ở nước cờ bậc 2.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: 6 TRỤ CỘT NĂNG LỰC + 6 CRYSTAL GALLERY BANNER -->
+      <div class="space-y-5">
+        <div class="max-w-3xl space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Nền tảng bài bản · Thực chiến sắc bén</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Vững nền tảng nhận thức & hệ thống tư duy — sắc phản xạ qua tình huống thật</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Phân loại khoa học dựa trên <strong>Bloom’s Revised Taxonomy</strong>, <strong>OECD/EU AILit 2026</strong>, <strong>WEF Future of Jobs</strong> và <strong>McKinsey DELTAs</strong>. Bấm vào từng thẻ để khám phá định nghĩa, sơ đồ mô hình và bài tập của riêng hệ tư duy đó:
+          </p>
+        </div>
+
+        <!-- 6 Glass Crystal Emblems Gallery Banner (100% Native Crisp SVG) -->
+        <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0E1324] relative">
+          <svg viewBox="0 0 1080 220" class="w-full h-36 sm:h-48 block" preserveAspectRatio="xMidYMid slice" role="img" aria-label="6 biểu tượng pha lê đại diện cho 6 năng lực tư duy cốt lõi">
+            <defs>
+              <linearGradient id="galBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14192E"/>
+                <stop offset="72%" stop-color="#1A2038"/>
+                <stop offset="100%" stop-color="#0D1120"/>
+              </linearGradient>
+            </defs>
+            <rect width="1080" height="220" fill="url(#galBg)"/>
+            <line x1="0" y1="168" x2="1080" y2="168" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+            <!-- 1. Cobalt Cube (Logic) -->
+            <g transform="translate(95, 92)">
+              <ellipse cx="0" cy="72" rx="44" ry="9" fill="#2563EB" fill-opacity="0.28"/>
+              <polygon points="0,-48 44,-24 0,0 -44,-24" fill="#60A5FA" fill-opacity="0.55" stroke="#BFDBFE" stroke-width="1.6"/>
+              <polygon points="-44,-24 0,0 0,48 -44,24" fill="#2563EB" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1.5"/>
+              <polygon points="44,-24 0,0 0,48 44,24" fill="#1D4ED8" fill-opacity="0.82" stroke="#93C5FD" stroke-width="1.5"/>
+            </g>
+
+            <!-- 2. Crimson Magnifying Lens (Critical) -->
+            <g transform="translate(272, 92)">
+              <ellipse cx="0" cy="72" rx="44" ry="9" fill="#E11D48" fill-opacity="0.28"/>
+              <line x1="20" y1="18" x2="48" y2="52" stroke="#FB7185" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-4" cy="-8" r="36" fill="#E11D48" fill-opacity="0.32" stroke="#FDA4AF" stroke-width="5"/>
+              <path d="M-22,-22 A24,24 0 0,1 6,-28" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- 3. Emerald Teal Interlocking Rings (Systems) -->
+            <g transform="translate(450, 92)">
+              <ellipse cx="0" cy="72" rx="46" ry="9" fill="#0D9488" fill-opacity="0.3"/>
+              <ellipse cx="0" cy="0" rx="46" ry="22" transform="rotate(-32)" fill="none" stroke="#2DD4BF" stroke-width="8" stroke-opacity="0.82"/>
+              <ellipse cx="0" cy="0" rx="46" ry="22" transform="rotate(32)" fill="none" stroke="#0D9488" stroke-width="8" stroke-opacity="0.9"/>
+              <ellipse cx="0" cy="0" rx="46" ry="22" transform="rotate(32)" fill="none" stroke="#99F6E4" stroke-width="1.5"/>
+            </g>
+
+            <!-- 4. Royal Violet Chess Knight (Strategic) -->
+            <g transform="translate(630, 92)">
+              <ellipse cx="0" cy="72" rx="44" ry="9" fill="#7C3AED" fill-opacity="0.3"/>
+              <path d="M-24,46 H26 L20,32 C16,14 26,-16 14,-38 L6,-48 L-2,-38 C-16,-32 -28,-16 -26,-4 L-12,-2 L-22,12 C-24,22 -16,28 -20,34 Z" fill="#7C3AED" fill-opacity="0.72" stroke="#DDD6FE" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="-28" y="44" width="58" height="10" rx="4" fill="#8B5CF6" stroke="#EDE9FE" stroke-width="1.4"/>
+            </g>
+
+            <!-- 5. Warm Amber Starburst Sphere (Creative) -->
+            <g transform="translate(808, 92)">
+              <ellipse cx="0" cy="72" rx="44" ry="9" fill="#D97706" fill-opacity="0.32"/>
+              <circle cx="0" cy="0" r="42" fill="#D97706" fill-opacity="0.32" stroke="#FCD34D" stroke-width="2"/>
+              <polygon points="0,-32 6,-6 32,0 6,6 0,32 -6,6 -32,0 -6,-6" fill="#FEF3C7"/>
+              <circle cx="0" cy="0" r="10" fill="#FFFFFF"/>
+            </g>
+
+            <!-- 6. Sky Cyan Observatory Eye (Metacognition) -->
+            <g transform="translate(985, 92)">
+              <ellipse cx="0" cy="72" rx="46" ry="9" fill="#0284C7" fill-opacity="0.32"/>
+              <circle cx="0" cy="0" r="42" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-opacity="0.75"/>
+              <path d="M-48,0 Q0,-36 48,0 Q0,36 -48,0 Z" fill="#0284C7" fill-opacity="0.35" stroke="#BAE6FD" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="15" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2"/>
+              <circle cx="5" cy="-5" r="4.5" fill="#FFFFFF"/>
+            </g>
+          </svg>
+          <div class="px-4 py-2.5 bg-[#0A0E1C] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/90 font-semibold">
+            <span>6 lăng kính tư duy · 6 sắc thái tâm lý nhận diện riêng biệt</span>
+            <span class="text-white/65">Chọn 1 năng lực bên dưới để đi sâu ↓</span>
+          </div>
+        </div>
+
+        <div id="home-pillars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- SECTION 4: NGHIÊN CỨU QUỐC TẾ ĐÁNG TIN CẬY (8 NGUỒN GỐC) -->
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Thư viện dẫn chứng quốc tế</span>
+            <h2 class="text-2xl font-extrabold tracking-tight">Các tổ chức hàng đầu thế giới đang nói gì?</h2>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)]">Link gốc mở sang tab mới ↗</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href="https://www.media.mit.edu/projects/your-brain-on-chatgpt/overview/" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#E11D48;">MIT Media Lab</strong><span class="text-[var(--muted-foreground)]">2025</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Your Brain on ChatGPT: Tích tụ "Nợ Nhận Thức"</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Đo EEG cho thấy lệ thuộc LLM làm suy giảm kết nối thần kinh tư duy độc lập.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">media.mit.edu ↗</span>
+          </a>
+
+          <a href="https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#2563EB;">Microsoft & CMU</strong><span class="text-[var(--muted-foreground)]">CHI 2025</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Càng tin AI, tư duy phản biện càng suy giảm</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Khảo sát 319 nhân sự tri thức trên 936 tác vụ thật tại nơi làm việc.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">microsoft.com ↗</span>
+          </a>
+
+          <a href="https://www.oecd.org/en/publications/assessing-students-in-an-age-of-ai_880142bc-en/full-report.html" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#0284C7;">OECD Education</strong><span class="text-[var(--muted-foreground)]">12/2026</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Siêu nhận thức & Đánh giá tư duy thời AI</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Lệ thuộc GenAI làm đứt gãy tiến trình tự nhận thức và học hiểu thực chất.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">oecd.org ↗</span>
+          </a>
+
+          <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#0D9488;">World Economic Forum</strong><span class="text-[var(--muted-foreground)]">2025–2027</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">7/10 DN chọn Tư duy Phân tích là số 1</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Tư duy phân tích, sáng tạo và thích nghi đứng đầu bảng kỹ năng toàn cầu.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">weforum.org ↗</span>
+          </a>
+
+          <a href="https://www.bcg.com/publications/2026/when-everyone-uses-ai-companies-risk-critical-skills" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#7C3AED;">BCG Global</strong><span class="text-[var(--muted-foreground)]">06/2026</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Nguy cơ tư duy đồng phục hóa khi dùng AI</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Rủi ro mất năng lực phán đoán chiến lược khi phụ thuộc máy móc.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">bcg.com ↗</span>
+          </a>
+
+          <a href="https://www.mckinsey.com/industries/public-sector/our-insights/defining-the-skills-citizens-will-need-in-the-future-world-of-work" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#D97706;">McKinsey & Co.</strong><span class="text-[var(--muted-foreground)]">56 DELTAs</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Đặt câu hỏi đúng & Đối diện bất định</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Nhóm năng lực gắn trực tiếp với top thu nhập và sự hài lòng sự nghiệp.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">mckinsey.com ↗</span>
+          </a>
+
+          <a href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#059669;">UNESCO</strong><span class="text-[var(--muted-foreground)]">01/2026</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">Khung năng lực AI lấy con người làm trung tâm</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Nhấn mạnh tư duy phản biện, đạo đức và quyền tự chủ nhận thức.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">unesco.org ↗</span>
+          </a>
+
+          <a href="https://www.apa.org/monitor/2026/07-08/ai-job-skills-thinking" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs"><strong style="color:#B45309;">APA Psychology</strong><span class="text-[var(--muted-foreground)]">07/2026</span></div>
+              <h3 class="text-xs font-bold leading-snug group-hover:underline">AI đang định hình lại cách con người tư duy</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Giải mã cơ chế tâm lý "khoán việc nghĩ" và cách phục hồi tư duy sâu.</p>
+            </div>
+            <span class="text-xs font-medium text-[var(--link)]">apa.org ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- SECTION 5: BOTTOM TEST INVITATION BANNER (Enterprise Positioning) -->
+      <div class="rounded-3xl border-2 bg-[var(--card)] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center" style="border-color: rgba(79,70,229,0.45);">
+        <div class="md:col-span-7 space-y-3">
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(79,70,229,0.12); color: #6366F1;">Chẩn đoán năng lực nhận thức chuẩn 6 chiều</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bản đồ tư duy lục giác của bạn đang nghiêng về đâu?</h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Giải <strong>12 tình huống thực chiến (3 phút)</strong> phủ đủ 6 trụ cột tư duy cốt lõi để nhận đánh giá tổng quan, phát hiện điểm mù nhận thức và mở lộ trình rèn luyện cá nhân hóa cùng AI Socratic Coach.
+          </p>
+          <button onclick="startQuiz()" class="mt-1 px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition cursor-pointer shadow-sm" style="background-color: #4F46E5;">
+            Bắt đầu Bài Test 12 Tình Huống →
+          </button>
+        </div>
+        <div class="md:col-span-5 flex justify-center">
+          <div id="home-hex-preview" class="w-60"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- DEDICATED THINKING PILLAR SHEET VIEW (6 COLOR-CODED TABS) -->
+    <!-- ========================================================= -->
+    <section id="tab-pillar" class="hidden space-y-8 animate-in">
+      <div id="pillar-sheet-content"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 8: GÓC SÁCH (BOOK CORNER)    -->
+    <!-- ========================================================= -->
+    <section id="tab-books" class="hidden space-y-8 animate-in">
+      <!-- Header Banner in Warm Library Terracotta Gold with Rich Inline SVG Illustration -->
+      <div class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #B45309 0%, transparent 70%);"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(180,83,9,0.12); color: #D97706;">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Màu sắc nhận diện: Vàng Đồng Thư Viện — Ấm áp, tinh tuyển tri thức gốc
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Góc Sách Tư Duy Tuyển Chọn & Công Cụ Thực Hành Đi Kèm</h1>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Đọc sách hay là nền tảng nhận thức không thể thay thế — nhưng 80% người đọc quên sạch sau 2 tuần. Tại đây, mỗi cuốn sách chính hãng đều đi kèm <strong>Review bóc tách thực tế VN</strong> và <strong>Bộ Checklist Hành Vi 7 Ngày</strong> để biến tri thức thành phản xạ thật.
+            </p>
+          </div>
+
+          <!-- Warm Executive Study Desk & Checklist SVG Illustration -->
+          <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-[var(--border)] bg-[#1F1712]">
+            <svg viewBox="0 0 480 280" class="w-full h-52 sm:h-60 block" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Thư viện sách tư duy và sổ tay checklist hành vi">
+              <defs>
+                <linearGradient id="deskBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#271D17"/>
+                  <stop offset="62%" stop-color="#1E1612"/>
+                  <stop offset="100%" stop-color="#3B291E"/>
+                </linearGradient>
+                <linearGradient id="lampGlow" x1="0.8" y1="0.1" x2="0.3" y2="0.9">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.58"/>
+                  <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="280" fill="url(#deskBg)"/>
+              <!-- Subtle Background Bookshelf -->
+              <g opacity="0.28">
+                <rect x="20" y="20" width="220" height="120" fill="#17100C" stroke="#5C4433" stroke-width="2"/>
+                <line x1="20" y1="80" x2="240" y2="80" stroke="#5C4433" stroke-width="3"/>
+                <rect x="34" y="34" width="14" height="44" rx="2" fill="#3B82F6"/>
+                <rect x="52" y="40" width="16" height="38" rx="2" fill="#0D9488"/>
+                <rect x="72" y="30" width="12" height="48" rx="2" fill="#D97706"/>
+                <rect x="88" y="38" width="18" height="40" rx="2" fill="#7C3AED"/>
+                <rect x="118" y="34" width="14" height="44" rx="2" fill="#E11D48"/>
+                <rect x="136" y="44" width="20" height="34" rx="2" fill="#B45309"/>
+                <rect x="42" y="92" width="16" height="44" rx="2" fill="#0284C7"/>
+                <rect x="64" y="98" width="14" height="38" rx="2" fill="#D97706"/>
+                <rect x="84" y="90" width="20" height="46" rx="2" fill="#4F46E5"/>
+              </g>
+              <!-- Desk Surface -->
+              <polygon points="0,168 480,168 480,280 0,280" fill="#4A3222"/>
+              <rect x="0" y="168" width="480" height="6" fill="#6B4A33"/>
+              <!-- Desk Mat -->
+              <polygon points="150,182 378,182 396,262 132,262" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+              <!-- Volumetric Warm Lamp Cone -->
+              <polygon points="356,96 420,256 170,256 320,96" fill="url(#lampGlow)"/>
+              <!-- Stack of 3 Hardcover Books (Left) -->
+              <g>
+                <rect x="36" y="210" width="110" height="22" rx="4" fill="#B45309" stroke="#F59E0B" stroke-width="1"/>
+                <rect x="44" y="215" width="96" height="12" rx="2" fill="#FEF3C7" opacity="0.85"/>
+                <rect x="42" y="188" width="106" height="22" rx="4" fill="#0F766E" stroke="#2DD4BF" stroke-width="1"/>
+                <rect x="50" y="193" width="90" height="12" rx="2" fill="#F1F5F9" opacity="0.85"/>
+                <rect x="48" y="166" width="102" height="22" rx="4" fill="#3730A3" stroke="#818CF8" stroke-width="1"/>
+                <rect x="56" y="171" width="86" height="12" rx="2" fill="#E0E7FF" opacity="0.9"/>
+              </g>
+              <!-- Open Checklist Notebook -->
+              <g>
+                <polygon points="178,194 264,190 264,252 168,252" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+                <polygon points="264,190 348,194 358,252 264,252" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+                <!-- Checkboxes left page -->
+                <rect x="188" y="204" width="8" height="8" rx="1.5" fill="none" stroke="#10B981" stroke-width="1.6"/>
+                <line x1="202" y1="208" x2="250" y2="207" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <rect x="186" y="220" width="8" height="8" rx="1.5" fill="none" stroke="#10B981" stroke-width="1.6"/>
+                <line x1="200" y1="224" x2="246" y2="223" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <rect x="184" y="236" width="8" height="8" rx="1.5" fill="none" stroke="#4F46E5" stroke-width="1.6"/>
+                <line x1="198" y1="240" x2="240" y2="239" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <!-- Fountain Pen -->
+                <line x1="286" y1="212" x2="342" y2="232" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                <line x1="330" y1="228" x2="344" y2="233" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <!-- Architectural Desk Lamp (Right) -->
+              <g>
+                <ellipse cx="412" cy="212" rx="28" ry="8" fill="#D97706" stroke="#FCD34D" stroke-width="1.2"/>
+                <polyline points="412,210 426,130 378,76 350,92" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M326,86 L364,66 L374,98 L334,104 Z" fill="#D97706" stroke="#FDE68A" stroke-width="1.4"/>
+                <ellipse cx="352" cy="100" rx="14" ry="5" fill="#FEF3C7"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills by Thinking Type -->
+      <div id="book-filter-bar" class="flex flex-wrap items-center gap-2 text-xs"></div>
+
+      <!-- Books Grid -->
+      <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FUNNEL FLOW: QUIZ (12 SCENARIOS ACROSS 6 PILLARS)         -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="hidden max-w-2xl mx-auto space-y-6 animate-in">
+      <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <button onclick="switchTab('home')" class="hover:text-[var(--foreground)] cursor-pointer">← Quay lại Trang chủ</button>
+        <span id="quiz-pillar-badge" class="px-3 py-1 rounded-full font-bold text-white" style="background-color: #2563EB;"></span>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="font-semibold">Tình huống <span id="quiz-num">1</span> / 12</span>
+          <span id="quiz-pct" class="font-mono text-[var(--muted-foreground)]">8%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 8%; background-color: #4F46E5;"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 space-y-5 shadow-sm">
+        <div id="quiz-context-tag" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md"></div>
+        <h2 id="quiz-question" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+        <div id="quiz-options" class="space-y-3"></div>
+        <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+          <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+            ← Câu trước
+          </button>
+          <button onclick="quickFillDemo()" class="text-xs text-[var(--muted-foreground)] hover:underline cursor-pointer" style="color: #4F46E5;">
+            Điền nhanh mẫu thử để xem kết quả →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYZING SCREEN -->
+    <section id="tab-analyzing" class="hidden max-w-lg mx-auto py-16 text-center space-y-5 animate-in">
+      <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-white animate-pulse-soft shadow-md" style="background-color: #4F46E5;">
+        <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <h2 class="text-xl font-extrabold">Đang giải phẫu 6 năng lực tư duy của bạn...</h2>
+      <div class="space-y-2.5 text-xs text-[var(--muted-foreground)] text-left max-w-xs mx-auto">
+        <div id="step-a1" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Vẽ Biểu đồ Radar Lục giác 6 cạnh...</div>
+        <div id="step-a2" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Truy vết lỗi logic & thiên kiến nhận thức...</div>
+        <div id="step-a3" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Gợi ý sách, checklist & lộ trình sửa lỗi...</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FUNNEL FLOW: LOCKED DIAGNOSTIC REPORT PAYWALL             -->
+    <!-- ========================================================= -->
+    <section id="tab-report" class="hidden space-y-10 animate-in">
+      <div class="rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: rgba(16,185,129,0.4); background-color: rgba(16,185,129,0.1);">
+        <span class="font-semibold">✅ Báo cáo Giải phẫu 6 Năng Lực của bạn</span>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Hồ sơ Chẩn đoán 6 Năng Lực Tư Duy</span>
+            <h2 id="rp-archetype" class="text-2xl sm:text-3xl font-extrabold"></h2>
+            <p id="rp-summary" class="text-sm text-[var(--muted-foreground)] max-w-2xl"></p>
+          </div>
+          <div class="shrink-0 px-5 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">Tổng điểm</div>
+            <div class="text-3xl font-extrabold font-mono" style="color: #4F46E5;"><span id="rp-total">64</span>/100</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div id="rp-radar-container" class="w-full max-w-[340px]"></div>
+          </div>
+          <div id="rp-pillars-list" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Autopsy -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold">Bóc tách các bẫy tư duy bạn vừa dính & Mô hình sửa lỗi</h3>
+        <div id="rp-autopsy-list" class="space-y-3"></div>
+      </div>
+
+      <!-- AI Socratic Coach -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: #0284C7;">Đi kèm Báo cáo Chẩn đoán</span>
+            <h3 class="text-lg font-bold mt-0.5">AI Socratic Coach — Hỏi vặn ngược để tự vỡ ra</h3>
+          </div>
+          <span id="coach-turns-badge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)]">Còn 2/2 lượt thử</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="useCoachPrompt('Tôi muốn nghỉ việc văn phòng để ra kinh doanh riêng nhưng sợ thất bại.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Muốn nghỉ việc ra làm riêng</button>
+          <button onclick="useCoachPrompt('Doanh số sản phẩm giảm 2 tháng nay, tôi định giảm giá 25% để kéo khách.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Doanh số giảm, định giảm giá 25%</button>
+          <button onclick="useCoachPrompt('Tôi dùng AI nhiều nhưng thấy đầu óc bị bí ý tưởng độc lập.')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0284C7] cursor-pointer">Dùng AI nhiều thấy bí ý tưởng</button>
+        </div>
+        <div id="coach-chat-log" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3 text-xs min-h-[100px]">
+          <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">AI Socratic Coach:</strong> Chọn 1 tình huống trên hoặc nhập quyết định bạn đang phân vân — mình sẽ không giải hộ mà chỉ đặt câu hỏi soi đúng điểm mù của bạn.</div>
+        </div>
+        <div class="flex gap-2">
+          <input id="coach-input" type="text" placeholder="Nhập ngắn tình huống bạn đang phân vân..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm focus:outline-none focus:border-[#0284C7]" onkeydown="if(event.key==='Enter') sendCoachMessage()" />
+          <button onclick="sendCoachMessage()" class="px-4 py-2.5 rounded-xl text-white font-semibold text-xs sm:text-sm hover:opacity-90 cursor-pointer shrink-0" style="background-color: #0284C7;">Hỏi vặn tôi →</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- UNIVERSAL MODAL -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-xl animate-in max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-eyebrow" class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;"></span>
+          <h3 id="modal-title" class="text-lg font-extrabold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-lg leading-none cursor-pointer px-1">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-4 text-xs leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. 8 COLOR-CODED TABS + BESPOKE CRYSTAL SVG EMBLEMS
+    // =========================================================
+    const TABS = [
+      { id: 'home', label: 'Trang chủ', color: '#4F46E5', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+      { id: 'logic', label: 'Logic & PT', color: '#2563EB', icon: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' },
+      { id: 'critical', label: 'Phản biện', color: '#E11D48', icon: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>' },
+      { id: 'systems', label: 'Hệ thống', color: '#0D9488', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' },
+      { id: 'strategic', label: 'Chiến lược', color: '#7C3AED', icon: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+      { id: 'creative', label: 'Sáng tạo', color: '#D97706', icon: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>' },
+      { id: 'metacognition', label: 'Siêu nhận thức', color: '#0284C7', icon: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>' },
+      { id: 'books', label: 'Góc Sách', color: '#B45309', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' }
+    ];
+
+    const PILLAR_EMBLEMS = {
+      logic: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#0F172A"/><polygon points="40,12 66,26 40,40 14,26" fill="#60A5FA" fill-opacity="0.7" stroke="#DBEAFE" stroke-width="1.4"/><polygon points="14,26 40,40 40,68 14,54" fill="#2563EB" fill-opacity="0.82" stroke="#93C5FD" stroke-width="1.3"/><polygon points="66,26 40,40 40,68 66,54" fill="#1D4ED8" fill-opacity="0.92" stroke="#93C5FD" stroke-width="1.3"/></svg>`,
+      critical: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#1A0F18"/><line x1="48" y1="48" x2="64" y2="65" stroke="#FB7185" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="34" r="21" fill="#E11D48" fill-opacity="0.35" stroke="#FDA4AF" stroke-width="3.5"/><path d="M24,25 A14,14 0 0,1 41,21" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      systems: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#0B1C1E"/><ellipse cx="40" cy="40" rx="28" ry="13" transform="rotate(-34 40 40)" fill="none" stroke="#2DD4BF" stroke-width="5"/><ellipse cx="40" cy="40" rx="28" ry="13" transform="rotate(34 40 40)" fill="none" stroke="#0D9488" stroke-width="5"/><ellipse cx="40" cy="40" rx="28" ry="13" transform="rotate(34 40 40)" fill="none" stroke="#CCFBF1" stroke-width="1.2"/></svg>`,
+      strategic: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#17102B"/><path d="M26,58 H56 L52,48 C49,38 56,22 48,12 L42,8 L38,14 C28,17 22,26 23,33 L32,34 L26,42 C25,47 30,50 28,53 Z" fill="#7C3AED" fill-opacity="0.82" stroke="#EDE9FE" stroke-width="1.6" stroke-linejoin="round"/><rect x="22" y="58" width="38" height="8" rx="3" fill="#A78BFA" stroke="#EDE9FE" stroke-width="1.2"/></svg>`,
+      creative: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#1F150A"/><circle cx="40" cy="40" r="26" fill="#D97706" fill-opacity="0.38" stroke="#FCD34D" stroke-width="1.8"/><polygon points="40,18 44,36 62,40 44,44 40,62 36,44 18,40 36,36" fill="#FEF3C7"/><circle cx="40" cy="40" r="6" fill="#FFFFFF"/></svg>`,
+      metacognition: `<svg viewBox="0 0 80 80" class="w-full h-full block"><rect width="80" height="80" fill="#0B1926"/><circle cx="40" cy="40" r="26" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="0.7"/><path d="M12,40 Q40,17 68,40 Q40,63 12,40 Z" fill="#0284C7" fill-opacity="0.4" stroke="#BAE6FD" stroke-width="2"/><circle cx="40" cy="40" r="9.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.6"/><circle cx="43" cy="37" r="2.8" fill="#FFFFFF"/></svg>`
+    };
+
+    const PILLAR_DATA = {
+      logic: {
+        id: 'logic',
+        name: 'Tư duy Logic & Phân tích',
+        en: 'Logical & Analytical Thinking',
+        short: 'Logic & PT',
+        color: '#2563EB',
+        colorNote: 'Xanh Lam Cobalt — Kích hoạt sự rành mạch, khách quan, làm dịu cảm xúc để cấu trúc hóa dữ kiện.',
+        source: 'Bloom’s Revised Taxonomy (Krathwohl, 2002) · WEF Future of Jobs (#1 Core Skill) · McKinsey Structured Problem Solving',
+        definitions: [
+          {
+            term: 'Tư duy Logic (Logical Thinking)',
+            desc: 'Năng lực suy luận theo quy luật chặt chẽ từ tiền đề đến kết luận (suy diễn, quy nạp, loại suy), đảm bảo lập luận nhất quán và không mâu thuẫn nội tại.'
+          },
+          {
+            term: 'Tư duy Phân tích (Analytical Thinking)',
+            desc: 'Năng lực bóc tách một vấn đề phức tạp thành các cấu phần nhỏ hơn, không trùng lặp và không bỏ sót (MECE), nhận diện mối liên hệ giữa dữ kiện để tìm ra bản chất.'
+          }
+        ],
+        whyNow: 'Trong thời AI, người có Tư duy Logic & Phân tích biết chia nhỏ bài toán trước khi viết prompt, nhận ra ngay chỗ AI suy luận "nhảy cóc" và trình bày báo cáo sắc gọn gấp 3 lần.',
+        models: ['Nguyên tắc MECE (Không trùng, không sót)', 'Cây vấn đề (Issue Tree)', 'Tam đoạn luận & Suy diễn – Quy nạp', 'Nguyên lý Kim tự tháp (Minto Pyramid)'],
+        pitfalls: ['Đánh đồng Tương quan (Correlation) với Nhân quả (Causation)', 'Liệt kê dài dòng nhưng trùng lặp ý và thiếu dữ kiện trọng tâm', 'Nhầm giữa Sự thật (Fact) và Diễn giải cá nhân (Opinion)'],
+        challenge: 'Thử thách 7 Ngày: Cấu Trúc Hóa & Phân Tích Sắc Bén',
+        challengeDesc: '7 ngày × 10 phút luyện bóc tách vấn đề bằng Issue Tree, MECE và trình bày lập luận Kim tự tháp.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <rect x="105" y="12" width="130" height="34" rx="8" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="170" y="33" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Vấn đề phức tạp</text>
+            <line x1="170" y1="46" x2="170" y2="66" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="65" y1="66" x2="275" y2="66" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="65" y1="66" x2="65" y2="84" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="170" y1="66" x2="170" y2="84" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="275" y1="66" x2="275" y2="84" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="16" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="65" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh A (Độc lập)</text>
+            <rect x="121" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="170" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh B (Độc lập)</text>
+            <rect x="226" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="275" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh C (Độc lập)</text>
+            <line x1="65" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="170" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="275" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <rect x="85" y="146" width="170" height="32" rx="16" fill="#2563EB"/>
+            <text x="170" y="166" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MECE → Kết luận rành mạch</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Nhân viên báo cáo: "Tháng này khách mua ít vì thị trường khó khăn, sản phẩm đắt và nhân viên tư vấn chưa tốt". Lỗi phân tích lớn nhất là gì?',
+          a: 'Gom chung 3 giả định chưa có số liệu đo lường và không tách rõ nguyên nhân bên ngoài (thị trường) với điểm tắc nội bộ (lưu lượng khách, tỷ lệ chốt hay giá bán).'
+        }
+      },
+      critical: {
+        id: 'critical',
+        name: 'Tư duy Phản biện',
+        en: 'Critical Thinking',
+        short: 'Phản biện',
+        color: '#E11D48',
+        colorNote: 'Đỏ Crimson Sắc Bén — Đánh thức sự tỉnh táo, cảnh giác trước ngụy biện và thông tin chưa kiểm chứng.',
+        source: 'Paul & Elder Critical Thinking Framework · APA · Microsoft Research & CMU (CHI 2025)',
+        definitions: [
+          {
+            term: 'Tư duy Phản biện (Critical Thinking)',
+            desc: 'Quá trình phân tích, đánh giá khách quan bằng chứng, giả định và lập luận trước khi tin hoặc bác bỏ — nhằm đi tới phán đoán có căn cứ thay vì phản ứng theo cảm tính hay đám đông.'
+          }
+        ],
+        whyNow: 'Phản biện KHÔNG phải là cãi ngang hay phủ định mọi thứ. Trong kỷ nguyên tin giả và AI "bịa nguồn rất mượt", tư duy phản biện là màng lọc bảo vệ túi tiền, sự nghiệp và uy tín cá nhân.',
+        models: ['Bộ 15 lỗi ngụy biện thường gặp (Ad Hominem, Bù nhìn rơm, Trượt dốc...)', 'Kiểm định giả định ngầm (Assumption Testing)', 'Bộ câu hỏi Socratic 6 lớp', 'Tam giác kiểm chứng nguồn (CRAAP / SIFT)'],
+        pitfalls: ['Thiên kiến xác nhận (chỉ tìm tin ủng hộ quan điểm sẵn có)', 'Thiên kiến sống sót (chỉ thấy người thắng mà quên mẫu số thua)', 'Tin mù quáng vào chức danh hoặc câu trả lời trôi chảy của AI'],
+        challenge: 'Thử thách 7 Ngày: Bắt Bài Ngụy Biện & Kiểm Chứng AI',
+        challengeDesc: '7 ngày × 10 phút nhận diện 15 lỗi ngụy biện đời thực, lọc tin giả và phản biện câu trả lời sai của AI.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <rect x="14" y="20" width="92" height="150" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="60" y="45" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">Thông tin thô</text>
+            <text x="60" y="75" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Tin đồn / Ads</text>
+            <text x="60" y="102" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Số liệu AI</text>
+            <text x="60" y="129" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Ý kiến đám đông</text>
+            <polygon points="122,30 198,64 198,126 122,160" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-width="2"/>
+            <text x="158" y="88" text-anchor="middle" fill="#E11D48" font-size="12" font-weight="700">BỘ LỌC</text>
+            <text x="158" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Bằng chứng</text>
+            <text x="158" y="122" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">&amp; Logic</text>
+            <line x1="198" y1="95" x2="226" y2="95" stroke="#E11D48" stroke-width="2"/>
+            <polygon points="222,89 232,95 222,101" fill="#E11D48"/>
+            <rect x="234" y="55" width="94" height="80" rx="12" fill="#E11D48"/>
+            <text x="281" y="90" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Phán đoán</text>
+            <text x="281" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">độc lập</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Một chuyên gia mạng nói: "90% người giàu đều dậy lúc 5h sáng, nên muốn giàu bạn phải dậy 5h sáng". Bạn chỉ ra lỗi sai nào?',
+          a: 'Ngụy biện đảo ngược nhân quả + thiếu nhóm đối chứng (có hàng triệu công nhân, nông dân dậy từ 4–5h sáng vẫn chưa giàu; dậy sớm có thể là hệ quả của kỷ luật, không phải nguyên nhân trực tiếp tạo ra sự giàu có).'
+        }
+      },
+      systems: {
+        id: 'systems',
+        name: 'Tư duy Hệ thống',
+        en: 'Systems Thinking',
+        short: 'Hệ thống',
+        color: '#0D9488',
+        colorNote: 'Xanh Ngọc Lục Bảo (Teal) — Tạo sự cân bằng, tĩnh tâm để nhìn ra kết nối hữu cơ và bức tranh toàn cảnh.',
+        source: 'MIT System Dynamics (Jay Forrester, Donella Meadows, Peter Senge) · WEF Complex Problem Solving',
+        definitions: [
+          {
+            term: 'Tư duy Hệ thống (Systems Thinking)',
+            desc: 'Cách nhìn thế giới như một mạng lưới các thành phần tương tác lẫn nhau thông qua vòng lặp phản hồi (feedback loops) và độ trễ (delay), thay vì nhìn các sự kiện rời rạc theo đường thẳng A → B.'
+          }
+        ],
+        whyNow: 'Giúp bạn thoát kiếp "chữa cháy công sở": hiểu tại sao thưởng sai KPI lại làm hỏng chất lượng, tại sao cắt chi phí ngắn hạn lại giết tăng trưởng dài hạn, và tìm đúng 1 điểm đòn bẩy làm thay đổi cả hệ thống.',
+        models: ['Mô hình Tảng Băng Trôi (Sự kiện → Xu hướng → Cấu trúc → Mô hình tâm trí)', 'Vòng lặp Củng cố (Reinforcing) & Cân bằng (Balancing)', 'Độ trễ Hệ thống (System Delay)', '12 Điểm Đòn Bẩy của Donella Meadows'],
+        pitfalls: ['Sửa triệu chứng bề nổi khiến vấn đề tái phát nặng hơn', 'Đổ lỗi cho cá nhân thay vì rà soát cấu trúc quy trình/KPI', 'Đánh giá sai hiệu quả vì không tính tới độ trễ thời gian'],
+        challenge: 'Thử thách 7 Ngày: Gỡ Rối Hệ Thống Từ Gốc',
+        challengeDesc: '7 ngày × 10 phút học vẽ sơ đồ vòng lặp nhân quả, đọc mô hình Tảng băng trôi và tìm điểm đòn bẩy.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <circle cx="170" cy="95" r="64" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4"/>
+            <rect x="115" y="14" width="110" height="30" rx="8" fill="#0D9488"/>
+            <text x="170" y="33" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Áp lực doanh số</text>
+            <rect x="224" y="80" width="104" height="32" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="276" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Giảm giá sốc</text>
+            <rect x="110" y="146" width="120" height="30" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="170" y="165" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Khách chờ sale mới mua</text>
+            <rect x="12" y="80" width="104" height="32" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="64" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Tụt doanh thu gốc</text>
+            <text x="170" y="92" text-anchor="middle" fill="#0D9488" font-size="12" font-weight="800">VÒNG LẶP</text>
+            <text x="170" y="108" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Củng cố ngược</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Cửa hàng bạn cứ hễ vắng khách lại chạy giảm giá 30%. Sau 6 tháng, hễ không giảm giá là không ai mua. Đây là bẫy hệ thống nào?',
+          a: 'Bẫy "Nghiện giải pháp ngắn hạn" (Shifting the Burden): giải pháp chữa cháy (giảm giá) làm tê liệt năng lực dài hạn (giá trị sản phẩm & thương hiệu), tạo vòng lặp lệ thuộc.'
+        }
+      },
+      strategic: {
+        id: 'strategic',
+        name: 'Tư duy Chiến lược, Xác suất & Đối diện Bất định',
+        en: 'Strategic, Probabilistic Thinking & Tolerance of Ambiguity',
+        short: 'Chiến lược',
+        color: '#7C3AED',
+        colorNote: 'Tím Hoàng Gia (Royal Violet) — Tượng trưng cho tầm nhìn xa, sự điềm tĩnh và chiều sâu phán đoán.',
+        source: 'McKinsey DELTAs (Coping with Uncertainty) · Daniel Kahneman · Annie Duke · Frenkel-Brunswik (Tolerance of Ambiguity, Frontiers 2025)',
+        definitions: [
+          {
+            term: 'Tư duy Chiến lược (Strategic Thinking)',
+            desc: 'Năng lực nhìn trước nhiều nước cờ (Tư duy Bậc 2), chấp nhận sự đánh đổi (Trade-off) và tập trung nguồn lực hữu hạn vào điểm tạo lợi thế bền vững nhất.'
+          },
+          {
+            term: 'Tư duy Xác suất & Năng lực Đối diện Bất định (Probabilistic Thinking & Tolerance of Ambiguity)',
+            desc: 'Làm rõ khoa học: "Đối diện bất định" KHÔNG PHẢI là Tư duy Phát triển (Growth Mindset). Trong tâm lý học, nó gồm 2 phần: (1) Khả năng chịu đựng sự mơ hồ (Tolerance of Ambiguity — không vội kết luận trắng/đen khi thiếu thông tin) và (2) Tư duy Xác suất (đánh giá theo tỷ lệ cược, giá trị kỳ vọng và cập nhật niềm tin theo dữ kiện mới).'
+          }
+        ],
+        whyNow: 'Thế giới biến động nhanh vì AI không còn "đáp án chắc chắn 100%". Người thắng là người ra quyết định chất lượng cao ngay trong màn sương mù mà không hoảng loạn hay tê liệt.',
+        models: ['Tư duy Bậc 2 & Bậc 3 (Second-Order Thinking)', 'Giá trị kỳ vọng & Tư duy Xác suất (Thinking in Bets)', 'Chi phí cơ hội & Thoát bẫy Chi phí chìm', 'Phân bổ 80/20 & Ma trận Rủi ro bất đối xứng'],
+        pitfalls: ['Ngụy biện Chi phí chìm (tiếc cái cũ nên không dám dừng)', 'Chấm điểm quyết định theo kết quả may rủi (Resulting) thay vì chất lượng quy trình nghĩ', 'Đòi chắc chắn 100% mới dám hành động → bỏ lỡ thời cơ'],
+        challenge: 'Thử thách 7 Ngày: Ra Quyết Định Giữa Bất Định',
+        challengeDesc: '7 ngày × 10 phút thực hành Tư duy Bậc 2, tính Giá trị kỳ vọng và thiết kế quyết định ít hối tiếc.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <rect x="14" y="76" width="84" height="38" rx="8" fill="#7C3AED"/>
+            <text x="56" y="99" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Quyết định</text>
+            <line x1="98" y1="88" x2="144" y2="42" stroke="#7C3AED" stroke-width="1.8"/>
+            <line x1="98" y1="102" x2="144" y2="148" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="144" y="22" width="182" height="40" rx="8" fill="var(--card)" stroke="#10B981" stroke-width="1.6"/>
+            <text x="156" y="40" fill="#10B981" font-size="12" font-weight="700">Kịch bản A (65%) → Bậc 2:</text>
+            <text x="156" y="55" fill="var(--muted-foreground)" font-size="12">Lợi thế dài hạn, ít rủi ro chết</text>
+            <rect x="144" y="128" width="182" height="40" rx="8" fill="var(--card)" stroke="#E11D48" stroke-width="1.6"/>
+            <text x="156" y="146" fill="#E11D48" font-size="12" font-weight="700">Kịch bản B (35%) → Bậc 2:</text>
+            <text x="156" y="161" fill="var(--muted-foreground)" font-size="12">Kế hoạch cắt lỗ &amp; phương án dự phòng</text>
+            <text x="195" y="100" text-anchor="middle" fill="#7C3AED" font-size="12" font-weight="700">Đặt cược theo xác suất (Không trắng/đen)</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Bạn đầu tư theo lời rủ rê thiếu căn cứ và may mắn lời 20%. Quyết định đó là Tốt hay Xấu?',
+          a: 'Là quyết định XẤU gặp kết quả MAY (bẫy Resulting). Nếu lặp lại quy trình ra quyết định thiếu căn cứ đó 10 lần, xác suất mất trắng sẽ rất cao.'
+        }
+      },
+      creative: {
+        id: 'creative',
+        name: 'Tư duy Sáng tạo & Thiết kế Nhân bản',
+        en: 'Creative & Human-Centric Design Thinking',
+        short: 'Sáng tạo',
+        color: '#D97706',
+        colorNote: 'Hổ Phách Ấm (Warm Amber) — Khơi nguồn năng lượng tích cực, kích thích liên tưởng mở và phá khung lối mòn.',
+        source: 'Bloom’s Top Level (Creating) · J.P. Guilford (Divergent Thinking) · Stanford d.school / IDEO · UNESCO Human-Centric Mindset (2026)',
+        definitions: [
+          {
+            term: 'Tư duy Sáng tạo (Creative Thinking)',
+            desc: 'Khả năng tạo ra góc nhìn, giải pháp hoặc kết nối mới mẻ và hữu ích bằng cách phá vỡ giả định cũ (First Principles), kết nối liên ngành và cân bằng giữa Tư duy Phân kỳ (mở rộng ý tưởng) với Hội tụ (chọn lọc).'
+          },
+          {
+            term: 'Tư duy Thiết kế Nhân bản (Design Thinking)',
+            desc: 'Cách giải quyết vấn đề bắt đầu từ sự thấu cảm sâu sắc với nỗi đau con người, thử nghiệm nhanh phiên bản nhỏ (prototype) và cải tiến liên tục theo phản hồi thực tế.'
+          }
+        ],
+        whyNow: 'AI chỉ giỏi trộn lại dữ liệu quá khứ. Con người vượt trội ở việc đặt bài toán mới từ trải nghiệm sống, thấu cảm cảm xúc tinh tế và ghép ý tưởng giữa các lĩnh vực không liên quan.',
+        models: ['Tư duy Nguyên bản (First Principles Thinking)', 'Tư duy Nghịch đảo (Inversion — Charlie Munger)', 'Kỹ thuật SCAMPER & Tư duy Phân kỳ/Hội tụ', 'Quy trình 5 bước Design Thinking (Thấu cảm → Định nghĩa → Ý tưởng → Mẫu thử → Kiểm chứng)'],
+        pitfalls: ['Tư duy sao chép đối thủ (Reasoning by Analogy)', 'Đợi ý tưởng hoàn hảo 100% mới dám làm thử', 'Đánh giá dập tắt ý tưởng ngay khi đang ở pha mở rộng'],
+        challenge: 'Thử thách 7 Ngày: Tư Duy Nguyên Bản & Tạo Khác Biệt',
+        challengeDesc: '7 ngày × 10 phút thực hành First Principles, Tư duy Nghịch đảo và kết nối liên ngành vượt AI.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <rect x="14" y="76" width="80" height="38" rx="8" fill="var(--card)" stroke="#D97706" stroke-width="1.8"/>
+            <text x="54" y="99" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Lối mòn cũ</text>
+            <path d="M94 95 L155 32 M94 95 L165 95 M94 95 L155 158" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <circle cx="170" cy="32" r="14" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
+            <text x="170" y="36" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">A</text>
+            <circle cx="180" cy="95" r="14" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
+            <text x="180" y="99" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">B</text>
+            <circle cx="170" cy="158" r="14" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
+            <text x="170" y="162" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">C</text>
+            <path d="M184 32 L242 95 M194 95 L242 95 M184 158 L242 95" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="242" y="70" width="88" height="50" rx="12" fill="#D97706"/>
+            <text x="286" y="92" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Đột phá</text>
+            <text x="286" y="108" text-anchor="middle" fill="#ffffff" font-size="12">Liên ngành</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Thay vì hỏi "Làm sao để web luyện tư duy có nhiều người trả tiền?", hãy dùng Tư duy Nghịch đảo để đặt lại câu hỏi sắc hơn.',
+          a: '"Làm thế nào để CHẮC CHẮN khiến người dùng tắt web sau 10 giây và không bao giờ trả tiền?" → Liệt kê ra (quá dài dòng, chỉ có lý thuyết khô, thanh toán rắc rối) rồi loại bỏ sạch từng điểm đó!'
+        }
+      },
+      metacognition: {
+        id: 'metacognition',
+        name: 'Tư duy Siêu nhận thức & Tư duy Phát triển',
+        en: 'Metacognition & Growth Mindset',
+        short: 'Siêu NT',
+        color: '#0284C7',
+        colorNote: 'Xanh Thiên Thanh (Sky Cyan) — Tạo khoảng lặng tỉnh thức, sáng trong để tự quan sát chính bộ não mình.',
+        source: 'John Flavell (1979) · OECD/EU AILit Framework (2026) · WEF Future of Learning (06/2026) · Carol Dweck (Stanford — Growth Mindset)',
+        definitions: [
+          {
+            term: 'Tư duy Siêu nhận thức (Metacognition)',
+            desc: 'Năng lực "tư duy về chính quá trình tư duy của bản thân": nhận biết mình đang hiểu thật hay chỉ tưởng là hiểu, phát hiện cảm xúc/thiên kiến đang chi phối mình ngay trong khoảnh khắc, và điều chỉnh chiến lược học/nghĩ hiệu quả hơn.'
+          },
+          {
+            term: 'Tư duy Phát triển (Growth Mindset — Carol Dweck)',
+            desc: 'Niềm tin rằng năng lực tư duy không cố định bẩm sinh mà có thể nâng cấp liên tục qua rèn luyện có chủ đích và phản hồi từ sai lầm. Đây là "nhiên liệu thái độ" giúp bạn chịu sửa lỗi khi Siêu nhận thức phát hiện điểm mù.'
+          }
+        ],
+        whyNow: 'OECD & WEF (2026) xếp Siêu nhận thức là năng lực số 1 bị đe dọa bởi AI. Nếu không tự quan sát não mình, bạn sẽ không bao giờ nhận ra mình đang mắc Nợ Nhận Thức và ảo giác năng lực.',
+        models: ['Chu trình Siêu nhận thức: Lập kế hoạch → Tự giám sát → Đánh giá & Hiệu chỉnh', 'Kỹ thuật Feynman (Giải thích đơn giản để kiểm tra hiểu thật)', 'Nhật ký Quyết định (Decision Journal)', 'Phân biệt Tư duy Cố định vs. Tư duy Phát triển'],
+        pitfalls: ['Hiệu ứng Dunning-Kruger (biết ít nhưng tưởng mình đã rất giỏi)', 'Ảo giác thông thạo (đọc tóm tắt của AI thấy gật gù tưởng đã nắm vững)', 'Bảo vệ cái tôi khi bị phản biện thay vì coi sai lầm là dữ liệu nâng cấp'],
+        challenge: 'Thử thách 7 Ngày: Tự Quan Sát Não & Chống Ảo Giác Năng Lực',
+        challengeDesc: '7 ngày × 10 phút rèn Nhật ký Quyết định, kiểm tra hiểu thật bằng kỹ thuật Feynman và làm chủ sự tập trung.',
+        svgDiagram: `
+          <svg viewBox="0 0 340 190" class="w-full h-auto">
+            <circle cx="170" cy="95" r="74" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="170" y="38" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="800">SIÊU NHẬN THỨC (Người quan sát)</text>
+            <circle cx="170" cy="108" r="44" fill="var(--card)" stroke="#0284C7" stroke-width="2"/>
+            <text x="170" y="103" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Suy nghĩ</text>
+            <text x="170" y="119" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">&amp; Cảm xúc</text>
+            <text x="170" y="182" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Tự soi: "Mình đang hiểu thật hay chỉ tưởng hiểu?"</text>
+          </svg>
+        `,
+        miniPractice: {
+          q: 'Bạn vừa nhờ AI tóm tắt 1 cuốn sách 300 trang trong 1 phút, đọc thấy rất hay và gật gù. Làm sao kiểm tra mình đã "hiểu thật" hay đang bị ảo giác?',
+          a: 'Gấp màn hình lại và thử dùng Kỹ thuật Feynman: tự viết ra 3 ý chính bằng lời của mình và nêu 1 tình huống cụ thể bạn sẽ áp dụng vào ngày mai. Nếu bí từ, đó là ảo giác thông thạo!'
+        }
+      }
+    };
+
+    const PILLAR_ORDER = ['logic', 'critical', 'systems', 'strategic', 'creative', 'metacognition'];
+
+    // =========================================================
+    // 2. GÓC SÁCH DATA (12 REAL VIETNAMESE-PUBLISHED CLASSICS)
+    // =========================================================
+    const BOOKS = [
+      {
+        id: 'minto', pillar: 'logic', title: 'Nguyên Lý Kim Tự Tháp', enTitle: 'The Minto Pyramid Principle', author: 'Barbara Minto (cựu chuyên gia McKinsey)',
+        solves: 'Nói/viết dài dòng không vào trọng tâm, lập luận lộn xộn khi báo cáo sếp.',
+        reviewSummary: 'Cuốn sách gối đầu giường của giới tư vấn McKinsey dạy cách đưa kết luận lên đỉnh trước, sau đó phân nhóm luận cứ theo chuẩn MECE sắc như dao.',
+        checklistItems: [
+          'Trước mọi email/báo cáo > 5 dòng: viết câu Kết Luận lên 2 dòng đầu tiên.',
+          'Kiểm tra các gạch đầu dòng bằng bộ lọc MECE: có ý nào trùng lặp hoặc bị sót không?',
+          'Áp dụng khung SCQA (Bối cảnh → Xung đột → Câu hỏi → Câu trả lời) cho mở đầu cuộc họp.'
+        ]
+      },
+      {
+        id: 'dobelli', pillar: 'logic', title: 'Nghệ Thuật Tư Duy Rành Mạch', enTitle: 'The Art of Thinking Clearly', author: 'Rolf Dobelli',
+        solves: 'Hay ra quyết định bốc đồng vì dính các lỗi logic & thiên kiến tâm lý hằng ngày.',
+        reviewSummary: 'Tổng hợp 99 lỗi sai tư duy phổ biến nhất từ Thiên kiến sống sót, Chi phí chìm đến Hiệu ứng hào quang qua các chương ngắn 3 trang cực dễ đọc.',
+        checklistItems: [
+          'Dán danh sách Top 10 thiên kiến hay gặp nhất ngay góc bàn làm việc.',
+          'Trước quyết định tài chính > 5 triệu: tự kiểm tra có đang dính bẫy Chi phí chìm hay FOMO không.',
+          'Ghi lại 1 lỗi tư duy bạn tự bắt quả tang trong tuần vào sổ tay cuối tuần.'
+        ]
+      },
+      {
+        id: 'chatfield', pillar: 'critical', title: 'Tư Duy Phản Biện', enTitle: 'Critical Thinking', author: 'Tom Chatfield (NXB Trẻ)',
+        solves: 'Dễ bị thuyết phục bởi số liệu ảo, tin giả, lập luận ngụy biện trên mạng và từ AI.',
+        reviewSummary: 'Giáo trình thực hành cực kỳ bài bản về cấu trúc lập luận, phân biệt suy diễn/quy nạp, bóc trần ngụy biện và cách kiểm chứng thông tin trong thời đại số.',
+        checklistItems: [
+          'Khi đọc một bài viết gây bức xúc: dừng 30 giây tách rõ đâu là Sự thật (Fact) và đâu là Ý kiến (Opinion).',
+          'Với mọi số liệu AI cung cấp: bắt buộc kiểm tra 1 nguồn gốc sơ cấp trước khi gửi đi.',
+          'Đặt câu hỏi "Mẫu số là bao nhiêu?" trước mọi quảng cáo khoe tỷ lệ thành công.'
+        ]
+      },
+      {
+        id: 'parrish', pillar: 'critical', title: 'Những Mô Hình Tư Duy Vĩ Đại (Tập 1)', enTitle: 'The Great Mental Models', author: 'Shane Parrish (Farnam Street)',
+        solves: 'Chỉ có 1 góc nhìn đơn lẻ, dễ bị điểm mù khi gặp bài toán đa chiều.',
+        reviewSummary: 'Bộ khung 9 mô hình tư duy nền tảng nhất (Bản đồ không phải lãnh thổ, Vòng tròn năng lực, Nguyên tắc đầu tiên, Tư duy bậc 2, Dao cạo Hanlon...).',
+        checklistItems: [
+          'Vẽ rõ "Vòng tròn năng lực" của bạn: 3 mảng bạn thực sự am hiểu vs. 3 mảng dễ ảo tưởng.',
+          'Trước khi kết tội ai đó cố tình chơi xấu, thử áp dụng Dao cạo Hanlon (có thể chỉ do sơ suất/thiếu thông tin).',
+          'Kiểm tra xem "bản đồ" (báo cáo/kế hoạch) có đang khác xa "lãnh thổ" (thực tế khách hàng) không.'
+        ]
+      },
+      {
+        id: 'meadows', pillar: 'systems', title: 'Tư Duy Hệ Thống', enTitle: 'Thinking in Systems: A Primer', author: 'Donella H. Meadows',
+        solves: 'Cứ sửa lỗi chỗ này lại bung lỗi chỗ khác, mệt mỏi chữa cháy lặp lại.',
+        reviewSummary: 'Kinh điển số 1 thế giới về Tư duy Hệ thống. Giải thích dễ hiểu về Dòng chảy (Stock & Flow), Vòng lặp phản hồi, Độ trễ và 12 Điểm Đòn Bẩy để đổi cả hệ thống.',
+        checklistItems: [
+          'Khi 1 vấn đề lặp lại quá 2 lần: vẽ nhanh 1 sơ đồ vòng lặp 4 nút thay vì chỉ phạt/nhắc nhở.',
+          'Kiểm tra mọi KPI mới thiết kế: "Nếu nhân viên chỉ tối ưu đúng con số này, họ sẽ làm hỏng điều gì khác?"',
+          'Đánh dấu "Độ trễ" (Delay) của các khoản đầu tư vào đào tạo/CSKH để không cắt nhầm.'
+        ]
+      },
+      {
+        id: 'senge', pillar: 'systems', title: 'Nguyên Lý Thứ Năm', enTitle: 'The Fifth Discipline', author: 'Peter M. Senge (MIT)',
+        solves: 'Đội nhóm làm việc rời rạc, bộ phận nào chỉ lo KPI bộ phận đó.',
+        reviewSummary: 'Bóc tách các "Mẫu hình hệ thống kinh điển" (System Archetypes) trong tổ chức và cách xây dựng đội nhóm học tập sâu sắc, nhìn thấy bức tranh chung.',
+        checklistItems: [
+          'Nhận diện xem đội nhóm có đang rơi vào mẫu "Chữa cháy làm tê liệt gốc" không.',
+          'Trong cuộc họp tuần: dành 5 phút hỏi "Quyết định của team mình sẽ ảnh hưởng gì tới team kế tiếp?".',
+          'Ghi nhận công khai các giả định ngầm (Mental Models) khi hai bên tranh luận không hồi kết.'
+        ]
+      },
+      {
+        id: 'rumelt', pillar: 'strategic', title: 'Chiến Lược Tốt, Chiến Lược Tồi', enTitle: 'Good Strategy Bad Strategy', author: 'Richard Rumelt',
+        solves: 'Lập kế hoạch toàn khẩu hiệu đẹp ("tăng trưởng 200%") nhưng không biết bắt đầu từ đâu.',
+        reviewSummary: 'Đập tan ảo tưởng về các bản chiến lược hoa mỹ. Chỉ rõ hạt nhân của chiến lược tốt chỉ gồm 3 thứ: Chẩn đoán đúng nút thắt → Chính sách dẫn đường → Chuỗi hành động nhất quán.',
+        checklistItems: [
+          'Rà soát kế hoạch quý này: xóa sạch các câu khẩu hiệu chung chung, thay bằng 1 nút thắt cụ thể nhất.',
+          'Liệt kê 3 việc bạn CHỦ ĐỘNG KHÔNG LÀM trong tháng này để dồn lực vào mũi nhọn.',
+          'Kiểm tra xem các hành động tuần này có đang hỗ trợ lẫn nhau hay đánh nhau.'
+        ]
+      },
+      {
+        id: 'duke', pillar: 'strategic', title: 'Tư Duy Như Tay Chơi Poker', enTitle: 'Thinking in Bets', author: 'Annie Duke',
+        solves: 'Sợ bất định, đòi chắc chắn 100% hoặc tự dằn vặt khi quyết định đúng gặp rủi ro.',
+        reviewSummary: 'Bậc thầy Poker & tiến sĩ tâm lý dạy cách tư duy theo xác suất, tách biệt Chất lượng Quyết định khỏi Kết quả May rủi, và dùng kỹ thuật "Khám nghiệm trước khi chết" (Pre-mortem).',
+        checklistItems: [
+          'Thay câu "Chắc chắn thành công/thất bại" bằng con số xác suất cụ thể (VD: "Tôi ước tính 65%").',
+          'Thực hiện bài tập Pre-mortem 5 phút trước dự án lớn: giả định 6 tháng sau thất bại và viết 3 nguyên nhân.',
+          'Đánh giá lại quyết định cũ theo dữ kiện lúc ra quyết định, không chỉ nhìn kết quả hên xui.'
+        ]
+      },
+      {
+        id: 'timbrown', pillar: 'creative', title: 'Tư Duy Thiết Kế', enTitle: 'Change by Design', author: 'Tim Brown (CEO IDEO)',
+        solves: 'Tạo ra sản phẩm/ý tưởng theo cảm tính chủ quan mà khách hàng không dùng.',
+        reviewSummary: 'Cẩm nang gốc về Design Thinking: đi từ thấu cảm hành vi thực tế của con người, phác thảo mẫu thử thô cực nhanh và kiểm chứng sớm với chi phí thấp nhất.',
+        checklistItems: [
+          'Trước khi làm sản phẩm/tính năng mới: phỏng vấn thật 5 người dùng về lần gần nhất họ gặp nỗi đau đó.',
+          'Làm bản mẫu thử (Prototype) tối giản trong 48 giờ thay vì ngồi hoàn thiện trong đầu 2 tháng.',
+          'Tách riêng 15 phút "Đẻ ý tưởng điên rồ" (không phán xét) trước khi bước vào pha chọn lọc.'
+        ]
+      },
+      {
+        id: 'kleon', pillar: 'creative', title: 'Nghệ Thuật Đánh Cắp Ý Tưởng', enTitle: 'Steal Like an Artist', author: 'Austin Kleon',
+        solves: 'Bí ý tưởng, sợ mình không đủ "thiên tài" để tạo ra thứ gì hoàn toàn mới.',
+        reviewSummary: 'Chứng minh sáng tạo là nghệ thuật sưu tầm, phối trộn tinh hoa từ nhiều lĩnh vực khác nhau thành chất riêng độc bản.',
+        checklistItems: [
+          'Tạo 1 "Thư mục Sưu tầm Liên ngành" lưu lại 3 ý tưởng hay mỗi tuần từ ngành KHÁC ngành bạn.',
+          'Thử ghép 1 cơ chế hay của ngành A (VD: game/gym) vào giải bài toán ngành B của bạn.',
+          'Dành 20 phút viết/vẽ nháp trên giấy trước khi mở AI hay máy tính.'
+        ]
+      },
+      {
+        id: 'kahneman', pillar: 'metacognition', title: 'Tư Duy Nhanh Và Chậm', enTitle: 'Thinking, Fast and Slow', author: 'Daniel Kahneman (Giải Nobel Kinh tế)',
+        solves: 'Bị Hệ thống 1 (bản năng nhanh, cảm tính) điều khiển mà không tự nhận ra.',
+        reviewSummary: 'Tác phẩm kinh điển giải phẫu cơ chế hoạt động của 2 hệ thống trong não bộ, giúp bạn kích hoạt Siêu nhận thức để biết lúc nào cần phanh Hệ thống 1 và bật Hệ thống 2.',
+        checklistItems: [
+          'Cài quy tắc "Độ trễ 24 giờ" cho mọi quyết định lớn phát sinh lúc đang rất phấn khích hoặc tức giận.',
+          'Khi thấy 1 con số neo (giá gốc bị gạch chéo): tự nhẩm lại giá trị thật độc lập trước khi so sánh.',
+          'Nhận diện dấu hiệu mệt mỏi quyết định (Decision Fatigue) cuối ngày — không chốt việc quan trọng lúc đói/mệt.'
+        ]
+      },
+      {
+        id: 'dweck', pillar: 'metacognition', title: 'Tâm Lý Học Thành Công (Mindset)', enTitle: 'Mindset: The New Psychology of Success', author: 'Carol S. Dweck (Đại học Stanford)',
+        solves: 'Ngại học kỹ năng mới vì nghĩ "mình không có khiếu", sợ sai và phòng thủ khi bị góp ý.',
+        reviewSummary: 'Công trình gốc định nghĩa Tư duy Cố định (Fixed Mindset) vs. Tư duy Phát triển (Growth Mindset) — nền móng thái độ để rèn mọi năng lực tư duy suốt đời.',
+        checklistItems: [
+          'Thêm chữ "CHƯA" vào mọi câu tự giới hạn (VD: "Mình CHƯA giỏi tư duy hệ thống").',
+          'Mỗi khi nhận góp ý chê: ghi ra 1 dữ liệu hữu ích từ lời góp ý đó trước khi tự biện hộ.',
+          'Cuối tuần tự hỏi: "Tuần này mình đã thử việc gì hơi khó vượt vùng an toàn và học được gì từ lỗi sai?"'
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. 12 DIAGNOSTIC SCENARIOS (2 PER EACH OF THE 6 PILLARS)
+    // =========================================================
+    const QUESTIONS = [
+      {
+        pillar: 'logic', context: 'Báo cáo & Cấu trúc dữ kiện',
+        q: 'Bạn cần trình bày trong 3 phút với sếp lý do doanh thu tháng này giảm 18%. Cách mở đầu chuẩn Logic & Phân tích nhất là gì?',
+        options: [
+          { text: 'Kể chi tiết tuần 1, tuần 2, tuần 3 đã xảy ra những chuyện gì rồi cuối cùng mới chốt nguyên nhân.', score: 55, bias: 'Thiếu cấu trúc Kim tự tháp (Burying the Lead)' },
+          { text: 'Đưa kết luận gốc lên câu đầu tiên, sau đó tách đúng 3 nhánh không trùng lặp (Lưu lượng khách · Tỷ lệ chốt · Giá trị đơn) kèm số liệu đo được.', score: 100, bias: null },
+          { text: 'Nêu cảm nhận chung là do thị trường đang trầm lắng và đối thủ chạy quảng cáo mạnh hơn.', score: 20, bias: 'Nhầm diễn giải cảm tính với dữ kiện phân tích' }
+        ],
+        sharpInsight: 'Nguyên lý Kim tự tháp + MECE giúp người nghe nắm ngay bản chất trong 30 giây và định vị chính xác nhánh nào đang gặp vấn đề.'
+      },
+      {
+        pillar: 'logic', context: 'Phân biệt Tương quan & Nhân quả',
+        q: 'Dữ liệu công ty cho thấy những tháng nhân viên uống cà phê miễn phí nhiều nhất cũng là những tháng doanh số cao nhất. Bạn kết luận thế nào?',
+        options: [
+          { text: 'Cà phê giúp tăng doanh số — nên mua thêm máy pha cà phê xịn hơn ngay.', score: 20, bias: 'Đánh đồng Tương quan với Nhân quả (Correlation ≠ Causation)' },
+          { text: 'Có thể có một biến thứ ba (như mùa cao điểm phải tăng ca nhiều hơn) cùng đẩy cả lượng cà phê lẫn doanh số lên.', score: 100, bias: null },
+          { text: 'Số liệu chắc bị lỗi phần mềm, không đáng quan tâm.', score: 55, bias: 'Bác bỏ vội thiếu kiểm chứng biến ẩn' }
+        ],
+        sharpInsight: 'Hai hiện tượng cùng tăng hiếm khi chứng minh A gây ra B — luôn truy tìm biến thứ ba (confounding variable) đứng đằng sau.'
+      },
+      {
+        pillar: 'critical', context: 'Kiểm chứng thông tin thời AI',
+        q: 'Trước cuộc họp 15 phút, AI viết giúp bạn bản báo cáo cực mượt kèm 3 số liệu trích từ "Báo cáo Gartner 2026". Bạn xử lý sao?',
+        options: [
+          { text: 'Copy thẳng vào slide vì câu chữ rất chuyên nghiệp và có tên tổ chức lớn.', score: 20, bias: 'Ảo giác thẩm quyền & Khoán việc nghĩ cho AI' },
+          { text: 'Bắt buộc truy nguồn gốc 3 con số đó; nếu không xác minh kịp trong 15 phút thì bỏ số liệu, chỉ giữ khung lập luận.', score: 100, bias: null },
+          { text: 'Đọc thấy hợp lý nên giữ lại, chỉ sửa vài từ cho tự nhiên hơn.', score: 55, bias: 'Kiểm chứng bề mặt (Surface Fluency Bias)' }
+        ],
+        sharpInsight: 'Văn mượt không đồng nghĩa với sự thật. Nghiên cứu Microsoft & CMU (2025) cho thấy tin AI mù quáng là nguyên nhân số 1 làm tụt giảm tư duy phản biện.'
+      },
+      {
+        pillar: 'critical', context: 'Lọc nhiễu quảng cáo',
+        q: 'Một khóa học đăng 25 ảnh chuyển khoản của học viên kiếm 50 triệu/tháng và cam kết "Áp dụng là thắng". Câu hỏi phản biện sắc nhất là?',
+        options: [
+          { text: 'Hỏi ngay học phí và có được giảm giá hôm nay không.', score: 20, bias: 'Thiên kiến sống sót (Survivorship Bias)' },
+          { text: 'Kiểm tra xem ảnh chuyển khoản có bị Photoshop không.', score: 55, bias: 'Phản biện thiếu mẫu số' },
+          { text: 'Tổng cộng có bao nhiêu người đã học — và bao nhiêu người không đạt kết quả bị ẩn đi?', score: 100, bias: null }
+        ],
+        sharpInsight: 'Thiên kiến sống sót khiến ta chỉ nhìn 25 người thắng mà quên mẫu số có thể là 1.000 người tham gia. Luôn tìm dữ liệu vắng mặt!'
+      },
+      {
+        pillar: 'systems', context: 'KPI & Tác dụng phụ hệ thống',
+        q: 'Công ty thưởng mạnh cho nhân viên CSKH đóng nhiều ticket nhanh nhất mỗi ngày. Sau 1 tháng tốc độ tăng gấp đôi nhưng khách hủy dịch vụ tăng vọt. Vì sao?',
+        options: [
+          { text: 'Nhân viên CSKH làm ẩu, thiếu đạo đức nghề nghiệp.', score: 20, bias: 'Đổ lỗi cá nhân thay vì soi cấu trúc hệ thống' },
+          { text: 'Chính KPI chỉ đo tốc độ đã tạo động lực đóng ticket thật nhanh trước khi giải quyết xong gốc vấn đề của khách.', score: 100, bias: null },
+          { text: 'Do sản phẩm bị lỗi ngẫu nhiên trùng tháng đó.', score: 55, bias: 'Tách rời nguyên nhân hệ thống' }
+        ],
+        sharpInsight: 'Định luật Goodhart: Khi 1 chỉ số trở thành mục tiêu thưởng phạt duy nhất, cả hệ thống sẽ tự tối ưu con số đó và phá vỡ chất lượng thật.'
+      },
+      {
+        pillar: 'systems', context: 'Độ trễ Hệ thống (System Delay)',
+        q: 'Quý 1 công ty cắt 40% ngân sách đào tạo & chăm sóc khách cũ. Lợi nhuận Quý 1 tăng đẹp nên định cắt tiếp Quý 2. Rủi ro hệ thống nào đang hình thành?',
+        options: [
+          { text: 'Không sao vì số liệu Quý 1 đã chứng minh quyết định đúng.', score: 20, bias: 'Mù Độ trễ Hệ thống (System Delay Blindness)' },
+          { text: 'Nhân viên hơi chạnh lòng chút rồi sẽ quen dần.', score: 55, bias: 'Đánh giá thấp phản hồi trễ' },
+          { text: 'Đang ăn vào "vốn tích lũy" cũ — hệ quả mất khách quay lại và chảy máu nhân sự giỏi có độ trễ 2–3 quý mới bùng nổ.', score: 100, bias: null }
+        ],
+        sharpInsight: 'Nguyên nhân và hậu quả trong hệ thống phức tạp luôn có độ trễ. Chỉ nhìn lãi ngắn hạn để cắt nền tảng là cái bẫy rất đắt giá.'
+      },
+      {
+        pillar: 'strategic', context: 'Chi phí chìm & Đánh đổi',
+        q: 'Bạn đã bỏ 6 tháng và 120 triệu làm 1 dự án nhỏ nhưng khách không mua. Nay có cơ hội mới sáng hơn hẳn nhưng phải dừng dự án cũ. Bạn chọn gì?',
+        options: [
+          { text: 'Bơm thêm tiền làm tiếp vì dừng bây giờ là mất trắng 6 tháng và 120 triệu.', score: 20, bias: 'Ngụy biện Chi phí chìm (Sunk Cost Fallacy)' },
+          { text: 'Giữ cả hai làm song song cho đỡ tiếc.', score: 55, bias: 'Loãng nguồn lực vì sợ mất mát' },
+          { text: 'Coi 120 triệu đã qua không thể lấy lại; chỉ so sánh giá trị kỳ vọng tương lai từ hôm nay để dứt khoát chuyển hướng.', score: 100, bias: null }
+        ],
+        sharpInsight: 'Quyết định chiến lược chỉ tính chi phí cơ hội của TƯƠNG LAI, tuyệt đối không để tiền/thời gian đã mất trong QUÁ KHỨ làm con tin.'
+      },
+      {
+        pillar: 'strategic', context: 'Đối diện bất định & Xác suất',
+        q: 'Một dự án mới có 70% cơ hội thắng lớn (+300tr) và 30% rủi ro thua (-50tr). Bạn quyết định làm rất bài bản nhưng không may rơi vào nhóm 30% thất bại. Bạn đánh giá quyết định ban đầu thế nào?',
+        options: [
+          { text: 'Quyết định ban đầu hoàn toàn sai lầm — lần sau chỉ làm gì chắc 100%.', score: 20, bias: 'Chấm điểm theo kết quả may rủi (Resulting) & Sợ bất định' },
+          { text: 'Đó là một quyết định TỐT về mặt giá trị kỳ vọng gặp kết quả xui; rút kinh nghiệm rủi ro nhỏ để tiếp tục đặt cược khôn ngoan lần sau.', score: 100, bias: null },
+          { text: 'Chắc do mình xui xẻo bẩm sinh, không hợp làm dự án.', score: 55, bias: 'Quy kết cố định thiếu xác suất' }
+        ],
+        sharpInsight: 'Tư duy xác suất (Annie Duke) tách bạch Chất lượng Quyết định khỏi Kết quả may rủi — giúp bạn bản lĩnh hành động giữa bất định.'
+      },
+      {
+        pillar: 'creative', context: 'Tư duy Nguyên bản (First Principles)',
+        q: 'Khu bạn có 10 quán cà phê mang đi bán y hệt nhau 18k–20k. Thay vì giảm giá 15k hay chép menu, Tư duy Nguyên bản bắt đầu từ câu hỏi nào?',
+        options: [
+          { text: 'Quán đông nhất đang bán món gì chạy để mình làm y hệt?', score: 20, bias: 'Tư duy sao chép lối mòn (Reasoning by Analogy)' },
+          { text: 'Khách buổi sáng thực sự mua điều gì (tỉnh táo nhanh, không phải chờ, hay nghi thức bắt đầu ngày) và điểm nào đang làm họ bực nhất?', score: 100, bias: null },
+          { text: 'Làm sao in cái ly đẹp hơn quán bên cạnh một chút?', score: 55, bias: 'Cải tiến bề mặt nhỏ lẻ' }
+        ],
+        sharpInsight: 'Tư duy nguyên bản bóc tách về nhu cầu gốc của con người để tạo giải pháp khác biệt hẳn thay vì đánh nhau bằng giá.'
+      },
+      {
+        pillar: 'creative', context: 'Tư duy Nghịch đảo (Inversion)',
+        q: 'Bạn chuẩn bị ra mắt một khóa học online và muốn tỷ lệ hoàn thành cao nhất. Áp dụng Tư duy Nghịch đảo, bước đầu tiên là?',
+        options: [
+          { text: 'Quay thật nhiều giờ video bài giảng cho có vẻ "nhiều kiến thức".', score: 20, bias: 'Ảo giác Số lượng = Giá trị' },
+          { text: 'Nghĩ 20 câu truyền động lực thật hay để học viên cố gắng.', score: 55, bias: 'Chỉ tư duy chiều thuận' },
+          { text: 'Liệt kê mọi lý do chắc chắn khiến học viên bỏ học giữa chừng (bài dài, chán, khó áp dụng) rồi triệt tiêu sạch từng thứ đó.', score: 100, bias: null }
+        ],
+        sharpInsight: 'Tư duy Nghịch đảo của Charlie Munger giúp bạn nhìn ra điểm chết cực nhanh — triệt tiêu cái dở hiệu quả hơn chạy theo 1 mẹo hoàn hảo.'
+      },
+      {
+        pillar: 'metacognition', context: 'Chống Ảo giác Năng lực',
+        q: 'Bạn vừa nhờ AI giải thích một khái niệm tài chính phức tạp. Đọc xong thấy rất dễ hiểu và gật gù. Làm sao biết bạn đã hiểu thật hay chỉ "tưởng là hiểu"?',
+        options: [
+          { text: 'Thấy dễ hiểu và gật gù tức là đã nắm vững rồi, chuyển sang chủ đề khác ngay.', score: 20, bias: 'Ảo giác thông thạo (Illusion of Competence)' },
+          { text: 'Lưu lại đoạn chat của AI để khi nào cần thì mở ra đọc lại.', score: 55, bias: 'Khoán trí nhớ thụ động' },
+          { text: 'Tắt màn hình AI và tự giải thích lại khái niệm đó bằng lời của mình kèm 1 ví dụ thật — chỗ nào ngập ngừng là chỗ chưa hiểu.', score: 100, bias: null }
+        ],
+        sharpInsight: 'Đọc thấy hợp lý là phản xạ thụ động. Tự diễn đạt lại không nhìn tài liệu (Kỹ thuật Feynman) mới là thước đo Siêu nhận thức thật.'
+      },
+      {
+        pillar: 'metacognition', context: 'Tự soi cái tôi & Tư duy phát triển',
+        q: 'Trong cuộc họp, một người ít kinh nghiệm hơn chỉ ra lỗi sai khá rõ trong kế hoạch bạn mất 3 ngày làm. Phản ứng Siêu nhận thức chuẩn là?',
+        options: [
+          { text: 'Khó chịu ngay lập tức và tìm mọi lý lẽ bảo vệ bản kế hoạch của mình.', score: 20, bias: 'Phòng thủ bản ngã (Ego Defense / Fixed Mindset)' },
+          { text: 'Im lặng gật đầu cho qua chuyện nhưng trong lòng vẫn thấy bực.', score: 55, bias: 'Nén cảm xúc chưa tự quan sát' },
+          { text: 'Tự nhận diện cơn tự ái đang dâng lên trong 3 giây, tách "cái tôi" khỏi "bản kế hoạch" và hỏi sâu thêm để sửa lỗ hổng ngay.', score: 100, bias: null }
+        ],
+        sharpInsight: 'Siêu nhận thức giúp bạn bắt quả tang cảm xúc tự ái trước khi nó lái miệng bạn nói lời bảo thủ — biến góp ý thành dữ liệu nâng cấp.'
+      }
+    ];
+
+    // =========================================================
+    // 4. STATE & TAB RENDERING
+    // =========================================================
+    let activeTab = 'home';
+    let bookFilter = 'all';
+    let currentQ = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let coachTurnsLeft = 2;
+
+    function renderTabBar() {
+      const bar = document.getElementById('main-tab-bar');
+      bar.innerHTML = '';
+      TABS.forEach(t => {
+        const isActive = activeTab === t.id;
+        const btn = document.createElement('button');
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-semibold transition whitespace-nowrap cursor-pointer border';
+        if (isActive) {
+          btn.style.backgroundColor = t.color;
+          btn.style.borderColor = t.color;
+          btn.style.color = '#ffffff';
+        } else if (t.id === 'books') {
+          btn.style.backgroundColor = 'rgba(180,83,9,0.08)';
+          btn.style.borderColor = 'rgba(180,83,9,0.35)';
+          btn.style.color = '#D97706';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.borderColor = 'transparent';
+          btn.classList.add('text-[var(--muted-foreground)]', 'hover:bg-[var(--card)]', 'hover:text-[var(--foreground)]');
+        }
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="${isActive ? '#ffffff' : t.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
+          <span>${t.label}</span>
+        `;
+        btn.onclick = () => switchTab(t.id);
+        bar.appendChild(btn);
+      });
+    }
+
+    function applyThemeIdentity(color) {
+      document.getElementById('top-accent-stripe').style.backgroundColor = color;
+      document.getElementById('brand-logo-box').style.backgroundColor = color;
+      document.getElementById('brand-dot').style.color = color;
+    }
+
+    function hideAllSections() {
+      ['home', 'pillar', 'books', 'quiz', 'analyzing', 'report'].forEach(id => {
+        document.getElementById('tab-' + id).classList.add('hidden');
+      });
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      hideAllSections();
+      const tabMeta = TABS.find(t => t.id === tabId) || TABS[0];
+      applyThemeIdentity(tabMeta.color);
+      renderTabBar();
+
+      if (tabId === 'home') {
+        document.getElementById('tab-home').classList.remove('hidden');
+      } else if (tabId === 'books') {
+        renderBooksSection();
+        document.getElementById('tab-books').classList.remove('hidden');
+      } else if (PILLAR_DATA[tabId]) {
+        renderPillarSheet(tabId);
+        document.getElementById('tab-pillar').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 5. HOME PILLARS GRID + HEX PREVIEW
+    // =========================================================
+    function renderHomePillars() {
+      const grid = document.getElementById('home-pillars-grid');
+      grid.innerHTML = '';
+      PILLAR_ORDER.forEach((pid, idx) => {
+        const p = PILLAR_DATA[pid];
+        const card = document.createElement('button');
+        card.onclick = () => switchTab(pid);
+        card.className = 'text-left p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:shadow-md transition flex flex-col justify-between gap-3 cursor-pointer group border-l-4';
+        card.style.borderLeftColor = p.color;
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl overflow-hidden border shrink-0 shadow-xs" style="border-color:${p.color}66;">
+                ${PILLAR_EMBLEMS[pid]}
+              </div>
+              <div class="min-w-0 space-y-1">
+                <span class="inline-block text-xs font-extrabold px-2 py-0.5 rounded-md text-white" style="background-color:${p.color};">0${idx + 1} · ${p.short}</span>
+                <h3 class="font-bold text-sm leading-snug group-hover:underline">${p.name}</h3>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.definitions[0].desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs font-semibold" style="color:${p.color};">
+            <span>Khám phá nền tảng & mô hình</span>
+            <span>→</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('home-hex-preview').innerHTML = buildHexRadarSVG({
+        logic: 78, critical: 62, systems: 45, strategic: 68, creative: 82, metacognition: 55
+      });
+    }
+
+    // =========================================================
+    // 6. DEDICATED THINKING PILLAR SHEET RENDERER
+    // =========================================================
+    function renderPillarSheet(pid) {
+      const p = PILLAR_DATA[pid];
+      const relatedBooks = BOOKS.filter(b => b.pillar === pid);
+      const container = document.getElementById('pillar-sheet-content');
+
+      container.innerHTML = `
+        <div class="space-y-8">
+          <div class="rounded-3xl border-2 bg-[var(--card)] p-6 sm:p-8 relative overflow-hidden" style="border-color: ${p.color}55;">
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, ${p.color} 0%, transparent 70%);"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 shrink-0 shadow-sm" style="border-color:${p.color};">
+                    ${PILLAR_EMBLEMS[pid]}
+                  </div>
+                  <div class="space-y-1 min-w-0">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: ${p.color}18; color: ${p.color};">
+                      <span class="w-1.5 h-1.5 rounded-full" style="background-color:${p.color};"></span>
+                      Nhận diện sắc thái tâm lý
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">${p.name}</h1>
+                  </div>
+                </div>
+                <div class="text-xs font-medium px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                  <strong style="color:${p.color};">Màu sắc:</strong> ${p.colorNote}
+                </div>
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">${p.en} · Nguồn phân loại: <span class="text-[var(--foreground)]">${p.source}</span></div>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed pt-1">${p.whyNow}</p>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                  <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl text-white font-bold text-xs hover:opacity-90 cursor-pointer" style="background-color: ${p.color};">
+                    Đo điểm ${p.short} của bạn ngay →
+                  </button>
+                  <button onclick="openBookCategory('${pid}')" class="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-xs hover:bg-[var(--secondary)] cursor-pointer">
+                    Xem sách & checklist về ${p.short}
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4">
+                <div class="text-xs font-bold text-center mb-2 text-[var(--muted-foreground)]">Sơ đồ cấu trúc nhận thức</div>
+                ${p.svgDiagram}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 ${p.definitions.length > 1 ? 'md:grid-cols-2' : ''} gap-4">
+            ${p.definitions.map(d => `
+              <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color: ${p.color};">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${p.color};">Định nghĩa chuẩn học thuật</span>
+                <h2 class="text-base font-extrabold">${d.term}</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color:${p.color};"></span>
+                Bộ công cụ & Mô hình cốt lõi bạn sẽ làm chủ
+              </h3>
+              <ul class="space-y-2 text-xs text-[var(--foreground)]">
+                ${p.models.map(m => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center gap-2"><span style="color:${p.color}; font-weight:700;">◆</span><span>${m}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3">
+              <h3 class="font-bold text-sm flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color:#E11D48;"></span>
+                Các điểm mù thường gặp khi thiếu năng lực này
+              </h3>
+              <ul class="space-y-2 text-xs text-[var(--foreground)]">
+                ${p.pitfalls.map(pt => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start gap-2"><span style="color:#E11D48; font-weight:700;">✕</span><span>${pt}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:${p.color};">Thực hành phản xạ nhanh (1 tình huống mẫu)</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Bấm để tự kiểm chứng</span>
+            </div>
+            <p class="text-sm font-semibold leading-relaxed">${p.miniPractice.q}</p>
+            <button onclick="document.getElementById('sheet-ans-${pid}').classList.toggle('hidden')" class="px-4 py-2 rounded-lg text-white font-semibold text-xs cursor-pointer" style="background-color:${p.color};">
+              Xem phân tích sắc bén ↓
+            </button>
+            <div id="sheet-ans-${pid}" class="hidden p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed text-[var(--foreground)] animate-in">
+              <strong style="color:${p.color};">Phân tích chuẩn:</strong> ${p.miniPractice.a}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base">Sách nền tảng & Checklist đi kèm cho ${p.name}</h3>
+              <button onclick="openBookCategory('${pid}')" class="text-xs font-bold hover:underline cursor-pointer" style="color:#B45309;">Xem toàn bộ Góc Sách →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${relatedBooks.map(b => renderBookCardHTML(b)).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. GÓC SÁCH (BOOK CORNER: AFFILIATE + COMPANION PRODUCTS)
+    // =========================================================
+    function openBookCategory(pid) {
+      bookFilter = pid;
+      switchTab('books');
+    }
+
+    function renderBooksSection() {
+      const bar = document.getElementById('book-filter-bar');
+      const filters = [{ id: 'all', label: 'Tất cả (12 cuốn)', color: '#B45309' }, ...PILLAR_ORDER.map(id => ({ id, label: PILLAR_DATA[id].short, color: PILLAR_DATA[id].color }))];
+      bar.innerHTML = '';
+      filters.forEach(f => {
+        const active = bookFilter === f.id;
+        const btn = document.createElement('button');
+        btn.className = 'px-3 py-1.5 rounded-full font-semibold transition cursor-pointer border';
+        if (active) {
+          btn.style.backgroundColor = f.color;
+          btn.style.borderColor = f.color;
+          btn.style.color = '#ffffff';
+        } else {
+          btn.classList.add('border-[var(--border)]', 'bg-[var(--card)]', 'text-[var(--muted-foreground)]', 'hover:text-[var(--foreground)]');
+        }
+        btn.textContent = f.label;
+        btn.onclick = () => { bookFilter = f.id; renderBooksSection(); };
+        bar.appendChild(btn);
+      });
+
+      const list = bookFilter === 'all' ? BOOKS : BOOKS.filter(b => b.pillar === bookFilter);
+      document.getElementById('books-grid').innerHTML = list.map(b => renderBookCardHTML(b)).join('');
+    }
+
+    function renderBookCardHTML(b) {
+      const p = PILLAR_DATA[b.pillar];
+      return `
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div class="space-y-3">
+            <div class="flex items-start gap-3.5">
+              <div class="w-16 h-22 rounded-lg shrink-0 p-2 flex flex-col justify-between text-white shadow-sm relative overflow-hidden" style="background: linear-gradient(145deg, ${p.color}, #18182E);">
+                <div class="text-xs font-extrabold opacity-90 leading-tight">${p.short}</div>
+                <div class="w-7 h-0.5 bg-white/70 rounded"></div>
+              </div>
+              <div class="min-w-0 space-y-1">
+                <span class="inline-block text-xs font-bold px-2 py-0.5 rounded" style="background-color:${p.color}18; color:${p.color};">${p.short}</span>
+                <h4 class="font-extrabold text-sm leading-snug">${b.title}</h4>
+                <div class="text-xs text-[var(--muted-foreground)]">${b.author}</div>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+              <span class="font-bold text-[var(--foreground)]">Trị điểm mù:</span>
+              <span class="text-[var(--muted-foreground)]"> ${b.solves}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openBookReviewModal('${b.id}')" class="py-2 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold cursor-pointer">
+                📖 Review & Bóc tách
+              </button>
+              <button onclick="openChecklistModal('${b.id}')" class="py-2 px-2.5 rounded-lg text-white text-xs font-bold hover:opacity-90 cursor-pointer" style="background-color:${p.color};">
+                ✓ Checklist
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBookReviewModal(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      const p = PILLAR_DATA[b.pillar];
+      showModal('Review & Bóc tách Thực chiến VN', `${b.title} (${b.enTitle})`, `
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-bold" style="color:${p.color};">Tinh hoa cốt lõi:</div>
+          <p>${b.reviewSummary}</p>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button onclick="openChecklistModal('${b.id}')" class="flex-1 py-2.5 rounded-xl text-white font-bold cursor-pointer" style="background-color:${p.color};">Xem Bộ Checklist Hành Vi</button>
+          <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold cursor-pointer">Đóng</button>
+        </div>
+      `, p.color);
+    }
+
+    function openChecklistModal(bookId) {
+      const b = BOOKS.find(x => x.id === bookId);
+      const p = PILLAR_DATA[b.pillar];
+      showModal('Công cụ đi kèm', `Bộ Checklist Hành Vi: ${b.title}`, `
+        <p class="text-[var(--muted-foreground)]">Biến kiến thức trong sách thành <strong>Checklist hành vi theo dõi 7–30 ngày</strong>:</p>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="font-bold text-xs uppercase tracking-wider" style="color:${p.color};">3 hành vi áp dụng ngay:</div>
+          ${b.checklistItems.map((item, idx) => `<div class="flex items-start gap-2"><span class="font-bold" style="color:#10B981;">☐</span><span><strong>Bước ${idx + 1}:</strong> ${item}</span></div>`).join('')}
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button onclick="closeModal()" class="px-4 py-3 rounded-xl border border-[var(--border)] font-semibold cursor-pointer">Đóng</button>
+        </div>
+      `, p.color);
+    }
+
+    // =========================================================
+    // 8. 6-AXIS HEXAGON RADAR CHART
+    // =========================================================
+    function buildHexRadarSVG(pctScores) {
+      const cx = 170, cy = 140, r = 86;
+      const angles = [-90, -30, 30, 90, 150, 210];
+      const pt = (val, i) => {
+        const rad = (angles[i] * Math.PI) / 180;
+        const dist = r * (Math.max(12, val) / 100);
+        return [cx + dist * Math.cos(rad), cy + dist * Math.sin(rad)];
+      };
+      const ring = (pct) => angles.map(a => {
+        const rad = (a * Math.PI) / 180;
+        const d = r * (pct / 100);
+        return `${(cx + d * Math.cos(rad)).toFixed(1)},${(cy + d * Math.sin(rad)).toFixed(1)}`;
+      }).join(' ');
+
+      const pts = PILLAR_ORDER.map((id, i) => pt(pctScores[id], i));
+      const poly = pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+      const labelPos = [
+        { x: cx, y: 24, anchor: 'middle' },
+        { x: cx + r + 14, y: cy - 42, anchor: 'start' },
+        { x: cx + r + 14, y: cy + 52, anchor: 'start' },
+        { x: cx, y: cy + r + 26, anchor: 'middle' },
+        { x: cx - r - 14, y: cy + 52, anchor: 'end' },
+        { x: cx - r - 14, y: cy - 42, anchor: 'end' }
+      ];
+
+      return `
+        <svg viewBox="0 0 340 285" class="w-full h-auto">
+          <polygon points="${ring(100)}" fill="none" stroke="var(--border)" stroke-width="1" />
+          <polygon points="${ring(75)}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
+          <polygon points="${ring(50)}" fill="none" stroke="var(--border)" stroke-width="1" />
+          <polygon points="${ring(25)}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
+          ${angles.map(a => {
+            const rad = (a * Math.PI) / 180;
+            return `<line x1="${cx}" y1="${cy}" x2="${(cx + r * Math.cos(rad)).toFixed(1)}" y2="${(cy + r * Math.sin(rad)).toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
+          }).join('')}
+          <polygon points="${poly}" fill="#4F46E5" fill-opacity="0.2" stroke="#4F46E5" stroke-width="2.4" stroke-linejoin="round" />
+          ${pts.map((p, i) => {
+            const col = PILLAR_DATA[PILLAR_ORDER[i]].color;
+            return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="1.8" />`;
+          }).join('')}
+          ${PILLAR_ORDER.map((id, i) => {
+            const meta = PILLAR_DATA[id];
+            const lp = labelPos[i];
+            return `
+              <text x="${lp.x}" y="${lp.y}" text-anchor="${lp.anchor}" fill="var(--foreground)" font-size="12" font-weight="700">${meta.short}</text>
+              <text x="${lp.x}" y="${lp.y + 15}" text-anchor="${lp.anchor}" fill="${meta.color}" font-size="12" font-weight="700">${pctScores[id]}%</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    // =========================================================
+    // 9. HERO TEASER & QUIZ ENGINE
+    // =========================================================
+    function answerHeroTeaser(idx) {
+      document.querySelectorAll('.hero-opt').forEach((b, i) => {
+        b.style.borderColor = i === idx ? '#4F46E5' : '';
+      });
+      const fb = document.getElementById('hero-teaser-feedback');
+      const v = document.getElementById('hero-teaser-verdict');
+      const e = document.getElementById('hero-teaser-explain');
+      fb.classList.remove('hidden');
+      if (idx === 1) {
+        v.textContent = '🎯 Rất sắc! Bạn đã né được bẫy Tương quan ≠ Nhân quả.';
+        v.style.color = '#10B981';
+        e.textContent = 'Chỉ ~29% người đi làm hỏi ngay về biên lợi nhuận & CAC trước khi nhân đôi ngân sách. Thử đo đủ 6 năng lực tư duy xem bạn có bị hổng mảng nào khác không!';
+      } else if (idx === 0) {
+        v.textContent = '⚠️ Bạn vừa dính bẫy "Tương quan ≠ Nhân quả" (71% dân văn phòng hay mắc)!';
+        v.style.color = '#E11D48';
+        e.textContent = 'Chi phí quảng cáo tăng 100% nhưng doanh số chỉ tăng 40% nghĩa là hiệu suất trên mỗi đồng chi ra đang GIẢM mạnh — nhân đôi tiếp có thể lỗ biên lãi.';
+      } else {
+        v.textContent = '⚠️ Phản xạ phòng thủ cảm tính — dễ bỏ lỡ điểm tối ưu!';
+        v.style.color = '#D97706';
+        e.textContent = 'Phản biện không phải là phủ định mọi thứ. Người tư duy phân tích sẽ đo CAC và biên lợi nhuận trước khi quyết định tăng hay giảm.';
+      }
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      hideAllSections();
+      document.getElementById('tab-quiz').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const qObj = QUESTIONS[currentQ];
+      const p = PILLAR_DATA[qObj.pillar];
+      applyThemeIdentity(p.color);
+
+      const badge = document.getElementById('quiz-pillar-badge');
+      badge.textContent = p.name;
+      badge.style.backgroundColor = p.color;
+
+      document.getElementById('quiz-num').textContent = currentQ + 1;
+      const pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
+      document.getElementById('quiz-pct').textContent = pct + '%';
+      const bar = document.getElementById('quiz-progress-bar');
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = p.color;
+
+      const ctx = document.getElementById('quiz-context-tag');
+      ctx.textContent = qObj.context;
+      ctx.style.backgroundColor = p.color + '18';
+      ctx.style.color = p.color;
+
+      document.getElementById('quiz-question').textContent = qObj.q;
+
+      const optC = document.getElementById('quiz-options');
+      optC.innerHTML = '';
+      ['A', 'B', 'C'].forEach((ltr, i) => {
+        const isSel = answers[currentQ] === i;
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-xl border transition cursor-pointer flex items-start gap-3 text-sm leading-relaxed';
+        btn.style.borderColor = isSel ? p.color : 'var(--border)';
+        btn.style.backgroundColor = isSel ? (p.color + '12') : 'var(--background)';
+        btn.innerHTML = `<span class="w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${ltr}</span><span>${qObj.options[i].text}</span>`;
+        btn.onclick = () => {
+          answers[currentQ] = i;
+          if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
+          else runAnalyzing();
+        };
+        optC.appendChild(btn);
+      });
+      document.getElementById('quiz-prev-btn').disabled = currentQ === 0;
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) { currentQ--; renderQuestion(); }
+    }
+
+    function ensureDemoAnswers() {
+      const preset = [1, 0, 1, 1, 0, 0, 0, 1, 1, 2, 0, 2];
+      for (let i = 0; i < QUESTIONS.length; i++) if (answers[i] === null) answers[i] = preset[i];
+    }
+
+    function quickFillDemo() { ensureDemoAnswers(); runAnalyzing(); }
+
+    function runAnalyzing() {
+      hideAllSections();
+      applyThemeIdentity('#4F46E5');
+      document.getElementById('tab-analyzing').classList.remove('hidden');
+      const steps = ['step-a1', 'step-a2', 'step-a3'].map(id => document.getElementById(id));
+      steps.forEach(s => { s.classList.add('opacity-40'); s.querySelector('span').textContent = '⏳'; });
+      setTimeout(() => { steps[0].classList.remove('opacity-40'); steps[0].querySelector('span').textContent = '✅'; }, 260);
+      setTimeout(() => { steps[1].classList.remove('opacity-40'); steps[1].querySelector('span').textContent = '✅'; }, 650);
+      setTimeout(() => { steps[2].classList.remove('opacity-40'); steps[2].querySelector('span').textContent = '✅'; }, 1050);
+      setTimeout(() => { renderFullReport(); hideAllSections(); document.getElementById('tab-report').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 1350);
+    }
+
+    function computeResults() {
+      const sums = {}, cnts = {}, traps = [];
+      PILLAR_ORDER.forEach(id => { sums[id] = 0; cnts[id] = 0; });
+      QUESTIONS.forEach((q, i) => {
+        const chosen = q.options[answers[i] !== null ? answers[i] : 0];
+        sums[q.pillar] += chosen.score;
+        cnts[q.pillar]++;
+        if (chosen.score < 100) {
+          traps.push({
+            qNum: i + 1,
+            pillarId: q.pillar,
+            pillarName: PILLAR_DATA[q.pillar].name,
+            color: PILLAR_DATA[q.pillar].color,
+            context: q.context,
+            chosenText: chosen.text,
+            bias: chosen.bias,
+            sharpInsight: q.sharpInsight
+          });
+        }
+      });
+
+      const pctScores = {};
+      let totalSum = 0;
+      PILLAR_ORDER.forEach(id => {
+        pctScores[id] = Math.round(sums[id] / cnts[id]);
+        totalSum += pctScores[id];
+      });
+      const total = Math.round(totalSum / PILLAR_ORDER.length);
+      const sorted = [...PILLAR_ORDER].sort((a, b) => pctScores[a] - pctScores[b]);
+      const weakest = PILLAR_DATA[sorted[0]];
+      const strongest = PILLAR_DATA[sorted[sorted.length - 1]];
+
+      let archetype = total >= 85 ? 'Bộ Não Đa Chiều Sắc Bén (Top 10%)'
+        : total >= 62 ? 'Người Thực Chiến Giàu Tiềm Năng — Lệch Nhịp Hệ Thống'
+        : 'Người Phản Xạ Nhanh — Dễ Dính Bẫy Nhận Thức';
+      let summary = `Thế mạnh nổi bật nhất của bạn là ${strongest.name} (${pctScores[strongest.id]}/100), nhưng điểm nghẽn lớn nhất hiện tại nằm ở ${weakest.name} (${pctScores[weakest.id]}/100).`;
+      return { pctScores, total, traps, weakest, strongest, archetype, summary };
+    }
+
+    function renderFullReport() {
+      const res = computeResults();
+      document.getElementById('rp-archetype').textContent = res.archetype;
+      document.getElementById('rp-summary').textContent = res.summary;
+      document.getElementById('rp-total').textContent = res.total;
+      document.getElementById('rp-radar-container').innerHTML = buildHexRadarSVG(res.pctScores);
+
+      const list = document.getElementById('rp-pillars-list');
+      list.innerHTML = '';
+      PILLAR_ORDER.forEach(id => {
+        const p = PILLAR_DATA[id];
+        const val = res.pctScores[id];
+        const isWeak = id === res.weakest.id;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 border-l-4';
+        card.style.borderLeftColor = p.color;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="switchTab('${id}')" class="font-bold text-xs hover:underline text-left cursor-pointer">${p.name}</button>
+            <span class="font-mono font-bold text-xs" style="color:${p.color};">${val}/100</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${val}%; background-color:${p.color};"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">${isWeak ? '⚠️ Ưu tiên rèn trước' : val >= 80 ? '✓ Thế mạnh' : 'Cần củng cố'}</span>
+            <button onclick="openBookCategory('${id}')" class="font-semibold hover:underline cursor-pointer" style="color:#B45309;">Sách gợi ý →</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      const autopsy = document.getElementById('rp-autopsy-list');
+      autopsy.innerHTML = res.traps.length === 0
+        ? `<div class="p-4 rounded-xl border text-xs" style="border-color:#10B981; background-color:rgba(16,185,129,0.08);"><strong>Ấn tượng!</strong> Bạn đã vượt qua cả 12/12 bẫy tư duy cơ bản.</div>`
+        : res.traps.map(t => `
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color:${t.color};">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">Câu ${t.qNum} · ${t.pillarName} (${t.context})</span>
+              <span class="font-bold px-2.5 py-0.5 rounded-full" style="background-color:rgba(225,29,72,0.12); color:#E11D48;">Bẫy: ${t.bias}</span>
+            </div>
+            <div class="text-xs"><strong>Bạn vừa chọn:</strong> ${t.chosenText}</div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <strong style="color:${t.color};">💡 Mô hình sửa lỗi:</strong> ${t.sharpInsight}
+            </div>
+          </div>
+        `).join('');
+
+    }
+
+    // =========================================================
+    // 10. AI COACH, SUB PLAN & UNIVERSAL MODAL
+    // =========================================================
+    function useCoachPrompt(txt) {
+      document.getElementById('coach-input').value = txt;
+      sendCoachMessage();
+    }
+
+    function sendCoachMessage() {
+      const inp = document.getElementById('coach-input');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      const log = document.getElementById('coach-chat-log');
+      if (coachTurnsLeft <= 0) {
+        log.innerHTML += `<div class="p-3 rounded-lg border text-xs" style="border-color:#4F46E5; background-color:rgba(79,70,229,0.08);">🔒 Đã hết 2/2 lượt thử đi kèm báo cáo.</div>`;
+        return;
+      }
+      log.innerHTML += `<div class="p-3 rounded-lg bg-[var(--secondary)]"><strong>Bạn:</strong> ${msg.replace(/</g, '&lt;')}</div>`;
+      inp.value = '';
+      coachTurnsLeft--;
+      document.getElementById('coach-turns-badge').textContent = `Còn ${coachTurnsLeft}/2 lượt thử`;
+
+      const l = msg.toLowerCase();
+      let r = l.includes('nghỉ việc') || l.includes('kinh doanh')
+        ? 'Hãy soi qua <strong>Tư duy Xác suất & Nghịch đảo</strong>:<br/>1. Nếu 6 tháng đầu doanh thu bằng 0đ, quỹ dự phòng của bạn chịu được bao lâu?<br/>2. Có cách nào kiểm chứng khách trả tiền ngay khi vẫn đi làm thay vì đặt cược 100% không?'
+        : l.includes('giảm giá') || l.includes('doanh số')
+        ? 'Soi bằng <strong>Tư duy Hệ thống & Bậc 2</strong>:<br/>1. Doanh số giảm là do ít khách biết, tỷ lệ chốt giảm hay khách cũ không quay lại?<br/>2. Nếu bạn giảm 25% và đối thủ cũng giảm 25% ngày mai, ai sẽ sống sót?'
+        : 'Theo khung <strong>Siêu nhận thức & Phản biện</strong>:<br/>1. Giả định ngầm nào trong tình huống này bạn đang tin là hiển nhiên nhưng chưa có dữ kiện kiểm chứng?<br/>2. Nếu quyết định này sai sau 3 tháng nữa, nguyên nhân lớn nhất sẽ là gì?';
+
+      setTimeout(() => {
+        log.innerHTML += `<div class="p-3 rounded-lg border bg-[var(--card)] leading-relaxed animate-in" style="border-color:rgba(2,132,199,0.35);"><strong style="color:#0284C7;">AI Socratic Coach:</strong> ${r}</div>`;
+      }, 300);
+    }
+
+    function showModal(eyebrow, title, bodyHtml, accent = '#4F46E5') {
+      const eb = document.getElementById('modal-eyebrow');
+      eb.textContent = eyebrow;
+      eb.style.color = accent;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('app-modal').classList.add('hidden'); }
+
+    // INIT
+    renderTabBar();
+    renderHomePillars();
+    switchTab('home');
+  </script>
+</body>
+</html>
