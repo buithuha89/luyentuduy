@@ -95,7 +95,7 @@
               <span style="color: var(--link);">Sếp hỏi vặn một câu, bạn trả lời được không?</span>
             </h1>
             <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-              Có AI thì ai cũng làm được một bản báo cáo đẹp, nhưng người được tin là người <strong class="text-[var(--foreground)]">nhìn ra chỗ sai</strong> trong đó. Bạn thử ngay một tình huống phòng họp nhé, chỉ mất 15 giây.
+              Có AI thì ai cũng làm được một bản báo cáo đẹp, nhưng người được tin là người <strong class="text-[var(--foreground)]">nhìn ra chỗ sai</strong> trong đó. Bạn thử ngay một tình huống công sở nhé, chỉ mất 15 giây.
             </p>
           </div>
 
@@ -106,33 +106,10 @@
                 <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 Thử phản xạ 15 giây
               </span>
-              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">Bẫy công sở #01</span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]" id="hero-case-count"></span>
             </div>
 
-            <p class="text-sm font-medium leading-relaxed">
-              Trong cuộc họp, trưởng nhóm nói: <em>“Tháng này tăng tiền quảng cáo gấp đôi và doanh số tăng 40%. Tháng sau cứ nhân đôi ngân sách tiếp để bứt phá!”</em>
-            </p>
-            <p class="text-xs text-[var(--muted-foreground)]">Phản xạ đầu tiên của bạn là gì?</p>
-
-            <div class="space-y-2">
-              <button onclick="answerHeroTeaser(0)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>A.</strong> Đồng ý. Doanh số tăng 40% là quá rõ rồi, phải làm nhanh.
-              </button>
-              <button onclick="answerHeroTeaser(1)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>B.</strong> Hỏi lại: mỗi đơn hàng tốn bao nhiêu tiền quảng cáo, có còn lãi không?
-              </button>
-              <button onclick="answerHeroTeaser(2)" class="hero-opt w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer">
-                <strong>C.</strong> Đề nghị cắt quảng cáo để tiết kiệm, giữ tiền cho an toàn.
-              </button>
-            </div>
-
-            <div id="hero-teaser-feedback" class="hidden rounded-xl p-3.5 border border-[var(--border)] bg-[var(--card)] text-xs space-y-2 animate-in">
-              <div id="hero-teaser-verdict" class="font-bold"></div>
-              <p id="hero-teaser-explain" class="text-[var(--muted-foreground)] leading-relaxed"></p>
-              <button onclick="startQuiz()" class="font-bold hover:underline cursor-pointer" style="color: var(--link);">
-                Làm tiếp 12 tình huống, xem mình hay mắc bẫy nào →
-              </button>
-            </div>
+            <div id="hero-case" class="space-y-4"></div>
           </div>
 
           <div class="lg:col-span-7 space-y-4 lg:self-start">
@@ -1600,6 +1577,7 @@
       });
 
       renderHomePuzzle();
+      renderHeroCase();
 
       document.getElementById('home-hex-preview').innerHTML = buildHexRadarSVG({
         logic: 78, critical: 62, systems: 45, strategic: 68, creative: 82, metacognition: 55
@@ -1872,27 +1850,57 @@
     // =========================================================
     // 9. HERO TEASER & QUIZ ENGINE
     // =========================================================
-    function answerHeroTeaser(idx) {
-      document.querySelectorAll('.hero-opt').forEach((b, i) => {
-        b.style.borderColor = i === idx ? '#4F46E5' : '';
-      });
-      const fb = document.getElementById('hero-teaser-feedback');
-      const v = document.getElementById('hero-teaser-verdict');
-      const e = document.getElementById('hero-teaser-explain');
-      fb.classList.remove('hidden');
-      if (idx === 1) {
-        v.textContent = '🎯 Chuẩn! Con số 40% không đánh lừa được bạn.';
-        v.style.color = '#10B981';
-        e.textContent = 'Quảng cáo tăng gấp đôi mà doanh số chỉ tăng 40%, tức mỗi đồng quảng cáo đang mang về ít hơn trước. Bạn đã hỏi đúng chỗ.';
-      } else if (idx === 0) {
-        v.textContent = '⚠️ Khoan! Con số 40% vừa đánh lừa bạn.';
-        v.style.color = '#FB7185';
-        e.textContent = 'Quảng cáo tăng gấp đôi mà doanh số chỉ tăng 40%, tức mỗi đồng quảng cáo đang mang về ít hơn trước. Nhân đôi tiếp có thể lỗ.';
-      } else {
-        v.textContent = '⚠️ Hơi vội. Cắt hết cũng là đoán mò.';
-        v.style.color = '#D97706';
-        e.textContent = 'Doanh số vẫn đang tăng. Cần biết mỗi đơn hàng còn lãi không, rồi mới quyết tăng, giữ hay giảm quảng cáo.';
+    // Phỏng theo chuyện báo chí đã đăng; đã đổi chi tiết, không nêu tên nhân vật.
+    const HERO_CASES = [
+      {
+        scene: '16h40, sếp nhắn: <em>“Số 37% ở trang 4 em lấy ở đâu? 17h anh gửi khách rồi.”</em> Phần đó AI tổng hợp giúp bạn. Bạn mở tài liệu gốc ra thì không thấy con số này.',
+        best: 1,
+        options: [
+          ['Hỏi lại AI con số đó lấy từ đâu, rồi gửi nguồn cho sếp.', 'AI có thể đưa ra một nguồn nghe rất thật mà không có thật. Bạn vẫn phải tự mở nguồn đó ra đọc, trong khi chỉ còn 20 phút.'],
+          ['Báo sếp là em chưa xác minh được, xin bỏ con số và gửi bản sửa trước 17h.', 'Hơi ngại, nhưng sếp kịp biết trước khi khách biết. Thiếu một con số thì báo cáo vẫn dùng được, còn sai một con số thì khách nghi ngờ cả bản.'],
+          ['Nhờ một AI khác kiểm tra, hai bên khớp nhau thì giữ lại.', 'Hai AI cùng nói một điều vẫn chưa phải bằng chứng. Nhân vật trong bài báo từng làm cách này, hai AI trả lời trái ngược và cô phải quay về đọc tài liệu gốc.']
+        ],
+        source: ['VnExpress, 07/10/2026', 'https://vnexpress.net/kiet-suc-vi-don-loi-ai-5129247.html']
+      },
+      {
+        scene: '23h30, con vừa ngủ thì sếp gửi bản kế hoạch vào nhóm: <em>“Em xem lại giúp anh, sáng mai cần nhé.”</em> Sếp không ghi gấp, nhưng đã thấy bạn đọc tin.',
+        best: 2,
+        options: [
+          ['Mở máy làm luôn, chậm trễ lại bị nghĩ là thiếu nhiệt tình.', 'Việc thì xong, nhưng có khi sếp chỉ cần lúc 11h trưa. Lần nào cũng lặng lẽ làm ngay thì lâu dần nhắn khuya sẽ thành chuyện bình thường.'],
+          ['Thả tim rồi đi ngủ, sáng mai tới công ty tính tiếp.', 'Sếp thấy thả tim sẽ hiểu là bạn đã nhận việc. Nếu 8h sếp cần mà bạn chưa mở tệp thì khó nói hơn nhiều.'],
+          ['Nhắn lại: “Anh cần trước mấy giờ, em xem kỹ phần nào ạ?”', 'Một câu hỏi là đủ biết tối nay phải thức hay sáng mai dậy sớm một chút. Nếu sếp không trả lời, bạn nhắn thêm giờ mình sẽ gửi rồi yên tâm đi ngủ.']
+        ],
+        source: ['VTC News qua CafeF, 03/08/2026', 'https://cafef.vn/kiet-suc-vi-tin-nhan-cong-viec-ngoai-gio-188260803071511575.chn']
+      },
+      {
+        scene: 'Bạn nộp bài thuyết trình. Sếp gửi lại 8 trang góp ý do AI chấm, có chỗ ngược hẳn với điều sếp dặn tuần trước. Sáng mai bạn phải trình bày rồi.',
+        best: 0,
+        options: [
+          ['Chọn ba góp ý đáng sửa nhất, hỏi sếp chốt chỗ ngược nhau rồi mới sửa.', 'Tám trang nhưng không phải ý nào cũng quan trọng như nhau. Chỗ ngược nhau chỉ sếp mới quyết được, hỏi sớm thì đỡ phải sửa hai lần.'],
+          ['Sửa hết cả 8 trang cho chắc, vì sếp đã gửi thì phải theo.', 'Bạn sẽ thức khuya mà vẫn kẹt ở chỗ ngược nhau, vì theo ý này thì sai ý kia. Sếp cũng có thể chưa đọc kỹ 8 trang đó.'],
+          ['Đưa 8 trang cho AI của mình sửa theo, vừa nhanh vừa đỡ tranh luận.', 'Lúc này AI của sếp chấm còn AI của bạn sửa, không ai thật sự quyết định. Sáng mai bị hỏi vì sao sửa như vậy, bạn sẽ khó trả lời.']
+        ],
+        source: ['VnExpress, 07/08/2026', 'https://vnexpress.net/kiet-suc-vi-hau-ha-ai-5106149.html']
       }
+    ];
+
+    function renderHeroCase(n = 0, picked) {
+      const c = HERO_CASES[n];
+      const done = picked !== undefined;
+      const last = n === HERO_CASES.length - 1;
+      document.getElementById('hero-case-count').textContent = `Tình huống ${n + 1}/${HERO_CASES.length}`;
+      document.getElementById('hero-case').innerHTML = `
+        <p class="text-sm font-medium leading-relaxed">${c.scene}</p>
+        <p class="text-xs text-[var(--muted-foreground)]">Bạn sẽ làm gì?</p>
+        <div class="space-y-2">${c.options.map(([text], i) => `
+          <button onclick="renderHeroCase(${n}, ${i})" class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[#4F46E5] transition text-xs leading-relaxed cursor-pointer" style="${i === picked ? 'border-color:#818CF8;' : ''}"><strong>${'ABC'[i]}.</strong> ${text}</button>`).join('')}</div>
+        ${done ? `<div id="hero-case-feedback" tabindex="-1" class="rounded-xl p-3.5 border border-[var(--border)] bg-[var(--card)] text-xs space-y-2 outline-none">
+          <p class="font-bold" style="color:${picked === c.best ? '#34D399' : '#FBBF24'};">${picked === c.best ? 'Cách này ổn nhất trong ba cách.' : 'Nhiều khi ta cũng làm vậy, nhưng có một rủi ro.'}</p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${c.options[picked][1]}${picked === c.best ? '' : ` Bạn thử cách ${'ABC'[c.best]} xem.`}</p>
+          <p class="text-[var(--muted-foreground)]">Phỏng theo chuyện trên <a href="${c.source[1]}" target="_blank" rel="noopener noreferrer" class="underline">${c.source[0]} ↗</a></p>
+          <button onclick="${last ? 'startQuiz()' : `renderHeroCase(${n + 1})`}" class="font-bold hover:underline cursor-pointer" style="color: var(--link);">${last ? 'Làm tiếp 12 tình huống, xem mình hay mắc bẫy nào →' : 'Tình huống tiếp theo →'}</button>
+        </div>` : ''}`;
+      if (done) document.getElementById('hero-case-feedback').focus({ preventScroll: true });
     }
 
     function startQuiz() {
