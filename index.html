@@ -17,6 +17,11 @@
       --muted-foreground: #a1a1aa;
       --link: #818cf8;
     }
+    /* Trang con: chữ trắng dịu hơn để đỡ chói */
+    #tab-pillar, #tab-books, #tab-quiz, #tab-analyzing, #tab-report, #app-modal {
+      --foreground: #E4E4E7;
+      color: var(--foreground);
+    }
     .blur-locked {
       filter: blur(7px);
       user-select: none;
@@ -54,7 +59,7 @@
           </div>
           <div class="min-w-0">
             <div class="font-extrabold text-sm tracking-tight leading-none">LuyenTuDuy<span id="brand-dot" style="color:#4F46E5;">.com</span></div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">Nền tảng nhận thức & Rèn tư duy sắc bén</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug mt-0.5">Nền tảng nhận thức & Rèn tư duy sắc bén</div>
           </div>
         </button>
 
@@ -538,7 +543,7 @@
           </button>
         </div>
         <div class="md:col-span-5 flex flex-col items-center gap-1">
-          <div id="home-hex-preview" class="w-60"></div>
+          <div id="home-hex-preview" class="w-full max-w-[340px]"></div>
           <span class="text-xs text-[var(--muted-foreground)]">Kết quả mẫu</span>
         </div>
       </div>
@@ -560,7 +565,7 @@
         <div class="absolute top-0 right-0 w-72 h-72 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #B45309 0%, transparent 70%);"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
           <div class="lg:col-span-7 space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(180,83,9,0.12); color: #D97706;">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(180,83,9,0.12); color: color-mix(in srgb, #B45309 50%, white);">
               <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               Màu sắc nhận diện: Vàng Đồng Thư Viện — Ấm áp, tinh tuyển tri thức gốc
             </div>
@@ -656,7 +661,7 @@
     <section id="tab-quiz" class="hidden max-w-2xl mx-auto space-y-6 animate-in">
       <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <button onclick="switchTab('home')" class="hover:text-[var(--foreground)] cursor-pointer">← Quay lại Trang chủ</button>
-        <span id="quiz-pillar-badge" class="px-3 py-1 rounded-full font-bold text-white" style="background-color: #2563EB;"></span>
+        <span id="quiz-pillar-badge" class="px-3 py-1 rounded-full font-bold"></span>
       </div>
 
       <div class="space-y-1.5">
@@ -705,13 +710,13 @@
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
           <div class="space-y-1">
-            <span class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;">Hồ sơ Chẩn đoán 6 Năng Lực Tư Duy</span>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--link);">Hồ sơ Chẩn đoán 6 Năng Lực Tư Duy</span>
             <h2 id="rp-archetype" class="text-2xl sm:text-3xl font-extrabold"></h2>
             <p id="rp-summary" class="text-sm text-[var(--muted-foreground)] max-w-2xl"></p>
           </div>
           <div class="shrink-0 px-5 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center">
             <div class="text-xs text-[var(--muted-foreground)]">Tổng điểm</div>
-            <div class="text-3xl font-extrabold font-mono" style="color: #4F46E5;"><span id="rp-total">64</span>/100</div>
+            <div class="text-3xl font-extrabold font-mono" style="color: var(--link);"><span id="rp-total">64</span>/100</div>
           </div>
         </div>
 
@@ -738,7 +743,7 @@
     <div class="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-xl animate-in max-h-[88vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modal-eyebrow" class="text-xs font-bold uppercase tracking-wider" style="color: #4F46E5;"></span>
+          <span id="modal-eyebrow" class="text-xs font-bold uppercase tracking-wider"></span>
           <h3 id="modal-title" class="text-lg font-extrabold mt-0.5"></h3>
         </div>
         <button onclick="closeModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-lg leading-none cursor-pointer px-1">✕</button>
@@ -751,6 +756,9 @@
     // =========================================================
     // 1. 8 COLOR-CODED TABS + BESPOKE CRYSTAL SVG EMBLEMS
     // =========================================================
+    // Chữ mang màu năng lực: pha trắng để đọc rõ trên nền tối
+    const tint = c => `color-mix(in srgb, ${c} 50%, white)`;
+
     const TABS = [
       { id: 'home', label: 'Trang chủ', color: '#4F46E5', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
       { id: 'logic', label: 'Logic & PT', color: '#2563EB', icon: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>' },
@@ -804,17 +812,20 @@
             <line x1="65" y1="66" x2="65" y2="84" stroke="#2563EB" stroke-width="1.6"/>
             <line x1="170" y1="66" x2="170" y2="84" stroke="#2563EB" stroke-width="1.6"/>
             <line x1="275" y1="66" x2="275" y2="84" stroke="#2563EB" stroke-width="1.6"/>
-            <rect x="16" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
-            <text x="65" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh A (Độc lập)</text>
-            <rect x="121" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
-            <text x="170" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh B (Độc lập)</text>
-            <rect x="226" y="84" width="98" height="34" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
-            <text x="275" y="105" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh C (Độc lập)</text>
-            <line x1="65" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
-            <line x1="170" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
-            <line x1="275" y1="118" x2="170" y2="146" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
-            <rect x="85" y="146" width="170" height="32" rx="16" fill="#2563EB"/>
-            <text x="170" y="166" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MECE → Kết luận rành mạch</text>
+            <rect x="16" y="84" width="98" height="40" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="65" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh A</text>
+            <text x="65" y="115" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="400">(Độc lập)</text>
+            <rect x="121" y="84" width="98" height="40" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="170" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh B</text>
+            <text x="170" y="115" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="400">(Độc lập)</text>
+            <rect x="226" y="84" width="98" height="40" rx="8" fill="var(--card)" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="275" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Nhánh C</text>
+            <text x="275" y="115" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="400">(Độc lập)</text>
+            <line x1="65" y1="124" x2="170" y2="148" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="170" y1="124" x2="170" y2="148" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="275" y1="124" x2="170" y2="148" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <rect x="60" y="148" width="220" height="32" rx="16" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="170" y="168" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">MECE → Kết luận rành mạch</text>
           </svg>
         `,
         miniPractice: {
@@ -843,20 +854,21 @@
         challengeDesc: '7 ngày × 10 phút nhận diện 15 lỗi ngụy biện đời thực, lọc tin giả và phản biện câu trả lời sai của AI.',
         svgDiagram: `
           <svg viewBox="0 0 340 190" class="w-full h-auto">
-            <rect x="14" y="20" width="92" height="150" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="60" y="45" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">Thông tin thô</text>
-            <text x="60" y="75" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Tin đồn / Ads</text>
-            <text x="60" y="102" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Số liệu AI</text>
-            <text x="60" y="129" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Ý kiến đám đông</text>
-            <polygon points="122,30 198,64 198,126 122,160" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-width="2"/>
-            <text x="158" y="88" text-anchor="middle" fill="#E11D48" font-size="12" font-weight="700">BỘ LỌC</text>
-            <text x="158" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Bằng chứng</text>
-            <text x="158" y="122" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">&amp; Logic</text>
-            <line x1="198" y1="95" x2="226" y2="95" stroke="#E11D48" stroke-width="2"/>
+            <rect x="1" y="16" width="108" height="158" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="55" y="42" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">Thông tin thô</text>
+            <text x="55" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Tin đồn / Ads</text>
+            <text x="55" y="99" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">• Số liệu AI</text>
+            <text x="55" y="126" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="400">• Ý kiến</text>
+            <text x="55" y="142" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="400">đám đông</text>
+            <polygon points="114,24 210,60 210,130 114,166" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-width="2"/>
+            <text x="162" y="88" text-anchor="middle" fill="${tint('#E11D48')}" font-size="12" font-weight="700">BỘ LỌC</text>
+            <text x="162" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Bằng chứng</text>
+            <text x="162" y="122" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">&amp; Logic</text>
+            <line x1="210" y1="95" x2="226" y2="95" stroke="#E11D48" stroke-width="2"/>
             <polygon points="222,89 232,95 222,101" fill="#E11D48"/>
-            <rect x="234" y="55" width="94" height="80" rx="12" fill="#E11D48"/>
-            <text x="281" y="90" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Phán đoán</text>
-            <text x="281" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">độc lập</text>
+            <rect x="234" y="55" width="102" height="80" rx="12" fill="#E11D48" fill-opacity="0.18" stroke="#E11D48" stroke-width="1.6"/>
+            <text x="285" y="90" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Phán đoán</text>
+            <text x="285" y="108" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">độc lập</text>
           </svg>
         `,
         miniPractice: {
@@ -886,15 +898,17 @@
         svgDiagram: `
           <svg viewBox="0 0 340 190" class="w-full h-auto">
             <circle cx="170" cy="95" r="64" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4"/>
-            <rect x="115" y="14" width="110" height="30" rx="8" fill="#0D9488"/>
-            <text x="170" y="33" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Áp lực doanh số</text>
+            <rect x="102" y="14" width="136" height="32" rx="8" fill="#0F2A2B" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="170" y="34" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Áp lực doanh số</text>
             <rect x="224" y="80" width="104" height="32" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
             <text x="276" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Giảm giá sốc</text>
-            <rect x="110" y="146" width="120" height="30" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
-            <text x="170" y="165" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Khách chờ sale mới mua</text>
-            <rect x="12" y="80" width="104" height="32" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
-            <text x="64" y="100" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Tụt doanh thu gốc</text>
-            <text x="170" y="92" text-anchor="middle" fill="#0D9488" font-size="12" font-weight="800">VÒNG LẶP</text>
+            <rect x="110" y="140" width="120" height="42" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="170" y="157" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Khách chờ</text>
+            <text x="170" y="173" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">sale mới mua</text>
+            <rect x="12" y="75" width="104" height="42" rx="8" fill="var(--card)" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="64" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">Tụt doanh</text>
+            <text x="64" y="108" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">thu gốc</text>
+            <text x="170" y="92" text-anchor="middle" fill="${tint('#0D9488')}" font-size="12" font-weight="800">VÒNG LẶP</text>
             <text x="170" y="108" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Củng cố ngược</text>
           </svg>
         `,
@@ -928,17 +942,20 @@
         challengeDesc: '7 ngày × 10 phút thực hành Tư duy Bậc 2, tính Giá trị kỳ vọng và thiết kế quyết định ít hối tiếc.',
         svgDiagram: `
           <svg viewBox="0 0 340 190" class="w-full h-auto">
-            <rect x="14" y="76" width="84" height="38" rx="8" fill="#7C3AED"/>
-            <text x="56" y="99" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Quyết định</text>
+            <rect x="6" y="76" width="92" height="38" rx="8" fill="#7C3AED" fill-opacity="0.18" stroke="#7C3AED" stroke-width="1.6"/>
+            <text x="52" y="99" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Quyết định</text>
             <line x1="98" y1="88" x2="144" y2="42" stroke="#7C3AED" stroke-width="1.8"/>
             <line x1="98" y1="102" x2="144" y2="148" stroke="#7C3AED" stroke-width="1.8"/>
-            <rect x="144" y="22" width="182" height="40" rx="8" fill="var(--card)" stroke="#10B981" stroke-width="1.6"/>
-            <text x="156" y="40" fill="#10B981" font-size="12" font-weight="700">Kịch bản A (65%) → Bậc 2:</text>
-            <text x="156" y="55" fill="var(--muted-foreground)" font-size="12">Lợi thế dài hạn, ít rủi ro chết</text>
-            <rect x="144" y="128" width="182" height="40" rx="8" fill="var(--card)" stroke="#E11D48" stroke-width="1.6"/>
-            <text x="156" y="146" fill="#E11D48" font-size="12" font-weight="700">Kịch bản B (35%) → Bậc 2:</text>
-            <text x="156" y="161" fill="var(--muted-foreground)" font-size="12">Kế hoạch cắt lỗ &amp; phương án dự phòng</text>
-            <text x="195" y="100" text-anchor="middle" fill="#7C3AED" font-size="12" font-weight="700">Đặt cược theo xác suất (Không trắng/đen)</text>
+            <rect x="144" y="10" width="190" height="58" rx="8" fill="var(--card)" stroke="#10B981" stroke-width="1.6"/>
+            <text x="154" y="28" fill="#10B981" font-size="12" font-weight="700">Kịch bản A (65%) → Bậc 2:</text>
+            <text x="154" y="44" fill="var(--muted-foreground)" font-size="12">Lợi thế dài hạn,</text>
+            <text x="154" y="59" fill="var(--muted-foreground)" font-size="12">ít rủi ro chết</text>
+            <rect x="144" y="122" width="190" height="58" rx="8" fill="var(--card)" stroke="#E11D48" stroke-width="1.6"/>
+            <text x="154" y="140" fill="${tint('#E11D48')}" font-size="12" font-weight="700">Kịch bản B (35%) → Bậc 2:</text>
+            <text x="154" y="156" fill="var(--muted-foreground)" font-size="12">Kế hoạch cắt lỗ &amp;</text>
+            <text x="154" y="171" fill="var(--muted-foreground)" font-size="12">phương án dự phòng</text>
+            <text x="228" y="92" text-anchor="middle" fill="${tint('#7C3AED')}" font-size="12" font-weight="700">Đặt cược theo xác suất</text>
+            <text x="228" y="108" text-anchor="middle" fill="${tint('#7C3AED')}" font-size="12" font-weight="700">(Không trắng/đen)</text>
           </svg>
         `,
         miniPractice: {
@@ -971,8 +988,8 @@
         challengeDesc: '7 ngày × 10 phút thực hành First Principles, Tư duy Nghịch đảo và kết nối liên ngành vượt AI.',
         svgDiagram: `
           <svg viewBox="0 0 340 190" class="w-full h-auto">
-            <rect x="14" y="76" width="80" height="38" rx="8" fill="var(--card)" stroke="#D97706" stroke-width="1.8"/>
-            <text x="54" y="99" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Lối mòn cũ</text>
+            <rect x="2" y="76" width="92" height="38" rx="8" fill="var(--card)" stroke="#D97706" stroke-width="1.8"/>
+            <text x="48" y="99" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Lối mòn cũ</text>
             <path d="M94 95 L155 32 M94 95 L165 95 M94 95 L155 158" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
             <circle cx="170" cy="32" r="14" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
             <text x="170" y="36" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">A</text>
@@ -981,9 +998,9 @@
             <circle cx="170" cy="158" r="14" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
             <text x="170" y="162" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">C</text>
             <path d="M184 32 L242 95 M194 95 L242 95 M184 158 L242 95" stroke="#D97706" stroke-width="1.8"/>
-            <rect x="242" y="70" width="88" height="50" rx="12" fill="#D97706"/>
-            <text x="286" y="92" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Đột phá</text>
-            <text x="286" y="108" text-anchor="middle" fill="#ffffff" font-size="12">Liên ngành</text>
+            <rect x="242" y="70" width="94" height="50" rx="12" fill="#D97706" fill-opacity="0.18" stroke="#D97706" stroke-width="1.6"/>
+            <text x="289" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Đột phá</text>
+            <text x="289" y="108" text-anchor="middle" fill="var(--foreground)" font-size="12">Liên ngành</text>
           </svg>
         `,
         miniPractice: {
@@ -1016,11 +1033,11 @@
         challengeDesc: '7 ngày × 10 phút rèn Nhật ký Quyết định, kiểm tra hiểu thật bằng kỹ thuật Feynman và làm chủ sự tập trung.',
         svgDiagram: `
           <svg viewBox="0 0 340 190" class="w-full h-auto">
-            <circle cx="170" cy="95" r="74" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4"/>
-            <text x="170" y="38" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="800">SIÊU NHẬN THỨC (Người quan sát)</text>
-            <circle cx="170" cy="108" r="44" fill="var(--card)" stroke="#0284C7" stroke-width="2"/>
-            <text x="170" y="103" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Suy nghĩ</text>
-            <text x="170" y="119" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">&amp; Cảm xúc</text>
+            <circle cx="170" cy="95" r="70" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="170" y="14" text-anchor="middle" fill="${tint('#0284C7')}" font-size="12" font-weight="800">SIÊU NHẬN THỨC (Người quan sát)</text>
+            <circle cx="170" cy="95" r="44" fill="var(--card)" stroke="#0284C7" stroke-width="2"/>
+            <text x="170" y="91" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Suy nghĩ</text>
+            <text x="170" y="107" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">&amp; Cảm xúc</text>
             <text x="170" y="182" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Tự soi: "Mình đang hiểu thật hay chỉ tưởng hiểu?"</text>
           </svg>
         `,
@@ -1301,9 +1318,10 @@
         const btn = document.createElement('button');
         btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-semibold transition whitespace-nowrap cursor-pointer border';
         if (isActive) {
-          btn.style.backgroundColor = t.color;
-          btn.style.borderColor = t.color;
-          btn.style.color = '#ffffff';
+          const isHome = t.id === 'home';
+          btn.style.backgroundColor = isHome ? t.color : t.color + '33';
+          btn.style.borderColor = isHome ? t.color : t.color + '80';
+          btn.style.color = isHome ? '#ffffff' : tint(t.color);
         } else if (t.id === 'books') {
           btn.style.backgroundColor = 'rgba(180,83,9,0.08)';
           btn.style.borderColor = 'rgba(180,83,9,0.35)';
@@ -1314,18 +1332,12 @@
           btn.classList.add('text-[var(--muted-foreground)]', 'hover:bg-[var(--card)]', 'hover:text-[var(--foreground)]');
         }
         btn.innerHTML = `
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="${isActive ? '#ffffff' : t.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="${isActive ? 'currentColor' : t.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
           <span>${t.label}</span>
         `;
         btn.onclick = () => switchTab(t.id);
         bar.appendChild(btn);
       });
-    }
-
-    function applyThemeIdentity(color) {
-      document.getElementById('top-accent-stripe').style.backgroundColor = color;
-      document.getElementById('brand-logo-box').style.backgroundColor = color;
-      document.getElementById('brand-dot').style.color = color;
     }
 
     function hideAllSections() {
@@ -1337,8 +1349,6 @@
     function switchTab(tabId) {
       activeTab = tabId;
       hideAllSections();
-      const tabMeta = TABS.find(t => t.id === tabId) || TABS[0];
-      applyThemeIdentity(tabMeta.color);
       renderTabBar();
 
       if (tabId === 'home') {
@@ -1416,11 +1426,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative">
               <div class="lg:col-span-7 space-y-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 shrink-0 shadow-sm" style="border-color:${p.color};">
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 shrink-0 shadow-sm" style="border-color:${p.color}66;">
                     ${PILLAR_EMBLEMS[pid]}
                   </div>
                   <div class="space-y-1 min-w-0">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: ${p.color}18; color: ${p.color};">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background-color: ${p.color}18; color:${tint(p.color)};">
                       <span class="w-1.5 h-1.5 rounded-full" style="background-color:${p.color};"></span>
                       Nhận diện sắc thái tâm lý
                     </div>
@@ -1428,12 +1438,12 @@
                   </div>
                 </div>
                 <div class="text-xs font-medium px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
-                  <strong style="color:${p.color};">Màu sắc:</strong> ${p.colorNote}
+                  <strong style="color:${tint(p.color)};">Màu sắc:</strong> ${p.colorNote}
                 </div>
                 <div class="text-xs font-semibold text-[var(--muted-foreground)]">${p.en} · Nguồn phân loại: <span class="text-[var(--foreground)]">${p.source}</span></div>
                 <p class="text-sm text-[var(--muted-foreground)] leading-relaxed pt-1">${p.whyNow}</p>
                 <div class="flex flex-wrap gap-2.5 pt-2">
-                  <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl text-white font-bold text-xs hover:opacity-90 cursor-pointer" style="background-color: ${p.color};">
+                  <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl text-white font-bold text-xs hover:opacity-90 cursor-pointer" style="background-color: #4F46E5;">
                     Đo điểm ${p.short} của bạn ngay →
                   </button>
                   <button onclick="openBookCategory('${pid}')" class="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-xs hover:bg-[var(--secondary)] cursor-pointer">
@@ -1450,8 +1460,8 @@
 
           <div class="grid grid-cols-1 ${p.definitions.length > 1 ? 'md:grid-cols-2' : ''} gap-4">
             ${p.definitions.map(d => `
-              <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color: ${p.color};">
-                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${p.color};">Định nghĩa</span>
+              <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color: ${p.color}80;">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color:${tint(p.color)};">Định nghĩa</span>
                 <h2 class="text-base font-extrabold">${d.term}</h2>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
               </div>
@@ -1465,39 +1475,39 @@
                 Bộ công cụ & Mô hình cốt lõi bạn sẽ làm chủ
               </h3>
               <ul class="space-y-2 text-xs text-[var(--foreground)]">
-                ${p.models.map(m => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center gap-2"><span style="color:${p.color}; font-weight:700;">◆</span><span>${m}</span></li>`).join('')}
+                ${p.models.map(m => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center gap-2"><span style="color:${tint(p.color)}; font-weight:700;">◆</span><span>${m}</span></li>`).join('')}
               </ul>
             </div>
 
             <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3">
               <h3 class="font-bold text-sm flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full" style="background-color:#E11D48;"></span>
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color:#FB7185;"></span>
                 Các điểm mù thường gặp khi thiếu năng lực này
               </h3>
               <ul class="space-y-2 text-xs text-[var(--foreground)]">
-                ${p.pitfalls.map(pt => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start gap-2"><span style="color:#E11D48; font-weight:700;">✕</span><span>${pt}</span></li>`).join('')}
+                ${p.pitfalls.map(pt => `<li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start gap-2"><span style="color:#FB7185; font-weight:700;">✕</span><span>${pt}</span></li>`).join('')}
               </ul>
             </div>
           </div>
 
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider" style="color:${p.color};">Thực hành phản xạ nhanh (1 tình huống mẫu)</span>
+              <span class="text-xs font-bold uppercase tracking-wider" style="color:${tint(p.color)};">Thực hành phản xạ nhanh (1 tình huống mẫu)</span>
               <span class="text-xs text-[var(--muted-foreground)]">Bấm để tự kiểm chứng</span>
             </div>
             <p class="text-sm font-semibold leading-relaxed">${p.miniPractice.q}</p>
-            <button onclick="document.getElementById('sheet-ans-${pid}').classList.toggle('hidden')" class="px-4 py-2 rounded-lg text-white font-semibold text-xs cursor-pointer" style="background-color:${p.color};">
+            <button onclick="document.getElementById('sheet-ans-${pid}').classList.toggle('hidden')" class="px-4 py-2 rounded-lg text-white font-semibold text-xs hover:opacity-90 cursor-pointer" style="background-color: #4F46E5;">
               Xem phân tích sắc bén ↓
             </button>
             <div id="sheet-ans-${pid}" class="hidden p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed text-[var(--foreground)] animate-in">
-              <strong style="color:${p.color};">Phân tích chuẩn:</strong> ${p.miniPractice.a}
+              <strong style="color:${tint(p.color)};">Phân tích chuẩn:</strong> ${p.miniPractice.a}
             </div>
           </div>
 
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">Sách nền tảng & Checklist đi kèm cho ${p.name}</h3>
-              <button onclick="openBookCategory('${pid}')" class="text-xs font-bold hover:underline cursor-pointer" style="color:#B45309;">Xem toàn bộ Góc Sách →</button>
+              <button onclick="openBookCategory('${pid}')" class="text-xs font-bold hover:underline cursor-pointer" style="color:${tint('#B45309')};">Xem toàn bộ Góc Sách →</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${relatedBooks.map(b => renderBookCardHTML(b)).join('')}
@@ -1524,9 +1534,9 @@
         const btn = document.createElement('button');
         btn.className = 'px-3 py-1.5 rounded-full font-semibold transition cursor-pointer border';
         if (active) {
-          btn.style.backgroundColor = f.color;
-          btn.style.borderColor = f.color;
-          btn.style.color = '#ffffff';
+          btn.style.backgroundColor = f.color + '33';
+          btn.style.borderColor = f.color + '80';
+          btn.style.color = tint(f.color);
         } else {
           btn.classList.add('border-[var(--border)]', 'bg-[var(--card)]', 'text-[var(--muted-foreground)]', 'hover:text-[var(--foreground)]');
         }
@@ -1545,12 +1555,12 @@
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
           <div class="space-y-3">
             <div class="flex items-start gap-3.5">
-              <div class="w-16 h-22 rounded-lg shrink-0 p-2 flex flex-col justify-between text-white shadow-sm relative overflow-hidden" style="background: linear-gradient(145deg, ${p.color}, #18182E);">
+              <div class="w-16 h-20 rounded-lg shrink-0 p-2 flex flex-col justify-between text-white shadow-sm relative overflow-hidden" style="background: linear-gradient(145deg, color-mix(in srgb, ${p.color} 45%, #18182E), #18182E);">
                 <div class="text-xs font-extrabold opacity-90 leading-tight">${p.short}</div>
                 <div class="w-7 h-0.5 bg-white/70 rounded"></div>
               </div>
               <div class="min-w-0 space-y-1">
-                <span class="inline-block text-xs font-bold px-2 py-0.5 rounded" style="background-color:${p.color}18; color:${p.color};">${p.short}</span>
+                <span class="inline-block text-xs font-bold px-2 py-0.5 rounded" style="background-color:${p.color}18; color:${tint(p.color)};">${p.short}</span>
                 <h4 class="font-extrabold text-sm leading-snug">${b.title}</h4>
                 <div class="text-xs text-[var(--muted-foreground)]">${b.author}</div>
               </div>
@@ -1567,7 +1577,7 @@
               <button onclick="openBookReviewModal('${b.id}')" class="py-2 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold cursor-pointer">
                 📖 Review & Bóc tách
               </button>
-              <button onclick="openChecklistModal('${b.id}')" class="py-2 px-2.5 rounded-lg text-white text-xs font-bold hover:opacity-90 cursor-pointer" style="background-color:${p.color};">
+              <button onclick="openChecklistModal('${b.id}')" class="py-2 px-2.5 rounded-lg text-xs font-bold hover:opacity-90 cursor-pointer" style="background-color:rgba(79,70,229,0.18); color:var(--link);">
                 ✓ Checklist
               </button>
             </div>
@@ -1581,11 +1591,11 @@
       const p = PILLAR_DATA[b.pillar];
       showModal('Review & Bóc tách Thực chiến VN', `${b.title} (${b.enTitle})`, `
         <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-          <div class="font-bold" style="color:${p.color};">Tinh hoa cốt lõi:</div>
+          <div class="font-bold" style="color:${tint(p.color)};">Tinh hoa cốt lõi:</div>
           <p>${b.reviewSummary}</p>
         </div>
         <div class="flex gap-2 pt-1">
-          <button onclick="openChecklistModal('${b.id}')" class="flex-1 py-2.5 rounded-xl text-white font-bold cursor-pointer" style="background-color:${p.color};">Xem Bộ Checklist Hành Vi</button>
+          <button onclick="openChecklistModal('${b.id}')" class="flex-1 py-2.5 rounded-xl text-white font-bold hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">Xem Bộ Checklist Hành Vi</button>
           <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold cursor-pointer">Đóng</button>
         </div>
       `, p.color);
@@ -1597,7 +1607,7 @@
       showModal('Công cụ đi kèm', `Bộ Checklist Hành Vi: ${b.title}`, `
         <p class="text-[var(--muted-foreground)]">Biến kiến thức trong sách thành <strong>Checklist hành vi theo dõi 7–30 ngày</strong>:</p>
         <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-          <div class="font-bold text-xs uppercase tracking-wider" style="color:${p.color};">3 hành vi áp dụng ngay:</div>
+          <div class="font-bold text-xs uppercase tracking-wider" style="color:${tint(p.color)};">3 hành vi áp dụng ngay:</div>
           ${b.checklistItems.map((item, idx) => `<div class="flex items-start gap-2"><span class="font-bold" style="color:#10B981;">☐</span><span><strong>Bước ${idx + 1}:</strong> ${item}</span></div>`).join('')}
         </div>
         <div class="flex flex-col sm:flex-row gap-2 pt-1">
@@ -1635,7 +1645,7 @@
       ];
 
       return `
-        <svg viewBox="0 0 340 285" class="w-full h-auto">
+        <svg viewBox="-20 0 380 285" class="w-full h-auto">
           <polygon points="${ring(100)}" fill="none" stroke="var(--border)" stroke-width="1" />
           <polygon points="${ring(75)}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
           <polygon points="${ring(50)}" fill="none" stroke="var(--border)" stroke-width="1" />
@@ -1653,8 +1663,8 @@
             const meta = PILLAR_DATA[id];
             const lp = labelPos[i];
             return `
-              <text x="${lp.x}" y="${lp.y}" text-anchor="${lp.anchor}" fill="var(--foreground)" font-size="12" font-weight="700">${meta.short}</text>
-              <text x="${lp.x}" y="${lp.y + 15}" text-anchor="${lp.anchor}" fill="${meta.color}" font-size="12" font-weight="700">${pctScores[id]}%</text>
+              <text x="${lp.x}" y="${lp.y}" text-anchor="${lp.anchor}" fill="var(--foreground)" font-size="16" font-weight="700">${meta.short}</text>
+              <text x="${lp.x}" y="${lp.y + 18}" text-anchor="${lp.anchor}" fill="${tint(meta.color)}" font-size="16" font-weight="700">${pctScores[id]}%</text>
             `;
           }).join('')}
         </svg>
@@ -1699,23 +1709,22 @@
     function renderQuestion() {
       const qObj = QUESTIONS[currentQ];
       const p = PILLAR_DATA[qObj.pillar];
-      applyThemeIdentity(p.color);
 
       const badge = document.getElementById('quiz-pillar-badge');
       badge.textContent = p.name;
-      badge.style.backgroundColor = p.color;
+      badge.style.backgroundColor = p.color + '33';
+      badge.style.color = tint(p.color);
 
       document.getElementById('quiz-num').textContent = currentQ + 1;
       const pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
       document.getElementById('quiz-pct').textContent = pct + '%';
       const bar = document.getElementById('quiz-progress-bar');
       bar.style.width = pct + '%';
-      bar.style.backgroundColor = p.color;
 
       const ctx = document.getElementById('quiz-context-tag');
       ctx.textContent = qObj.context;
       ctx.style.backgroundColor = p.color + '18';
-      ctx.style.color = p.color;
+      ctx.style.color = tint(p.color);
 
       document.getElementById('quiz-question').textContent = qObj.q;
 
@@ -1725,8 +1734,8 @@
         const isSel = answers[currentQ] === i;
         const btn = document.createElement('button');
         btn.className = 'w-full text-left p-4 rounded-xl border transition cursor-pointer flex items-start gap-3 text-sm leading-relaxed';
-        btn.style.borderColor = isSel ? p.color : 'var(--border)';
-        btn.style.backgroundColor = isSel ? (p.color + '12') : 'var(--background)';
+        btn.style.borderColor = isSel ? '#4F46E5' : 'var(--border)';
+        btn.style.backgroundColor = isSel ? 'rgba(79,70,229,0.18)' : 'var(--background)';
         btn.innerHTML = `<span class="w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${ltr}</span><span>${qObj.options[i].text}</span>`;
         btn.onclick = () => {
           answers[currentQ] = i;
@@ -1744,7 +1753,6 @@
 
     function runAnalyzing() {
       hideAllSections();
-      applyThemeIdentity('#4F46E5');
       document.getElementById('tab-analyzing').classList.remove('hidden');
       const steps = ['step-a1', 'step-a2', 'step-a3'].map(id => document.getElementById(id));
       steps.forEach(s => { s.classList.add('opacity-40'); s.querySelector('span').textContent = '⏳'; });
@@ -1808,18 +1816,18 @@
         const isWeak = id === res.weakest.id;
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 border-l-4';
-        card.style.borderLeftColor = p.color;
+        card.style.borderLeftColor = p.color + '80';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button onclick="switchTab('${id}')" class="font-bold text-xs hover:underline text-left cursor-pointer">${p.name}</button>
-            <span class="font-mono font-bold text-xs" style="color:${p.color};">${val}/100</span>
+            <span class="font-mono font-bold text-xs" style="color:${tint(p.color)};">${val}/100</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-            <div class="h-full rounded-full" style="width:${val}%; background-color:${p.color};"></div>
+            <div class="h-full rounded-full" style="width:${val}%; background-color:${p.color}CC;"></div>
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="text-[var(--muted-foreground)]">${isWeak ? '⚠️ Ưu tiên rèn trước' : val >= 80 ? '✓ Thế mạnh' : 'Cần củng cố'}</span>
-            <button onclick="openBookCategory('${id}')" class="font-semibold hover:underline cursor-pointer" style="color:#B45309;">Sách gợi ý →</button>
+            <button onclick="openBookCategory('${id}')" class="font-semibold hover:underline cursor-pointer" style="color:${tint('#B45309')};">Sách gợi ý →</button>
           </div>
         `;
         list.appendChild(card);
@@ -1829,14 +1837,14 @@
       autopsy.innerHTML = res.traps.length === 0
         ? `<div class="p-4 rounded-xl border text-xs" style="border-color:#10B981; background-color:rgba(16,185,129,0.08);"><strong>Ấn tượng!</strong> Bạn đã vượt qua cả 12/12 bẫy tư duy cơ bản.</div>`
         : res.traps.map(t => `
-          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color:${t.color};">
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color:${t.color}80;">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span class="font-semibold text-[var(--muted-foreground)]">Câu ${t.qNum} · ${t.pillarName} (${t.context})</span>
-              <span class="font-bold px-2.5 py-0.5 rounded-full" style="background-color:rgba(225,29,72,0.12); color:#E11D48;">Bẫy: ${t.bias}</span>
+              <span class="font-bold px-2.5 py-0.5 rounded-full" style="background-color:rgba(225,29,72,0.12); color:#FB7185;">Bẫy: ${t.bias}</span>
             </div>
             <div class="text-xs"><strong>Bạn vừa chọn:</strong> ${t.chosenText}</div>
             <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-              <strong style="color:${t.color};">💡 Mô hình sửa lỗi:</strong> ${t.sharpInsight}
+              <strong style="color:${tint(t.color)};">💡 Mô hình sửa lỗi:</strong> ${t.sharpInsight}
             </div>
           </div>
         `).join('');
@@ -1846,10 +1854,10 @@
     // =========================================================
     // 10. UNIVERSAL MODAL
     // =========================================================
-    function showModal(eyebrow, title, bodyHtml, accent = '#4F46E5') {
+    function showModal(eyebrow, title, bodyHtml, accent) {
       const eb = document.getElementById('modal-eyebrow');
       eb.textContent = eyebrow;
-      eb.style.color = accent;
+      eb.style.color = tint(accent);
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-body').innerHTML = bodyHtml;
       document.getElementById('app-modal').classList.remove('hidden');
