@@ -1453,9 +1453,9 @@
             <span class="text-xs font-bold" style="color:var(--link);">Câu đố ${HOME_CARDS[pid][0]} · ${z.kind}</span>
             <h3 class="text-base font-bold leading-relaxed">${z.q}</h3>
             <div class="space-y-2">${z.options.map((o, i) => `
-              <button onclick="answerPuzzle('${elId}', '${pid}', ${i})" ${done ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border bg-[var(--background)] text-sm leading-relaxed ${done ? '' : 'hover:border-[#818CF8] cursor-pointer'}" style="${done && i === z.correct ? 'border-color:#10B981;' : done && i === picked ? 'border-color:#FB7185;' : done ? 'opacity:.6;' : ''}"><strong>${done && i === z.correct ? '✓' : done && i === picked ? '✕' : 'ABC'[i] + '.'}</strong> ${o}</button>`).join('')}</div>
+              <button onclick="answerPuzzle('${elId}', '${pid}', ${i})" ${done ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed ${done ? '' : 'hover:border-[#818CF8] cursor-pointer'}" style="${done && i === z.correct ? 'border-color:#10B981;' : done && i === picked ? 'border-color:#FB7185;' : done ? 'opacity:.6;' : ''}"><strong>${done && i === z.correct ? '✓' : done && i === picked ? '✕' : 'ABC'[i] + '.'}</strong> ${o}</button>`).join('')}</div>
             ${done ? `<div class="puzzle-feedback rounded-xl p-4 border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed space-y-2 outline-none" tabindex="-1">
-              <p class="font-bold" style="color:${puzzleRight(pid) ? '#34D399' : '#FB7185'};">${puzzleRight(pid) ? 'Chính xác!' : 'Chưa đúng, nhưng rất nhiều người cũng chọn nhầm ở câu này.'}</p>
+              <p class="font-bold" style="color:${puzzleRight(pid) ? '#34D399' : '#FB7185'};">${puzzleRight(pid) ? 'Chính xác!' : 'Chưa đúng. Câu này rất dễ chọn nhầm.'}</p>
               <p class="text-[var(--muted-foreground)]">${z.why}</p>
               <button onclick="${action[0]}" class="px-4 py-2.5 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">${action[1]}</button>
             </div>` : ''}
@@ -1485,7 +1485,7 @@
               <span class="block text-sm font-bold"><span style="color:${puzzleRight(id) ? '#34D399' : '#FB7185'};">${puzzleRight(id) ? '✓' : '✕'}</span> ${HOME_CARDS[id][0]}</span>
               <span class="block text-xs text-[var(--muted-foreground)] mt-1">${puzzleRight(id) ? 'Bạn đã tránh được cái bẫy ở câu này.' : 'Bấm vào đây để xem cách tập.'}</span>
             </button>`).join('')}</div>
-          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Mỗi loại tư duy mới có một câu, nên đây là cảm nhận ban đầu chứ chưa phải thước đo thông minh. Bạn làm tiếp 12 tình huống đi làm để thấy rõ hơn mình mạnh ở đâu.</p>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Đây chỉ là cảm nhận ban đầu, chưa phải thước đo trí thông minh, vì mỗi loại tư duy bạn mới thử một câu. Bạn làm tiếp 12 tình huống đi làm để thấy rõ hơn mình mạnh ở đâu.</p>
           <div class="flex flex-wrap gap-3">
             <button onclick="startQuiz()" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">Làm 12 tình huống (3 phút) →</button>
             <button onclick="PILLAR_ORDER.forEach(id => delete puzzleAnswers[id]); renderHomePuzzle()" class="px-5 py-3 rounded-xl border border-[var(--border)] font-semibold text-sm hover:bg-[var(--secondary)] cursor-pointer">Chơi lại</button>
