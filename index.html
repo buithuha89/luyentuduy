@@ -374,6 +374,16 @@
         <div id="home-puzzle"></div>
       </div>
 
+      <!-- XU HƯỚNG: 6 NỖI LO CỦA NGƯỜI ĐI LÀM, MỖI THẺ DẪN TỚI MỘT CÁCH NGHĨ -->
+      <div class="space-y-5">
+        <div class="max-w-3xl space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--link);">Chuyện của thời này</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold !leading-snug [text-wrap:balance]">6 điều nhiều người đi làm đang lo</h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Các con số dưới đây lấy từ những khảo sát công bố trong năm 2025 và 2026. Ở mỗi thẻ có một việc nhỏ để bạn làm ngay hôm nay.</p>
+        </div>
+        <div id="home-trends" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
       <!-- SECTION 3: 6 TRỤ CỘT NĂNG LỰC + 6 CRYSTAL GALLERY BANNER -->
       <div class="space-y-5">
         <div class="max-w-3xl space-y-1.5">
@@ -1503,6 +1513,61 @@
         </div>`;
     }
 
+    // Số liệu đã đối chiếu với bài gốc ở url; sửa số thì phải mở lại nguồn
+    const TRENDS = [
+      {
+        pillar: 'strategic', title: 'Vài năm nữa, liệu AI có làm luôn phần việc của mình không?',
+        fact: 'Theo báo cáo của UNDP, 61% người Việt được khảo sát lo mất việc hoặc không tìm được việc vì AI. Con số này cho biết bao nhiêu người đang lo, không phải bao nhiêu người sẽ mất việc.',
+        today: 'Bạn ghi ra năm việc mình làm trong tuần, khoanh lại việc cần phán đoán hoặc thuyết phục người khác, rồi dành thêm 30 phút cho việc đó.',
+        source: 'VietnamNet dẫn UNDP, 12/2025', url: 'https://vietnamnet.vn/en/61-vietnamese-people-fear-job-loss-or-unemployment-due-to-ai-2469645.html'
+      },
+      {
+        pillar: 'metacognition', title: 'Mình vừa quen công cụ này, mọi người đã chuyển sang công cụ khác',
+        fact: 'Microsoft khảo sát 2.000 người đi làm tại Việt Nam. Trong số người dùng AI, 82% sợ bị tụt lại nếu không thích nghi nhanh, còn mức chung toàn cầu là 65%.',
+        today: 'Bạn chọn một công cụ cho một việc hay làm, dùng trong hai tuần và ghi lại mỗi lần tiết kiệm được bao nhiêu phút.',
+        source: 'Vietnam Investment Review dẫn Microsoft, 6/2026', url: 'https://vir.com.vn/vietnams-workforce-ready-for-ai-era-155504.html'
+      },
+      {
+        pillar: 'logic', title: 'AI viết nháp rất nhanh, nhưng mình lại mất cả buổi để sửa',
+        fact: 'Khảo sát của Anphabe tại Việt Nam ghi nhận 62% người đi làm thấy AI giúp tạo bản nháp nhanh hơn, nhưng 43% phải tốn thêm thời gian kiểm tra và làm lại.',
+        today: 'Trước khi nhờ AI, bạn viết sẵn ba dòng: ai sẽ đọc, họ cần biết điều gì và bạn muốn họ làm gì sau khi đọc.',
+        source: 'Dân trí dẫn Anphabe, 11/2026', url: 'https://dantri.com.vn/lao-dong-viec-lam/do-tien-vao-ai-quan-ly-lan-nhan-vien-viet-nhoc-vi-ganh-them-viec-20261109143717358.htm'
+      },
+      {
+        pillar: 'systems', title: 'Công ty đã có AI rồi, sao mình vẫn bận hơn trước?',
+        fact: 'Cũng theo Anphabe, 59% người đi làm ở Việt Nam cho biết yêu cầu công việc đã tăng từ khi có AI, và 60% nói các đầu việc không cần thiết vẫn chưa được loại bỏ.',
+        today: 'Bạn chọn một báo cáo phải nộp định kỳ, hỏi người nhận còn dùng đến phần nào, rồi đề xuất bỏ phần không ai đọc.',
+        source: 'CafeBiz dẫn Anphabe, 11/2026', url: 'https://cafebiz.vn/81-nguoi-di-lam-kiet-suc-moi-tuan-bot-nguoi-them-ai-nhung-chua-thay-bot-viec-176261118172544671.chn'
+      },
+      {
+        pillar: 'critical', title: 'Giọng trong điện thoại giống hệt sếp, nhưng có đúng là sếp đang gọi không?',
+        fact: 'Theo khảo sát an ninh mạng của Kaspersky, 21% sự cố được báo cáo ở Việt Nam có liên quan đến hình ảnh hoặc giọng nói giả, trong khi mức chung toàn cầu là 11%.',
+        today: 'Bạn thống nhất với gia đình và đồng nghiệp một quy tắc: ai gọi xin chuyển tiền gấp thì mình tắt máy và gọi lại vào số đã lưu.',
+        source: 'VietnamNet dẫn Kaspersky, 11/2026', url: 'https://vietnamnet.vn/en/deepfake-attacks-in-vietnam-nearly-double-global-average-kaspersky-2577383.html'
+      },
+      {
+        pillar: 'creative', title: 'Mình muốn đổi chỗ làm mà tìm mãi chưa thấy nơi nào hợp',
+        fact: 'Trong khảo sát năm 2026 của trang tuyển dụng JobOKO, 47,9% người tham gia thấy cơ hội tìm được việc phù hợp đã giảm so với năm 2025, còn 14,1% thấy cơ hội tăng.',
+        today: 'Bạn viết ra ba kỹ năng tốt nhất của mình, rồi hỏi một người quen ở ngành khác xem chỗ họ đang cần kỹ năng nào trong số đó.',
+        source: 'Dân trí dẫn JobOKO, đăng lại trên Vietnam.vn, 2026', url: 'https://www.vietnam.vn/gan-40-nguoi-di-lam-van-nghi-den-ben-do-khac-moi-ngay'
+      }
+    ];
+
+    function renderHomeTrends() {
+      document.getElementById('home-trends').innerHTML = TRENDS.map(t => `
+        <div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] border-t-4 flex flex-col gap-3" style="border-top-color: #4F46E5;">
+          <h3 class="font-bold text-base leading-snug">${t.title}</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${t.fact}
+            <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="block mt-1.5 text-xs font-medium hover:underline" style="color: var(--link);">Nguồn: ${t.source} ↗</a>
+          </p>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed">
+            <strong class="block text-xs mb-1" style="color: var(--link);">Hôm nay bạn thử việc này</strong>
+            ${t.today}
+          </div>
+          <button onclick="switchTab('${t.pillar}')" class="mt-auto w-full py-2.5 px-3 rounded-xl text-sm font-bold hover:opacity-90 cursor-pointer" style="background-color: rgba(79,70,229,0.18); color: var(--link);">Tập cách nghĩ ${HOME_CARDS[t.pillar][0]} →</button>
+        </div>`).join('');
+    }
+
     function renderHomePillars() {
       const grid = document.getElementById('home-pillars-grid');
       grid.innerHTML = '';
@@ -2001,6 +2066,7 @@
     // INIT
     renderTabBar();
     renderHomePillars();
+    renderHomeTrends();
     switchTab('home');
   </script>
 </body>
