@@ -731,6 +731,9 @@
         <div id="rp-autopsy-list" class="space-y-3"></div>
       </div>
 
+      <!-- Việc cần tập trong tuần cho năng lực thấp điểm nhất -->
+      <div id="rp-habits"></div>
+
     </section>
 
   </main>
@@ -1587,6 +1590,95 @@
     // =========================================================
     // 6. DEDICATED THINKING PILLAR SHEET RENDERER
     // =========================================================
+    // =========================================================
+    // CHECKLIST HÀNH VI: tích được, lưu trên máy người dùng
+    // =========================================================
+    const HABITS = {
+      logic: [
+        'Khi viết thư hoặc tin nhắn dài hơn năm dòng, mình đặt kết luận ở câu đầu tiên.',
+        'Khi nêu ý kiến trong cuộc họp, mình nói kèm ít nhất một lý do và một con số.',
+        'Khi nhận một việc lớn, mình chia nó thành các phần nhỏ trước khi bắt tay vào làm.',
+        'Khi thấy hai việc xảy ra cùng lúc, mình tìm thêm một nguyên nhân khác rồi mới kết luận.',
+        'Trước khi gửi báo cáo, mình tự giải thích được từng con số lấy từ đâu.'
+      ],
+      critical: [
+        'Trước khi chia sẻ một tin, mình mở nguồn gốc của tin đó ra đọc.',
+        'Khi dùng câu trả lời của AI, mình kiểm tra lại ít nhất một chi tiết ở nơi khác.',
+        'Khi nghe một lời khẳng định, mình hỏi lại xem điều đó dựa vào đâu.',
+        'Khi đã nghiêng về một phía, mình tìm một lý do cho thấy mình có thể sai.',
+        'Khi nghe một câu chuyện thành công, mình hỏi thêm có bao nhiêu người làm giống vậy mà thất bại.'
+      ],
+      systems: [
+        'Khi một lỗi lặp lại lần thứ hai, mình ghi ra các bước dẫn đến lỗi đó thay vì chỉ sửa cho xong.',
+        'Trước khi đổi cách làm, mình hỏi người làm khâu sau xem họ sẽ bị ảnh hưởng thế nào.',
+        'Khi có sự cố, mình xem lại quy trình trước khi hỏi ai làm sai.',
+        'Khi thử một thay đổi, mình ghi sẵn ngày sẽ xem lại kết quả.',
+        'Trước khi đặt một chỉ tiêu, mình nghĩ xem mọi người có thể làm hỏng điều gì khi chạy theo con số đó.'
+      ],
+      strategic: [
+        'Đầu tuần, mình chọn một việc quan trọng nhất và làm việc đó trước.',
+        'Mình từ chối hoặc hoãn một việc không giúp gì cho mục tiêu.',
+        'Trước một quyết định khó, mình viết ra điều được và điều mất của từng lựa chọn.',
+        'Khi dự đoán, mình nói khả năng xảy ra là bao nhiêu phần trăm thay vì nói "chắc chắn".',
+        'Trước khi làm tiếp một việc đang dở, mình tự hỏi: nếu hôm nay mới bắt đầu thì mình có chọn việc này không?'
+      ],
+      creative: [
+        'Khi cần ý tưởng, mình tự viết ra ba ý trước khi hỏi AI.',
+        'Khi bí, mình viết lại câu hỏi theo một cách khác.',
+        'Mình ghi lại một cách làm hay của một ngành khác.',
+        'Khi cả nhóm đang nêu ý tưởng, mình chưa chê ý nào cho đến khi mọi người nói xong.',
+        'Khi có ý tưởng mới, mình làm một bản nhỏ và đưa cho một người dùng thử.'
+      ],
+      metacognition: [
+        'Sau khi học hoặc đọc xong, mình gấp tài liệu lại và kể ba ý chính bằng lời của mình.',
+        'Khi đang giận hoặc quá hào hứng, mình đợi đến hôm sau mới quyết định việc lớn.',
+        'Khi không biết, mình nói thẳng là chưa biết và hẹn lúc trả lời.',
+        'Khi được góp ý, mình ghi lại một điều dùng được trước khi giải thích.',
+        'Cuối tuần, mình viết ra một lần mình nghĩ sai và lý do.'
+      ]
+    };
+
+    const TICK_KEY = 'luyentuduy-checklist';
+    let ticks = {};
+    try { ticks = JSON.parse(localStorage.getItem(TICK_KEY)) || {}; } catch { /* trình duyệt chặn lưu: vẫn tích được, chỉ mất khi đóng trang */ }
+
+    // Lưu theo vị trí dòng: thêm câu mới vào cuối danh sách, đừng chèn giữa
+    function setTick(listId, i, on) {
+      ticks[listId] = { ...ticks[listId], [i]: on };
+      try { localStorage.setItem(TICK_KEY, JSON.stringify(ticks)); } catch { /* như trên */ }
+    }
+
+    function checklistHTML(listId, items) {
+      const done = items.filter((_, i) => ticks[listId]?.[i]).length;
+      return `
+        <div class="space-y-2">${items.map((item, i) => `
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed cursor-pointer hover:border-[#818CF8]">
+            <input type="checkbox" ${ticks[listId]?.[i] ? 'checked' : ''} onchange="setTick('${listId}', ${i}, this.checked); updateTickCount('${listId}', this)" class="w-5 h-5 mt-0.5 shrink-0 cursor-pointer" style="accent-color:#4F46E5;">
+            <span>${item}</span>
+          </label>`).join('')}
+        </div>
+        <p class="tick-count text-sm font-bold" style="color:var(--link);" aria-live="polite">Bạn đã làm được ${done} trên ${items.length} việc</p>`;
+    }
+
+    function updateTickCount(listId, input) {
+      const box = input.closest('.checklist');
+      const all = [...box.querySelectorAll('input')];
+      box.querySelector('.tick-count').textContent = `Bạn đã làm được ${all.filter(x => x.checked).length} trên ${all.length} việc`;
+    }
+
+    function renderHabits(elId, pid) {
+      document.getElementById(elId).innerHTML = `
+        <div class="checklist rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color:var(--link);">Checklist hành vi trong tuần</span>
+            <h3 class="text-xl font-extrabold !leading-snug">5 việc nhỏ để tập cách nghĩ ${HOME_CARDS[pid][0]}</h3>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Bạn tích vào ô khi đã làm việc đó ít nhất một lần trong tuần này. Dấu tích được lưu trên chính máy bạn đang dùng và không gửi đi đâu.</p>
+          </div>
+          ${checklistHTML(pid, HABITS[pid])}
+          <button onclick="delete ticks['${pid}']; setTick('${pid}', 0, false); renderHabits('${elId}', '${pid}')" class="px-4 py-2.5 rounded-xl border border-[var(--border)] font-semibold text-sm hover:bg-[var(--secondary)] cursor-pointer">Xóa dấu tích để tập tuần mới</button>
+        </div>`;
+    }
+
     function renderPillarSheet(pid) {
       const p = PILLAR_DATA[pid];
       const relatedBooks = BOOKS.filter(b => b.pillar === pid);
@@ -1679,6 +1771,8 @@
             </div>
           </div>
 
+          <div id="sheet-habits"></div>
+
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">Sách nền tảng & Checklist đi kèm cho ${p.name}</h3>
@@ -1691,6 +1785,7 @@
         </div>
       `;
       renderPuzzle('sheet-puzzle', pid);
+      renderHabits('sheet-habits', pid);
     }
 
     // =========================================================
@@ -1782,9 +1877,9 @@
       const p = PILLAR_DATA[b.pillar];
       showModal('Công cụ đi kèm', `Bộ Checklist Hành Vi: ${b.title}`, `
         <p class="text-[var(--muted-foreground)]">Biến kiến thức trong sách thành <strong>Checklist hành vi theo dõi 7–30 ngày</strong>:</p>
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+        <div class="checklist space-y-3">
           <div class="font-bold text-xs uppercase tracking-wider" style="color:${tint(p.color)};">3 hành vi áp dụng ngay:</div>
-          ${b.checklistItems.map((item, idx) => `<div class="flex items-start gap-2"><span class="font-bold" style="color:#10B981;">☐</span><span><strong>Bước ${idx + 1}:</strong> ${item}</span></div>`).join('')}
+          ${checklistHTML('book-' + b.id, b.checklistItems)}
         </div>
         <div class="flex flex-col sm:flex-row gap-2 pt-1">
           <button onclick="closeModal()" class="px-4 py-3 rounded-xl border border-[var(--border)] font-semibold cursor-pointer">Đóng</button>
@@ -2055,6 +2150,7 @@
           </div>
         `).join('');
 
+      renderHabits('rp-habits', res.weakest.id);
     }
 
     // =========================================================
