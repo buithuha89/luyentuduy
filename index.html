@@ -364,6 +364,16 @@
         </div>
       </div>
 
+      <!-- SÁU CÂU ĐỐ, MỖI LOẠI TƯ DUY MỘT CÂU -->
+      <div class="space-y-5">
+        <div class="max-w-3xl space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--link);">Chơi thử 6 câu đố</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold !leading-snug [text-wrap:balance]">Bạn nhạy với kiểu tư duy nào nhất?</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Mỗi loại tư duy có một câu đố và bạn biết đáp án ngay sau khi chọn. Câu nào cũng cài một cái bẫy, nên bạn cứ nghĩ kỹ rồi hãy bấm.</p>
+        </div>
+        <div id="home-puzzle"></div>
+      </div>
+
       <!-- SECTION 3: 6 TRỤ CỘT NĂNG LỰC + 6 CRYSTAL GALLERY BANNER -->
       <div class="space-y-5">
         <div class="max-w-3xl space-y-1.5">
@@ -1370,10 +1380,128 @@
       logic: ['Logic & phân tích', 'Trình bày một hồi mà sếp vẫn hỏi "ý em là gì"?', 'Tập chia việc lớn thành phần nhỏ, nói kết luận trước, lý do sau.'],
       critical: ['Phản biện', 'Nghe ai nói cũng thấy có lý, không biết nên tin ai?', 'Tập hỏi lại nguồn và tìm chỗ chưa ổn trong quảng cáo, tin trên mạng hay câu trả lời của AI.'],
       systems: ['Hệ thống', 'Sửa mãi mà lỗi cũ vẫn quay lại?', 'Tập tìm nguyên nhân gốc và lường trước tác dụng phụ rồi mới ra tay.'],
-      strategic: ['Chiến lược', 'Đứng giữa hai lựa chọn mà mãi chưa dám quyết?', 'Tập cân nhắc được và mất, ước lượng khả năng xảy ra để quyết định cả khi chưa có đủ thông tin.'],
+      strategic: ['Chiến lược', 'Đứng giữa hai lựa chọn mà mãi chưa quyết định?', 'Tập cân nhắc được và mất, ước lượng khả năng xảy ra để quyết định cả khi chưa có đủ thông tin.'],
       creative: ['Sáng tạo', 'Muốn làm khác đi mà nghĩ mãi vẫn ra cách cũ?', 'Tập đặt lại câu hỏi, mượn ý từ lĩnh vực khác và làm thử bản nhỏ trước khi làm thật.'],
       metacognition: ['Siêu nhận thức', 'Tưởng mình đã hiểu mà không giải thích được cho người khác?', 'Tập tự kiểm tra xem mình đã hiểu thật chưa và nhận ra khi nào cảm xúc đang quyết định thay mình.']
     };
+
+    // =========================================================
+    // 5B. SÁU CÂU ĐỐ: MỖI LOẠI TƯ DUY MỘT CÂU
+    // =========================================================
+    const PUZZLES = {
+      logic: {
+        kind: 'Lật thẻ', correct: 1,
+        alt: 'Bốn tấm thẻ đang ngửa mặt A, K, 4 và 7',
+        fig: [['A', 14], ['K', 90], ['4', 166], ['7', 242]].map(([t, x]) => `<rect x="${x}" y="40" width="64" height="96" rx="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/><text x="${x + 32}" y="101" font-size="36" font-weight="800" fill="#E4E4E7" text-anchor="middle">${t}</text>`).join(''),
+        q: 'Mỗi thẻ có một mặt là chữ, mặt kia là số. Có người nói: "Nếu một mặt là chữ A thì mặt kia là số chẵn." Bạn cần lật những thẻ nào để biết người đó nói đúng hay sai với bốn thẻ này?',
+        options: ['Thẻ A và thẻ 4', 'Thẻ A và thẻ 7', 'Chỉ thẻ A'],
+        why: 'Thẻ A thì ai cũng nghĩ tới. Thẻ 7 hay bị bỏ quên: nếu mặt sau của nó là chữ A thì câu nói kia sai ngay. Còn thẻ 4 không cần lật, vì mặt sau là chữ gì cũng không làm câu nói sai.'
+      },
+      critical: {
+        kind: 'Đọc biểu đồ', correct: 2,
+        alt: 'Biểu đồ cột doanh số, trục đứng bắt đầu từ 95 triệu: tháng 11 là 96 triệu, tháng 12 là 100 triệu',
+        fig: `<text x="160" y="16" font-size="14" font-weight="700" fill="#E4E4E7" text-anchor="middle">Doanh số tăng vọt! (triệu đồng)</text>${[95, 96, 97, 98, 99, 100].map(n => `<line x1="48" x2="306" y1="${170 - (n - 95) * 27}" y2="${170 - (n - 95) * 27}" stroke="#3F3F46"/><text x="40" y="${174 - (n - 95) * 27}" font-size="12" fill="#A1A1AA" text-anchor="end">${n}</text>`).join('')}<rect x="88" y="143" width="62" height="27" fill="#6366F1"/><rect x="204" y="35" width="62" height="135" fill="#818CF8"/><text x="119" y="190" font-size="13" fill="#E4E4E7" text-anchor="middle">Tháng 11</text><text x="235" y="190" font-size="13" fill="#E4E4E7" text-anchor="middle">Tháng 12</text>`,
+        q: 'Đồng nghiệp gửi bạn biểu đồ này. Doanh số tháng 12 tăng bao nhiêu so với tháng 11?',
+        options: ['Khoảng 5 lần', 'Khoảng 40%', 'Khoảng 4%'],
+        why: 'Doanh số chỉ đi từ 96 lên 100 triệu, tức khoảng 4%. Cột tháng 12 trông cao vọt vì trục đứng bắt đầu từ 95 chứ không phải từ 0. Khi xem biểu đồ, bạn nhìn con số ở trục trước rồi hãy nhìn độ cao của cột.'
+      },
+      systems: {
+        kind: 'Bồn nước', correct: 1,
+        alt: 'Bồn nước có vòi chảy vào vừa giảm từ 10 xuống 8 lít mỗi phút, lỗ thoát chảy ra 6 lít mỗi phút',
+        fig: '<path d="M20 34h64v24" fill="none" stroke="#A1A1AA" stroke-width="10"/><path d="M84 64v44" stroke="#38BDF8" stroke-width="5" stroke-dasharray="7 5"/><rect x="52" y="110" width="176" height="56" fill="#0284C7" opacity=".55"/><path d="M50 72v96h180V72" fill="none" stroke="#E4E4E7" stroke-width="4"/><path d="M230 156h40v24" fill="none" stroke="#A1A1AA" stroke-width="10"/><path d="M270 184v14" stroke="#38BDF8" stroke-width="5" stroke-dasharray="5 4"/><text x="100" y="32" font-size="14" font-weight="700" fill="#E4E4E7">Vào: 10 → 8 lít/phút</text><text x="242" y="124" font-size="14" font-weight="700" fill="#E4E4E7">Ra: 6</text><text x="242" y="142" font-size="13" fill="#E4E4E7">lít/phút</text>',
+        q: 'Bồn chưa đầy, nước đang chảy vào 10 lít và chảy ra 6 lít mỗi phút. Bạn vặn vòi nhỏ lại, còn chảy vào 8 lít mỗi phút. Ngay sau đó, mực nước trong bồn sẽ thế nào?',
+        options: ['Bắt đầu hạ xuống', 'Vẫn dâng lên, chỉ chậm hơn', 'Đứng yên'],
+        why: 'Nước vào 8 lít vẫn nhiều hơn nước ra 6 lít nên bồn tiếp tục dâng. Việc tồn đọng và nợ nần cũng vậy: vay ít đi mà vẫn nhiều hơn số trả được thì nợ vẫn tăng.'
+      },
+      strategic: {
+        kind: 'Ba cánh cửa', correct: 0,
+        alt: 'Ba cánh cửa: bạn đang chọn cửa 1, cửa 2 còn đóng, cửa 3 đã mở ra con dê',
+        fig: [[1, 16], [2, 118], [3, 220]].map(([n, x]) => `<rect x="${x}" y="20" width="84" height="132" rx="6" fill="${n === 3 ? '#18181B' : '#312E81'}" stroke="${n === 1 ? '#C4B5FD' : '#6366F1'}" stroke-width="${n === 1 ? 4 : 2}"/>${n === 3 ? '<text x="262" y="102" font-size="42" text-anchor="middle">🐐</text>' : `<text x="${x + 42}" y="98" font-size="36" font-weight="800" fill="#E4E4E7" text-anchor="middle">${n}</text>`}<text x="${x + 42}" y="176" font-size="13" fill="#E4E4E7" text-anchor="middle">${['Bạn đã chọn', 'Còn đóng', 'Cửa 3: con dê'][n - 1]}</text>`).join(''),
+        q: 'Sau một trong ba cửa là chiếc xe, hai cửa kia là dê. Bạn chọn cửa 1. Người dẫn chương trình biết xe ở đâu và luôn mở một cửa có dê trong hai cửa còn lại. Lần này họ mở cửa 3 rồi hỏi: "Bạn có muốn đổi không?" Bạn làm gì để dễ trúng xe nhất?',
+        options: ['Đổi sang cửa 2', 'Giữ cửa 1', 'Đổi hay giữ cũng như nhau'],
+        why: 'Lúc đầu bạn chỉ có 1 phần 3 cơ hội chọn đúng, nên 2 phần 3 còn lại nằm ở hai cửa kia. Người dẫn đã loại giúp cửa có dê, vì vậy cả 2 phần 3 dồn về cửa 2. Đổi vẫn có thể trượt, nhưng cơ hội trúng cao gấp đôi.'
+      },
+      creative: {
+        kind: 'Đồ vật trên bàn', correct: 2,
+        alt: 'Trên bàn có một cây nến, một bao diêm và một hộp giấy đựng đinh ghim',
+        fig: '<path d="M10 150h300" stroke="#52525B" stroke-width="3"/><rect x="42" y="66" width="26" height="82" rx="3" fill="#FDE68A"/><path d="M55 66v-10" stroke="#A1A1AA" stroke-width="2"/><path d="M55 30c10 12 9 24 0 26-9-2-10-14 0-26z" fill="#F59E0B"/><rect x="116" y="116" width="66" height="32" rx="3" fill="#0369A1"/><path d="M128 116V92M142 116V86M156 116V94" stroke="#D6B98C" stroke-width="4"/><g fill="#FB7185"><circle cx="128" cy="90" r="4"/><circle cx="142" cy="84" r="4"/><circle cx="156" cy="92" r="4"/></g><g fill="#A1A1AA"><circle cx="230" cy="100" r="6"/><circle cx="246" cy="94" r="6"/><circle cx="262" cy="100" r="6"/><circle cx="278" cy="95" r="6"/></g><path d="M214 102h80v46h-80z" fill="#7C3AED"/><g font-size="13" fill="#E4E4E7" text-anchor="middle"><text x="55" y="172">Cây nến</text><text x="149" y="172">Bao diêm</text><text x="254" y="172">Hộp đinh ghim</text></g>',
+        q: 'Bạn chỉ có ba món trên bàn. Làm sao để cây nến cháy trên tường gỗ mà sáp không nhỏ xuống bàn?',
+        options: ['Lấy đinh ghim xuyên qua thân nến để gắn vào tường', 'Hơ chảy đáy nến rồi dán thẳng vào tường', 'Đổ đinh ra, ghim chiếc hộp lên tường rồi đặt nến vào trong'],
+        why: 'Ta quen coi chiếc hộp là đồ đựng đinh nên quên rằng nó cũng là một món dùng được. Khi bí, bạn thử hỏi: thứ đang có trước mặt còn làm được việc gì khác?'
+      },
+      metacognition: {
+        kind: 'Nhẩm nhanh', correct: 0,
+        alt: 'Một cuốn sổ và một cây bút, tổng cộng 110 nghìn đồng',
+        fig: '<rect x="40" y="36" width="78" height="98" rx="6" fill="#075985" stroke="#38BDF8" stroke-width="2"/><path d="M54 36v98M68 62h36M68 78h36" stroke="#7DD3FC" stroke-width="2"/><text x="146" y="96" font-size="30" font-weight="800" fill="#E4E4E7" text-anchor="middle">+</text><path d="M182 124l8-22 46-58 14 11-46 58z" fill="#F59E0B"/><path d="M182 124l8-22 14 11z" fill="#E4E4E7"/><text x="160" y="172" font-size="18" font-weight="800" fill="#E4E4E7" text-anchor="middle">Tổng cộng 110 nghìn</text>',
+        q: 'Một cuốn sổ và một cây bút giá tổng cộng 110 nghìn. Cuốn sổ đắt hơn cây bút 100 nghìn. Cây bút giá bao nhiêu?',
+        options: ['5 nghìn', '10 nghìn', '15 nghìn'],
+        why: 'Số 10 nghìn thường bật ra đầu tiên. Bạn thử lại nhé: bút 10 nghìn thì sổ phải là 110 nghìn, cộng lại thành 120 nghìn. Đáp án là bút 5 nghìn, sổ 105 nghìn. Biết dừng lại để kiểm tra câu trả lời đầu tiên chính là siêu nhận thức.'
+      }
+    };
+    const puzzleAnswers = {};
+    const nextPuzzle = () => PILLAR_ORDER.find(id => puzzleAnswers[id] === undefined);
+    const puzzleRight = pid => puzzleAnswers[pid] === PUZZLES[pid].correct;
+
+    function renderPuzzle(elId, pid) {
+      const z = PUZZLES[pid];
+      const picked = puzzleAnswers[pid];
+      const done = picked !== undefined;
+      const home = elId === 'home-puzzle';
+      const next = nextPuzzle();
+      const action = home
+        ? (next ? [`renderPuzzle('home-puzzle', '${next}')`, 'Câu tiếp theo →'] : ['renderPuzzleResult()', 'Xem kết quả 6 câu →'])
+        : (next ? [`switchTab('${next}')`, `Thử câu đố ${HOME_CARDS[next][0]} →`] : ['startQuiz()', 'Làm 12 tình huống đi làm →']);
+
+      document.getElementById(elId).innerHTML = `
+        ${home ? `<div class="flex flex-wrap gap-2 mb-4">${PILLAR_ORDER.map(id => `
+          <button onclick="renderPuzzle('home-puzzle', '${id}')" aria-pressed="${id === pid}" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer" style="border-color:${id === pid ? '#818CF8' : 'var(--border)'}; background-color:${id === pid ? 'rgba(79,70,229,0.25)' : 'transparent'};">${puzzleAnswers[id] === undefined ? '' : puzzleRight(id) ? '✓ ' : '✕ '}${HOME_CARDS[id][0]}</button>`).join('')}</div>` : ''}
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto block" role="img" aria-label="${z.alt}">${z.fig}</svg>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-bold" style="color:var(--link);">Câu đố ${HOME_CARDS[pid][0]} · ${z.kind}</span>
+            <h3 class="text-base font-bold leading-relaxed">${z.q}</h3>
+            <div class="space-y-2">${z.options.map((o, i) => `
+              <button onclick="answerPuzzle('${elId}', '${pid}', ${i})" ${done ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed ${done ? '' : 'hover:border-[#818CF8] cursor-pointer'}" style="${done && i === z.correct ? 'border-color:#10B981;' : done && i === picked ? 'border-color:#FB7185;' : done ? 'opacity:.6;' : ''}"><strong>${done && i === z.correct ? '✓' : done && i === picked ? '✕' : 'ABC'[i] + '.'}</strong> ${o}</button>`).join('')}</div>
+            ${done ? `<div class="puzzle-feedback rounded-xl p-4 border border-[var(--border)] bg-[var(--background)] text-sm leading-relaxed space-y-2 outline-none" tabindex="-1">
+              <p class="font-bold" style="color:${puzzleRight(pid) ? '#34D399' : '#FB7185'};">${puzzleRight(pid) ? 'Chính xác!' : 'Chưa đúng. Câu này rất dễ chọn nhầm.'}</p>
+              <p class="text-[var(--muted-foreground)]">${z.why}</p>
+              <button onclick="${action[0]}" class="px-4 py-2.5 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">${action[1]}</button>
+            </div>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function answerPuzzle(elId, pid, i) {
+      puzzleAnswers[pid] = i;
+      if (elId !== 'home-puzzle') renderHomePuzzle();
+      renderPuzzle(elId, pid);
+      document.querySelector(`#${elId} .puzzle-feedback`).focus({ preventScroll: true });
+    }
+
+    function renderHomePuzzle() {
+      const next = nextPuzzle();
+      if (next) renderPuzzle('home-puzzle', next); else renderPuzzleResult();
+    }
+
+    function renderPuzzleResult() {
+      const right = PILLAR_ORDER.filter(puzzleRight).length;
+      document.getElementById('home-puzzle').innerHTML = `
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+          <h3 class="text-xl font-extrabold leading-snug">Bạn giải đúng ${right} trên 6 câu đố</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${PILLAR_ORDER.map(id => `
+            <button onclick="switchTab('${id}')" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[#818CF8] cursor-pointer">
+              <span class="block text-sm font-bold"><span style="color:${puzzleRight(id) ? '#34D399' : '#FB7185'};">${puzzleRight(id) ? '✓' : '✕'}</span> ${HOME_CARDS[id][0]}</span>
+              <span class="block text-xs text-[var(--muted-foreground)] mt-1">${puzzleRight(id) ? 'Bạn đã tránh được cái bẫy ở câu này.' : 'Bấm vào đây để xem cách tập.'}</span>
+            </button>`).join('')}</div>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Đây chỉ là cảm nhận ban đầu, chưa phải thước đo trí thông minh, vì mỗi loại tư duy bạn mới thử một câu. Bạn làm tiếp 12 tình huống đi làm để thấy rõ hơn mình mạnh ở đâu.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="startQuiz()" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">Làm 12 tình huống (3 phút) →</button>
+            <button onclick="PILLAR_ORDER.forEach(id => delete puzzleAnswers[id]); renderHomePuzzle()" class="px-5 py-3 rounded-xl border border-[var(--border)] font-semibold text-sm hover:bg-[var(--secondary)] cursor-pointer">Chơi lại</button>
+          </div>
+        </div>`;
+    }
 
     function renderHomePillars() {
       const grid = document.getElementById('home-pillars-grid');
@@ -1405,6 +1533,8 @@
         `;
         grid.appendChild(card);
       });
+
+      renderHomePuzzle();
 
       document.getElementById('home-hex-preview').innerHTML = buildHexRadarSVG({
         logic: 78, critical: 62, systems: 45, strategic: 68, creative: 82, metacognition: 55
@@ -1457,6 +1587,8 @@
               </div>
             </div>
           </div>
+
+          <div id="sheet-puzzle"></div>
 
           <div class="grid grid-cols-1 ${p.definitions.length > 1 ? 'md:grid-cols-2' : ''} gap-4">
             ${p.definitions.map(d => `
@@ -1515,6 +1647,7 @@
           </div>
         </div>
       `;
+      renderPuzzle('sheet-puzzle', pid);
     }
 
     // =========================================================
