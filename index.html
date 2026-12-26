@@ -66,7 +66,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <button onclick="startQuiz()" class="px-3.5 py-2 rounded-xl text-white font-semibold text-xs hover:opacity-90 transition shadow-sm cursor-pointer flex items-center gap-1.5" style="background-color: #4F46E5;">
             <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Đo Tư Duy (3p)</span>
+            <span>Đo Tư Duy</span>
           </button>
         </div>
       </div>
@@ -115,15 +115,15 @@
           <div class="lg:col-span-7 space-y-4 lg:self-start">
             <div class="flex flex-col sm:flex-row gap-3">
               <button onclick="startQuiz()" class="px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition shadow-md flex items-center justify-center gap-2 cursor-pointer" style="background-color: #4F46E5;">
-                <span>Tìm bẫy tư duy của tôi (3 phút, miễn phí)</span>
+                <span>Làm bài test 48 câu (khoảng 30 phút, miễn phí)</span>
                 <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </button>
               <button onclick="switchTab('books')" class="px-5 py-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold text-sm hover:bg-[var(--secondary)] transition cursor-pointer">Xem Góc Sách</button>
             </div>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
-              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> 12 tình huống đi làm</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Xây dựng theo khung nghiên cứu quốc tế</span>
               <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Không cần đăng nhập</span>
-              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Có kết quả ngay, chỉ rõ bạn mắc bẫy nào</span>
+              <span class="flex items-center gap-1.5"><span style="color:#10B981;">✓</span> Có điểm ngay cho từng loại tư duy</span>
             </div>
           </div>
         </div>
@@ -530,10 +530,10 @@
       <!-- SECTION 5: BOTTOM TEST INVITATION BANNER (Enterprise Positioning) -->
       <div class="rounded-3xl border-2 bg-[var(--card)] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center" style="border-color: rgba(79,70,229,0.45);">
         <div class="md:col-span-7 space-y-3">
-          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(79,70,229,0.12); color: var(--link);">Miễn phí, 3 phút</span>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(79,70,229,0.12); color: var(--link);">Miễn phí, khoảng 30 phút</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold !leading-snug [text-wrap:balance]">Bạn hay vấp ở chỗ nào nhất?</h2>
           <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Trả lời 12 tình huống đi làm. Làm xong, bạn thấy ngay mình mạnh gì, mắc bẫy nào và nên tập gì trước.
+            Trả lời 48 câu, mỗi loại tư duy 8 câu, xây dựng theo khung nghiên cứu quốc tế. Làm xong, bạn thấy ngay mình mạnh gì, hay sai ở đâu và nên tập gì trước. Bận giữa chừng thì lần sau làm tiếp.
           </p>
           <button onclick="startQuiz()" class="mt-1 px-6 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition cursor-pointer shadow-sm" style="background-color: #4F46E5;">
             Làm bài test ngay →
@@ -653,7 +653,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- FUNNEL FLOW: QUIZ (12 SCENARIOS ACROSS 6 PILLARS)         -->
+    <!-- FUNNEL FLOW: QUIZ (48 CÂU, 6 NĂNG LỰC)                    -->
     <!-- ========================================================= -->
     <section id="tab-quiz" class="hidden max-w-2xl mx-auto space-y-6 animate-in">
       <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
@@ -663,16 +663,15 @@
 
       <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
-          <span class="font-semibold">Tình huống <span id="quiz-num">1</span> / 12</span>
-          <span id="quiz-pct" class="font-mono text-[var(--muted-foreground)]">8%</span>
+          <span class="font-semibold">Câu <span id="quiz-num">1</span> / 48</span>
+          <span id="quiz-pct" class="font-mono text-[var(--muted-foreground)]">2%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
-          <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 8%; background-color: #4F46E5;"></div>
+          <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 2%; background-color: #4F46E5;"></div>
         </div>
       </div>
 
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 space-y-5 shadow-sm">
-        <div id="quiz-context-tag" class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md"></div>
         <h2 id="quiz-question" class="text-lg sm:text-xl font-bold leading-snug"></h2>
         <div id="quiz-options" class="space-y-3"></div>
         <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
@@ -691,8 +690,8 @@
       <h2 class="text-xl font-extrabold">Đang giải phẫu 6 năng lực tư duy của bạn...</h2>
       <div class="space-y-2.5 text-xs text-[var(--muted-foreground)] text-left max-w-xs mx-auto">
         <div id="step-a1" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Vẽ Biểu đồ Radar Lục giác 6 cạnh...</div>
-        <div id="step-a2" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Truy vết lỗi logic & thiên kiến nhận thức...</div>
-        <div id="step-a3" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Gợi ý sách, checklist & lộ trình sửa lỗi...</div>
+        <div id="step-a2" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Chấm điểm 48 câu trả lời...</div>
+        <div id="step-a3" class="flex items-center gap-2 opacity-40 transition"><span>⏳</span> Chọn việc nên tập trước...</div>
       </div>
     </section>
 
@@ -710,10 +709,11 @@
             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--link);">Hồ sơ Chẩn đoán 6 Năng Lực Tư Duy</span>
             <h2 id="rp-archetype" class="text-2xl sm:text-3xl font-extrabold"></h2>
             <p id="rp-summary" class="text-sm text-[var(--muted-foreground)] max-w-2xl"></p>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-2xl">Bài test xây dựng theo khung nghiên cứu quốc tế, nhưng chưa được thử trên nhiều người. Bạn dùng kết quả để chọn việc nên tập, đừng coi đó là thước đo năng lực.</p>
           </div>
           <div class="shrink-0 px-5 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center">
-            <div class="text-xs text-[var(--muted-foreground)]">Tổng điểm</div>
-            <div class="text-3xl font-extrabold font-mono" style="color: var(--link);"><span id="rp-total">64</span>/100</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Số câu đúng</div>
+            <div class="text-3xl font-extrabold font-mono" style="color: var(--link);"><span id="rp-total">0</span>/48</div>
           </div>
         </div>
 
@@ -727,7 +727,7 @@
 
       <!-- Autopsy -->
       <div class="space-y-4">
-        <h3 class="text-xl font-bold">Bóc tách các bẫy tư duy bạn vừa dính & Mô hình sửa lỗi</h3>
+        <h3 class="text-xl font-bold">Những câu bạn chưa đúng</h3>
         <div id="rp-autopsy-list" class="space-y-3"></div>
       </div>
 
@@ -1177,129 +1177,346 @@
     ];
 
     // =========================================================
-    // 3. 12 DIAGNOSTIC SCENARIOS (2 PER EACH OF THE 6 PILLARS)
+    // 3. 48 CÂU TEST (8 CÂU MỖI NĂNG LỰC)
     // =========================================================
+    // 48 câu, mỗi năng lực 8 câu. answer: vị trí đáp án đúng, tính từ 0. Kho mã này công khai: không đưa lời giải vào đây.
     const QUESTIONS = [
-      {
-        pillar: 'logic', context: 'Báo cáo & Cấu trúc dữ kiện',
-        q: 'Bạn cần trình bày trong 3 phút với sếp lý do doanh thu tháng này giảm 18%. Cách mở đầu chuẩn Logic & Phân tích nhất là gì?',
+      { pillar: 'logic', skill: "Suy diễn", answer: 2, q: "Mọi hợp đồng trên 500 triệu đồng đều phải có chữ ký của giám đốc tài chính. Hợp đồng với công ty Minh Long có chữ ký của giám đốc tài chính. Kết luận nào chắc chắn đúng?",
         options: [
-          { text: 'Kể chi tiết tuần 1, tuần 2, tuần 3 đã xảy ra những chuyện gì rồi cuối cùng mới chốt nguyên nhân.', score: 55, bias: 'Thiếu cấu trúc Kim tự tháp (Burying the Lead)' },
-          { text: 'Đưa kết luận gốc lên câu đầu tiên, sau đó tách đúng 3 nhánh không trùng lặp (Lưu lượng khách · Tỷ lệ chốt · Giá trị đơn) kèm số liệu đo được.', score: 100, bias: null },
-          { text: 'Nêu cảm nhận chung là do thị trường đang trầm lắng và đối thủ chạy quảng cáo mạnh hơn.', score: 20, bias: 'Nhầm diễn giải cảm tính với dữ kiện phân tích' }
-        ],
-        sharpInsight: 'Nguyên lý Kim tự tháp + MECE giúp người nghe nắm ngay bản chất trong 30 giây và định vị chính xác nhánh nào đang gặp vấn đề.'
-      },
-      {
-        pillar: 'logic', context: 'Phân biệt Tương quan & Nhân quả',
-        q: 'Dữ liệu công ty cho thấy những tháng nhân viên uống cà phê miễn phí nhiều nhất cũng là những tháng doanh số cao nhất. Bạn kết luận thế nào?',
+          "Hợp đồng Minh Long có giá trị trên 500 triệu đồng.",
+          "Hợp đồng Minh Long có giá trị không quá 500 triệu đồng.",
+          "Hai thông tin trên chưa cho biết giá trị hợp đồng Minh Long.",
+          "Hợp đồng dưới 500 triệu đồng không được giám đốc tài chính ký."
+        ] },
+      { pillar: 'logic', skill: "Suy diễn", answer: 0, q: "Quy định của kho luôn được thực hiện: đơn nào được duyệt trước 15 giờ thì được giao trong ngày. Đơn của chị Lan không được giao trong ngày. Kết luận nào chắc chắn đúng?",
         options: [
-          { text: 'Cà phê giúp tăng doanh số — nên mua thêm máy pha cà phê xịn hơn ngay.', score: 20, bias: 'Đánh đồng Tương quan với Nhân quả (Correlation ≠ Causation)' },
-          { text: 'Có thể có một biến thứ ba (như mùa cao điểm phải tăng ca nhiều hơn) cùng đẩy cả lượng cà phê lẫn doanh số lên.', score: 100, bias: null },
-          { text: 'Số liệu chắc bị lỗi phần mềm, không đáng quan tâm.', score: 55, bias: 'Bác bỏ vội thiếu kiểm chứng biến ẩn' }
-        ],
-        sharpInsight: 'Hai hiện tượng cùng tăng hiếm khi chứng minh A gây ra B — luôn truy tìm biến thứ ba (confounding variable) đứng đằng sau.'
-      },
-      {
-        pillar: 'critical', context: 'Kiểm chứng thông tin thời AI',
-        q: 'Trước cuộc họp 15 phút, AI viết giúp bạn bản báo cáo cực mượt kèm 3 số liệu trích từ "Báo cáo Gartner 2026". Bạn xử lý sao?',
+          "Đơn của chị Lan không được duyệt trước 15 giờ.",
+          "Đơn của chị Lan đã bị khách hủy trước khi giao.",
+          "Kho đã hết món hàng mà chị Lan đặt.",
+          "Đơn của chị Lan sẽ được giao vào sáng hôm sau."
+        ] },
+      { pillar: 'logic', skill: "Suy diễn", answer: 3, q: "Một số nhân viên phòng kinh doanh biết tiếng Nhật. Trong công ty, ai biết tiếng Nhật cũng được phụ cấp ngoại ngữ. Kết luận nào chắc chắn đúng?",
         options: [
-          { text: 'Copy thẳng vào slide vì câu chữ rất chuyên nghiệp và có tên tổ chức lớn.', score: 20, bias: 'Ảo giác thẩm quyền & Khoán việc nghĩ cho AI' },
-          { text: 'Bắt buộc truy nguồn gốc 3 con số đó; nếu không xác minh kịp trong 15 phút thì bỏ số liệu, chỉ giữ khung lập luận.', score: 100, bias: null },
-          { text: 'Đọc thấy hợp lý nên giữ lại, chỉ sửa vài từ cho tự nhiên hơn.', score: 55, bias: 'Kiểm chứng bề mặt (Surface Fluency Bias)' }
-        ],
-        sharpInsight: 'Văn mượt không đồng nghĩa với sự thật. Nghiên cứu Microsoft & CMU (2025) cho thấy người càng tin vào AI thì càng ít tư duy phản biện khi dùng AI.'
-      },
-      {
-        pillar: 'critical', context: 'Lọc nhiễu quảng cáo',
-        q: 'Một khóa học đăng 25 ảnh chuyển khoản của học viên kiếm 50 triệu/tháng và cam kết "Áp dụng là thắng". Câu hỏi phản biện sắc nhất là?',
+          "Mọi người được phụ cấp ngoại ngữ đều biết tiếng Nhật.",
+          "Phần lớn nhân viên phòng kinh doanh được phụ cấp ngoại ngữ.",
+          "Người ở phòng khác không ai được phụ cấp ngoại ngữ.",
+          "Có nhân viên phòng kinh doanh được phụ cấp ngoại ngữ."
+        ] },
+      { pillar: 'logic', skill: "Nhận ra giả định", answer: 1, q: "Trưởng phòng nói: “Năm tới mình nên tăng ngân sách đào tạo, vì nhân viên được đào tạo tốt sẽ phục vụ khách hàng tốt hơn.” Lập luận này chỉ đứng vững khi điều nào đúng?",
         options: [
-          { text: 'Hỏi ngay học phí và có được giảm giá hôm nay không.', score: 20, bias: 'Thiên kiến sống sót (Survivorship Bias)' },
-          { text: 'Kiểm tra xem ảnh chuyển khoản có bị Photoshop không.', score: 55, bias: 'Phản biện thiếu mẫu số' },
-          { text: 'Tổng cộng có bao nhiêu người đã học — và bao nhiêu người không đạt kết quả bị ẩn đi?', score: 100, bias: null }
-        ],
-        sharpInsight: 'Thiên kiến sống sót khiến ta chỉ nhìn 25 người thắng mà quên mẫu số có thể là 1.000 người tham gia. Luôn tìm dữ liệu vắng mặt!'
-      },
-      {
-        pillar: 'systems', context: 'KPI & Tác dụng phụ hệ thống',
-        q: 'Công ty thưởng mạnh cho nhân viên CSKH đóng nhiều ticket nhanh nhất mỗi ngày. Sau 1 tháng tốc độ tăng gấp đôi nhưng khách hủy dịch vụ tăng vọt. Vì sao?',
+          "Khách hàng đang phàn nàn nhiều về thái độ phục vụ.",
+          "Tăng ngân sách sẽ giúp nhân viên được đào tạo tốt hơn.",
+          "Các công ty đối thủ cũng đang tăng ngân sách đào tạo.",
+          "Ngân sách đào tạo của năm nay đã được dùng hết."
+        ] },
+      { pillar: 'logic', skill: "Diễn giải", answer: 2, q: "Công ty khảo sát 200 nhân viên. Có 120 người dùng AI mỗi tuần, và 90 người trong số đó thấy mình làm nhanh hơn. Câu nào diễn đạt đúng kết quả?",
         options: [
-          { text: 'Nhân viên CSKH làm ẩu, thiếu đạo đức nghề nghiệp.', score: 20, bias: 'Đổ lỗi cá nhân thay vì soi cấu trúc hệ thống' },
-          { text: 'Chính KPI chỉ đo tốc độ đã tạo động lực đóng ticket thật nhanh trước khi giải quyết xong gốc vấn đề của khách.', score: 100, bias: null },
-          { text: 'Do sản phẩm bị lỗi ngẫu nhiên trùng tháng đó.', score: 55, bias: 'Tách rời nguyên nhân hệ thống' }
-        ],
-        sharpInsight: 'Định luật Goodhart: Khi 1 chỉ số trở thành mục tiêu thưởng phạt duy nhất, cả hệ thống sẽ tự tối ưu con số đó và phá vỡ chất lượng thật.'
-      },
-      {
-        pillar: 'systems', context: 'Độ trễ Hệ thống (System Delay)',
-        q: 'Quý 1 công ty cắt 40% ngân sách đào tạo & chăm sóc khách cũ. Lợi nhuận Quý 1 tăng đẹp nên định cắt tiếp Quý 2. Rủi ro hệ thống nào đang hình thành?',
+          "75% nhân viên được khảo sát thấy mình làm nhanh hơn nhờ AI.",
+          "80 người không dùng AI mỗi tuần đang làm việc chậm hơn.",
+          "75% số người dùng AI mỗi tuần thấy mình làm nhanh hơn.",
+          "AI đã được chứng minh là giúp 90 người tăng năng suất."
+        ] },
+      { pillar: 'logic', skill: "Suy luận nhiều điều kiện", answer: 0, q: "Bốn phòng họp vào bốn ngày khác nhau, từ thứ Hai đến thứ Năm. Marketing họp trước Tài chính. Nhân sự họp ngay sau ngày Tài chính họp. Kỹ thuật không họp thứ Hai. Phòng nào họp thứ Hai?",
         options: [
-          { text: 'Không sao vì số liệu Quý 1 đã chứng minh quyết định đúng.', score: 20, bias: 'Mù Độ trễ Hệ thống (System Delay Blindness)' },
-          { text: 'Nhân viên hơi chạnh lòng chút rồi sẽ quen dần.', score: 55, bias: 'Đánh giá thấp phản hồi trễ' },
-          { text: 'Đang ăn vào "vốn tích lũy" cũ — hệ quả mất khách quay lại và chảy máu nhân sự giỏi có độ trễ 2–3 quý mới bùng nổ.', score: 100, bias: null }
-        ],
-        sharpInsight: 'Nguyên nhân và hậu quả trong hệ thống phức tạp luôn có độ trễ. Chỉ nhìn lãi ngắn hạn để cắt nền tảng là cái bẫy rất đắt giá.'
-      },
-      {
-        pillar: 'strategic', context: 'Chi phí chìm & Đánh đổi',
-        q: 'Bạn đã bỏ 6 tháng và 120 triệu làm 1 dự án nhỏ nhưng khách không mua. Nay có cơ hội mới sáng hơn hẳn nhưng phải dừng dự án cũ. Bạn chọn gì?',
+          "Phòng Marketing.",
+          "Phòng Tài chính.",
+          "Phòng Nhân sự.",
+          "Chưa đủ dữ kiện để biết."
+        ] },
+      { pillar: 'logic', skill: "Phân loại", answer: 3, q: "Bạn cần chia khách hàng thành các nhóm sao cho mỗi khách thuộc đúng một nhóm và không ai bị bỏ sót. Cách chia nào đạt yêu cầu?",
         options: [
-          { text: 'Bơm thêm tiền làm tiếp vì dừng bây giờ là mất trắng 6 tháng và 120 triệu.', score: 20, bias: 'Ngụy biện Chi phí chìm (Sunk Cost Fallacy)' },
-          { text: 'Giữ cả hai làm song song cho đỡ tiếc.', score: 55, bias: 'Loãng nguồn lực vì sợ mất mát' },
-          { text: 'Coi 120 triệu đã qua không thể lấy lại; chỉ so sánh giá trị kỳ vọng tương lai từ hôm nay để dứt khoát chuyển hướng.', score: 100, bias: null }
-        ],
-        sharpInsight: 'Quyết định chiến lược chỉ tính chi phí cơ hội của TƯƠNG LAI, tuyệt đối không để tiền/thời gian đã mất trong QUÁ KHỨ làm con tin.'
-      },
-      {
-        pillar: 'strategic', context: 'Đối diện bất định & Xác suất',
-        q: 'Một dự án mới có 70% cơ hội thắng lớn (+300tr) và 30% rủi ro thua (-50tr). Bạn quyết định làm rất bài bản nhưng không may rơi vào nhóm 30% thất bại. Bạn đánh giá quyết định ban đầu thế nào?',
+          "Khách mới, khách thân thiết và khách mua qua mạng.",
+          "Khách đến 45 tuổi và khách từ 45 tuổi trở lên.",
+          "Khách Hà Nội, khách TP HCM và khách doanh nghiệp.",
+          "Khách chưa mua, đã mua một lần và đã mua từ hai lần."
+        ] },
+      { pillar: 'logic', skill: "Điều kiện cần và đủ", answer: 1, q: "Muốn được xét thăng chức, nhân viên phải có ít nhất hai năm kinh nghiệm. Anh Tuấn có ba năm kinh nghiệm. Kết luận nào hợp lý?",
         options: [
-          { text: 'Quyết định ban đầu hoàn toàn sai lầm — lần sau chỉ làm gì chắc 100%.', score: 20, bias: 'Chấm điểm theo kết quả may rủi (Resulting) & Sợ bất định' },
-          { text: 'Đó là một quyết định TỐT về mặt giá trị kỳ vọng gặp kết quả xui; rút kinh nghiệm rủi ro nhỏ để tiếp tục đặt cược khôn ngoan lần sau.', score: 100, bias: null },
-          { text: 'Chắc do mình xui xẻo bẩm sinh, không hợp làm dự án.', score: 55, bias: 'Quy kết cố định thiếu xác suất' }
-        ],
-        sharpInsight: 'Tư duy xác suất (Annie Duke) tách bạch Chất lượng Quyết định khỏi Kết quả may rủi — giúp bạn bản lĩnh hành động giữa bất định.'
-      },
-      {
-        pillar: 'creative', context: 'Tư duy Nguyên bản (First Principles)',
-        q: 'Khu bạn có 10 quán cà phê mang đi bán y hệt nhau 18k–20k. Thay vì giảm giá 15k hay chép menu, Tư duy Nguyên bản bắt đầu từ câu hỏi nào?',
+          "Anh Tuấn sẽ được xét thăng chức trong đợt tới.",
+          "Anh Tuấn đạt một điều kiện nhưng chưa chắc được xét.",
+          "Anh Tuấn được ưu tiên hơn người có hai năm kinh nghiệm.",
+          "Anh Tuấn chỉ cần nộp đơn là được xét thăng chức."
+        ] },
+      { pillar: 'critical', skill: "Đánh giá lập luận", answer: 1, q: "Giám đốc thấy cửa hàng nào đông nhân viên hơn cũng có doanh thu cao hơn, nên muốn thêm người vào các cửa hàng nhỏ để tăng doanh thu. Thông tin nào làm lập luận này yếu đi nhiều nhất?",
         options: [
-          { text: 'Quán đông nhất đang bán món gì chạy để mình làm y hệt?', score: 20, bias: 'Tư duy sao chép lối mòn (Reasoning by Analogy)' },
-          { text: 'Khách buổi sáng thực sự mua điều gì (tỉnh táo nhanh, không phải chờ, hay nghi thức bắt đầu ngày) và điểm nào đang làm họ bực nhất?', score: 100, bias: null },
-          { text: 'Làm sao in cái ly đẹp hơn quán bên cạnh một chút?', score: 55, bias: 'Cải tiến bề mặt nhỏ lẻ' }
-        ],
-        sharpInsight: 'Tư duy nguyên bản bóc tách về nhu cầu gốc của con người để tạo giải pháp khác biệt hẳn thay vì đánh nhau bằng giá.'
-      },
-      {
-        pillar: 'creative', context: 'Tư duy Nghịch đảo (Inversion)',
-        q: 'Bạn chuẩn bị ra mắt một khóa học online và muốn tỷ lệ hoàn thành cao nhất. Áp dụng Tư duy Nghịch đảo, bước đầu tiên là?',
+          "Lương nhân viên cửa hàng đã tăng 5% trong năm nay.",
+          "Công ty vốn xếp nhiều người hơn vào cửa hàng đông khách.",
+          "Một số cửa hàng nhỏ của công ty nằm gần trường học.",
+          "Nhân viên mới thường cần hai tuần để quen việc."
+        ] },
+      { pillar: 'critical', skill: "Kiểm định giả thuyết", answer: 3, q: "Sau một khóa học bán hàng, nhóm đi học tăng doanh số 12%. Để biết khóa học có tác dụng hay không, bạn cần thông tin nào nhất?",
         options: [
-          { text: 'Quay thật nhiều giờ video bài giảng cho có vẻ "nhiều kiến thức".', score: 20, bias: 'Ảo giác Số lượng = Giá trị' },
-          { text: 'Nghĩ 20 câu truyền động lực thật hay để học viên cố gắng.', score: 55, bias: 'Chỉ tư duy chiều thuận' },
-          { text: 'Liệt kê mọi lý do chắc chắn khiến học viên bỏ học giữa chừng (bài dài, chán, khó áp dụng) rồi triệt tiêu sạch từng thứ đó.', score: 100, bias: null }
-        ],
-        sharpInsight: 'Tư duy Nghịch đảo của Charlie Munger giúp bạn nhìn ra điểm chết cực nhanh — triệt tiêu cái dở hiệu quả hơn chạy theo 1 mẹo hoàn hảo.'
-      },
-      {
-        pillar: 'metacognition', context: 'Chống Ảo giác Năng lực',
-        q: 'Bạn vừa nhờ AI giải thích một khái niệm tài chính phức tạp. Đọc xong thấy rất dễ hiểu và gật gù. Làm sao biết bạn đã hiểu thật hay chỉ "tưởng là hiểu"?',
+          "Học viên chấm khóa học này bao nhiêu điểm.",
+          "Giảng viên đã có bao nhiêu năm kinh nghiệm.",
+          "Khóa học kéo dài trong bao nhiêu buổi.",
+          "Nhóm không đi học tăng doanh số bao nhiêu."
+        ] },
+      { pillar: 'critical', skill: "Xác suất", answer: 2, q: "Trong 1.000 hồ sơ có 20 hồ sơ gian lận. Phần mềm phát hiện được 90% hồ sơ gian lận, nhưng cũng báo nhầm 10% hồ sơ thật. Một hồ sơ vừa bị phần mềm báo. Khả năng hồ sơ đó gian lận là khoảng bao nhiêu?",
         options: [
-          { text: 'Thấy dễ hiểu và gật gù tức là đã nắm vững rồi, chuyển sang chủ đề khác ngay.', score: 20, bias: 'Ảo giác thông thạo (Illusion of Competence)' },
-          { text: 'Lưu lại đoạn chat của AI để khi nào cần thì mở ra đọc lại.', score: 55, bias: 'Khoán trí nhớ thụ động' },
-          { text: 'Tắt màn hình AI và tự giải thích lại khái niệm đó bằng lời của mình kèm 1 ví dụ thật — chỗ nào ngập ngừng là chỗ chưa hiểu.', score: 100, bias: null }
-        ],
-        sharpInsight: 'Đọc thấy hợp lý là phản xạ thụ động. Tự diễn đạt lại không nhìn tài liệu (Kỹ thuật Feynman) mới là thước đo Siêu nhận thức thật.'
-      },
-      {
-        pillar: 'metacognition', context: 'Tự soi cái tôi & Tư duy phát triển',
-        q: 'Trong cuộc họp, một người ít kinh nghiệm hơn chỉ ra lỗi sai khá rõ trong kế hoạch bạn mất 3 ngày làm. Phản ứng Siêu nhận thức chuẩn là?',
+          "Khoảng 90%.",
+          "Khoảng 50%.",
+          "Khoảng 16%.",
+          "Khoảng 2%."
+        ] },
+      { pillar: 'critical', skill: "Mẫu bị lệch", answer: 0, q: "Một bài viết phỏng vấn 30 người khởi nghiệp thành công, trong đó 27 người từng bỏ việc để làm toàn thời gian. Bài viết khuyên muốn thành công thì nên bỏ việc. Bạn cần hỏi điều gì trước tiên?",
         options: [
-          { text: 'Khó chịu ngay lập tức và tìm mọi lý lẽ bảo vệ bản kế hoạch của mình.', score: 20, bias: 'Phòng thủ bản ngã (Ego Defense / Fixed Mindset)' },
-          { text: 'Im lặng gật đầu cho qua chuyện nhưng trong lòng vẫn thấy bực.', score: 55, bias: 'Nén cảm xúc chưa tự quan sát' },
-          { text: 'Tự nhận diện cơn tự ái đang dâng lên trong 3 giây, tách "cái tôi" khỏi "bản kế hoạch" và hỏi sâu thêm để sửa lỗ hổng ngay.', score: 100, bias: null }
-        ],
-        sharpInsight: 'Siêu nhận thức giúp bạn bắt quả tang cảm xúc tự ái trước khi nó lái miệng bạn nói lời bảo thủ — biến góp ý thành dữ liệu nâng cấp.'
-      }
+          "Có bao nhiêu người cũng bỏ việc như vậy rồi thất bại?",
+          "30 người này đang kinh doanh trong những ngành nào?",
+          "Ba người còn lại đã khởi nghiệp theo cách nào?",
+          "Bài viết này đã có bao nhiêu người đọc và chia sẻ?"
+        ] },
+      { pillar: 'critical', skill: "Đánh giá nguồn", answer: 1, q: "Ba tờ báo cùng đăng một con số. Cả ba đều dẫn lại thông cáo của công ty đang bán sản phẩm đó. Nhận định nào hợp lý nhất?",
+        options: [
+          "Con số đáng tin vì đã có ba nơi độc lập xác nhận.",
+          "Đây thực chất là một nguồn, và nguồn này có lợi ích riêng.",
+          "Con số chắc chắn sai vì do chính công ty bán hàng đưa ra.",
+          "Con số đáng tin nếu cả ba tờ báo đều có nhiều người đọc."
+        ] },
+      { pillar: 'critical', skill: "Kiểm định giả thuyết", answer: 3, q: "Bạn nghĩ khách bỏ giỏ hàng vì phí giao hàng cao. Cách kiểm tra nào có thể cho thấy bạn đã nghĩ sai?",
+        options: [
+          "Hỏi những khách từng than phiền về phí giao hàng.",
+          "Đọc lại các bình luận có nhắc đến phí giao hàng.",
+          "Hỏi đồng nghiệp xem họ có đồng ý với bạn không.",
+          "Miễn phí giao hàng cho một nửa khách chọn ngẫu nhiên rồi so sánh."
+        ] },
+      { pillar: 'critical', skill: "Diễn giải số liệu", answer: 0, q: "Người bán phần mềm nói sản phẩm giúp giảm 50% lỗi đơn hàng, giá 300 triệu đồng một năm. Câu hỏi nào quan trọng nhất trước khi mua?",
+        options: [
+          "Trước và sau khi dùng, mỗi nghìn đơn có bao nhiêu lỗi?",
+          "Phần mềm này do công ty của nước nào phát triển?",
+          "Hiện có bao nhiêu công ty đang dùng phần mềm này?",
+          "Mua từ hai năm trở lên thì có được giảm giá không?"
+        ] },
+      { pillar: 'critical', skill: "Đánh giá lập luận", answer: 2, q: "Công ty có nên cho nhân viên làm ở nhà hai ngày mỗi tuần không? Lập luận nào mạnh nhất?",
+        options: [
+          "Nên, vì công ty hiện đại nào bây giờ cũng cho nhân viên làm ở nhà.",
+          "Không nên, vì ở nhà không có ai giám sát thì nhân viên sẽ lười đi.",
+          "Nên, vì sáu tháng thử ở hai phòng, năng suất giữ nguyên và ít người nghỉ hơn.",
+          "Không nên, vì từ khi thành lập đến nay công ty luôn làm tại văn phòng."
+        ] },
+      { pillar: 'systems', skill: "Tích lũy và dòng chảy", answer: 3, q: "Mỗi tháng công ty tuyển 10 người và có 14 người nghỉ. Tháng này số người nghỉ giảm còn 12, số người tuyển vẫn là 10. Tổng số nhân viên trong tháng này thay đổi thế nào?",
+        options: [
+          "Tăng lên, vì số người nghỉ đã giảm.",
+          "Giữ nguyên, vì số người tuyển không đổi.",
+          "Giảm nhanh hơn so với những tháng trước.",
+          "Vẫn giảm, nhưng chậm hơn những tháng trước."
+        ] },
+      { pillar: 'systems', skill: "Tích lũy và dòng chảy", answer: 1, q: "Đầu tuần không có đơn tồn. Mỗi ngày kho xử lý được tối đa 50 đơn. Số đơn mới từ thứ Hai đến thứ Sáu lần lượt là 50, 70, 60, 40 và 30. Cuối ngày nào kho tồn nhiều đơn nhất?",
+        options: [
+          "Cuối ngày thứ Ba.",
+          "Cuối ngày thứ Tư.",
+          "Cuối ngày thứ Năm.",
+          "Cuối ngày thứ Sáu."
+        ] },
+      { pillar: 'systems', skill: "Độ trễ", answer: 2, q: "Công ty thiếu 5 người nên đăng tuyển 5 người. Từ lúc đăng đến khi người mới vào làm mất ba tháng. Sau một tháng chưa thấy ai vào, trưởng phòng đăng tuyển thêm 5 người nữa. Điều gì dễ xảy ra nhất?",
+        options: [
+          "Công ty có đủ người ngay trong tháng tiếp theo.",
+          "Số nhân viên không đổi trong cả năm sau đó.",
+          "Vài tháng sau công ty thừa người vì cả hai đợt cùng vào.",
+          "Đợt tuyển đầu tiên sẽ tự hết hiệu lực khi có đợt sau."
+        ] },
+      { pillar: 'systems', skill: "Vòng phản hồi", answer: 0, q: "Một số nhân viên nghỉ việc, người ở lại phải gánh thêm việc, rồi vì quá tải lại có thêm người nghỉ. Mô tả nào đúng nhất?",
+        options: [
+          "Một vòng lặp tự làm nặng thêm nếu không ai can thiệp.",
+          "Một vòng lặp tự cân bằng và sẽ sớm trở lại như cũ.",
+          "Một chuỗi sự việc diễn ra một lần rồi kết thúc.",
+          "Nhiều sự việc ngẫu nhiên không liên quan đến nhau."
+        ] },
+      { pillar: 'systems', skill: "Tác động dài hạn", answer: 3, q: "Để kịp hạn, trưởng nhóm luôn tự sửa bài của nhân viên rồi nộp luôn, không giải thích lại. Sau sáu tháng, điều gì dễ xảy ra nhất?",
+        options: [
+          "Trưởng nhóm rảnh hơn vì đã quen với việc sửa bài.",
+          "Nhân viên tự viết tốt hơn vì có người hỗ trợ.",
+          "Số bài cần sửa giữ nguyên như những tuần đầu.",
+          "Nhân viên ít tiến bộ, nên trưởng nhóm càng phải sửa nhiều."
+        ] },
+      { pillar: 'systems', skill: "Điểm nghẽn", answer: 1, q: "Một bài viết phải qua ba bước. Mỗi ngày nhóm viết được 20 bài, duyệt được 8 bài và đăng được 15 bài. Muốn đăng được nhiều bài hơn mỗi ngày, nên cải thiện bước nào trước?",
+        options: [
+          "Bước viết bài.",
+          "Bước duyệt bài.",
+          "Bước đăng bài.",
+          "Cả ba bước như nhau."
+        ] },
+      { pillar: 'systems', skill: "Quan hệ không tỷ lệ", answer: 2, q: "Một quầy phục vụ được trung bình 10 khách mỗi giờ, khách đến không đều. Khi có trung bình 5 khách mỗi giờ, mỗi người chờ khoảng 6 phút. Nếu lượng khách tăng lên 9 người mỗi giờ thì thời gian chờ thay đổi thế nào?",
+        options: [
+          "Tăng gần gấp đôi, vì lượng khách tăng gần gấp đôi.",
+          "Gần như không đổi, vì 9 khách vẫn ít hơn 10 khách.",
+          "Tăng lên nhiều lần, vì quầy đã gần hết công suất.",
+          "Giảm đi một chút, vì nhân viên làm việc quen tay hơn."
+        ] },
+      { pillar: 'systems', skill: "Ranh giới hệ thống", answer: 0, q: "Công ty bỏ số điện thoại hỗ trợ và báo cáo rằng số cuộc gọi phàn nàn đã về 0. Để biết khách hàng có thật sự hài lòng hơn không, cần xem số liệu nào?",
+        options: [
+          "Phàn nàn ở các kênh khác và số khách ngừng mua.",
+          "Số cuộc gọi phàn nàn trong cùng kỳ năm ngoái.",
+          "Số tiền điện thoại đã tiết kiệm được mỗi tháng.",
+          "Số nhân viên trực điện thoại đã được chuyển việc."
+        ] },
+      { pillar: 'strategic', skill: "Chi phí đã mất", answer: 1, q: "Công ty đã chi 400 triệu đồng để tự làm một phần mềm và cần thêm 200 triệu để hoàn thành. Trên thị trường có phần mềm tương đương giá 120 triệu, dùng được ngay. Quyết định nào hợp lý nhất?",
+        options: [
+          "Làm tiếp, vì dừng lại thì 400 triệu coi như mất.",
+          "Mua, vì từ nay chỉ tốn 120 triệu thay vì 200 triệu.",
+          "Làm tiếp, vì công ty đã đi được hơn nửa chặng đường.",
+          "Tạm hoãn, vì cả hai lựa chọn đều phải tốn thêm tiền."
+        ] },
+      { pillar: 'strategic', skill: "Cách diễn đạt", answer: 3, q: "Phương án Một giữ được 60 trong 100 khách hàng. Phương án Hai làm mất 40 trong 100 khách hàng đó. Chi phí hai phương án bằng nhau. Bạn nhận xét thế nào?",
+        options: [
+          "Phương án Một tốt hơn vì giữ được nhiều khách hơn.",
+          "Phương án Hai tốt hơn vì số khách bị ảnh hưởng ít hơn.",
+          "Cần thử cả hai phương án rồi mới có thể so sánh được.",
+          "Hai phương án cho kết quả như nhau, chỉ khác cách nói."
+        ] },
+      { pillar: 'strategic', skill: "Áp dụng tiêu chí", answer: 2, q: "Quy tắc mua máy: trong các máy có pin từ 8 giờ trở lên và nặng dưới 1,5 kg, chọn máy rẻ nhất. Máy A giá 18 triệu, pin 7 giờ, nặng 1,3 kg. Máy B giá 19 triệu, pin 10 giờ, nặng 1,6 kg. Máy C giá 21 triệu, pin 9 giờ, nặng 1,4 kg. Máy D giá 23 triệu, pin 12 giờ, nặng 1,2 kg. Bạn chọn máy nào?",
+        options: [
+          "Máy A.",
+          "Máy B.",
+          "Máy C.",
+          "Máy D."
+        ] },
+      { pillar: 'strategic', skill: "Chẩn đoán", answer: 0, q: "Doanh thu giảm ba tháng liền. Việc nào nên làm đầu tiên?",
+        options: [
+          "Tìm xem doanh thu giảm ở nhóm khách nào, sản phẩm nào.",
+          "Đặt mục tiêu tăng doanh thu 30% cho quý tiếp theo.",
+          "Chạy ngay chương trình khuyến mãi lớn nhất trong năm.",
+          "Họp toàn công ty để mọi người lấy lại tinh thần làm việc."
+        ] },
+      { pillar: 'strategic', skill: "Nhận ra chiến lược", answer: 3, q: "Câu nào dưới đây thật sự là một chiến lược?",
+        options: [
+          "Trong ba năm tới, công ty sẽ trở thành đơn vị số một của ngành trên cả nước.",
+          "Năm nay công ty tăng doanh thu 40%, giảm chi phí 20% và nâng mức hài lòng.",
+          "Toàn công ty làm việc chăm chỉ, sáng tạo và luôn đặt khách hàng lên trên hết.",
+          "Khách cũ mang lại phần lớn lợi nhuận, nên công ty dồn người chăm họ và bớt quảng cáo."
+        ] },
+      { pillar: 'strategic', skill: "Tính trước phản ứng", answer: 1, q: "Bạn định giảm giá 10% để giành khách. Đối thủ có vốn mạnh hơn, và lần nào bạn giảm giá họ cũng giảm theo trong vài ngày. Kết quả nào dễ xảy ra nhất?",
+        options: [
+          "Bạn giành được phần lớn khách hàng của đối thủ.",
+          "Thị phần gần như cũ, còn lợi nhuận hai bên cùng giảm.",
+          "Đối thủ giữ nguyên giá để bảo vệ thương hiệu của họ.",
+          "Khách mua nhiều gấp đôi nên cả hai bên cùng có lợi."
+        ] },
+      { pillar: 'strategic', skill: "Rủi ro", answer: 0, q: "Hợp đồng X chắc chắn lãi 50 triệu đồng. Hợp đồng Y có 60% khả năng lãi 100 triệu và 40% khả năng lỗ 20 triệu. Công ty chỉ còn 15 triệu tiền mặt, nếu lỗ 20 triệu thì phải đóng cửa. Lựa chọn nào hợp lý nhất?",
+        options: [
+          "Chọn X, vì phần lãi thêm không đáng với rủi ro đóng cửa.",
+          "Chọn Y, vì tính trung bình thì lãi cao hơn hợp đồng X.",
+          "Chọn Y, vì khả năng lãi lớn hơn khả năng bị lỗ.",
+          "Chọn hợp đồng nào cũng được, vì hai mức lãi gần bằng nhau."
+        ] },
+      { pillar: 'strategic', skill: "Chi phí cơ hội", answer: 2, q: "Nhóm chỉ còn 10 ngày làm việc. Việc Một cần 10 ngày, mang lại 100 triệu đồng. Việc Hai cần 5 ngày, mang lại 70 triệu. Việc Ba cần 5 ngày, mang lại 60 triệu. Nên chọn thế nào để có lợi nhất?",
+        options: [
+          "Làm việc Một, vì giá trị lớn nhất.",
+          "Chỉ làm việc Hai, vì lãi mỗi ngày cao nhất.",
+          "Làm việc Hai và việc Ba.",
+          "Làm việc Một và việc Hai."
+        ] },
+      { pillar: 'creative', skill: "Ý tưởng đa dạng", answer: 2, q: "Quán cà phê vắng khách buổi chiều. Nhóm nào có ba ý tưởng khác nhau nhiều nhất?",
+        options: [
+          "Giảm giá 10%, giảm giá 20%, mua một tặng một.",
+          "Quảng cáo trên Facebook, trên TikTok, trên Zalo.",
+          "Cho thuê chỗ học nhóm, giao bánh cho văn phòng, mở lớp pha chế.",
+          "Thêm trà đào, thêm trà vải, thêm trà chanh vào thực đơn."
+        ] },
+      { pillar: 'creative', skill: "Đặt lại vấn đề", answer: 0, q: "Nhân viên than chờ thang máy lâu, còn thay thang máy mới thì quá tốn kém. Câu hỏi nào mở ra nhiều hướng giải quyết nhất?",
+        options: [
+          "Làm sao để ít người phải chờ cùng lúc và bớt khó chịu khi chờ?",
+          "Làm sao để mua được thang máy mới với mức giá rẻ hơn?",
+          "Hãng thang máy nào hiện nay đang có tốc độ nhanh nhất?",
+          "Công ty nên thay thang máy trong năm nay hay để sang năm?"
+        ] },
+      { pillar: 'creative', skill: "Liên tưởng xa", answer: 1, q: "Từ nào ghép được vào trước cả ba từ “nhật”, “nhà” và “đề” để tạo thành từ có nghĩa?",
+        options: [
+          "Sinh.",
+          "Chủ.",
+          "Tiêu.",
+          "Vấn."
+        ] },
+      { pillar: 'creative', skill: "Ý tưởng độc đáo", answer: 3, q: "Trung tâm tiếng Anh muốn tặng quà cuối khóa cho học viên. Ý tưởng nào vừa ít nơi làm vừa có ích cho việc học?",
+        options: [
+          "Bộ sổ và bút có in logo của trung tâm.",
+          "Phiếu giảm giá 10% cho khóa học tiếp theo.",
+          "Vòng quay may mắn, mỗi người nhận một món quà bất ngờ.",
+          "Bản ghi âm giọng đọc ngày đầu và hôm nay của từng người."
+        ] },
+      { pillar: 'creative', skill: "Mượn ý từ nơi khác", answer: 1, q: "Bệnh nhân hay quên mình đã uống thuốc hay chưa. Ý tưởng nào mượn cách làm từ một lĩnh vực khác?",
+        options: [
+          "Bác sĩ dặn bệnh nhân kỹ hơn trước khi ra về.",
+          "In ngày lên vỉ thuốc để bóc từng ô như bóc lịch.",
+          "In tờ hướng dẫn uống thuốc với cỡ chữ to hơn.",
+          "Nhân viên y tế gọi điện nhắc bệnh nhân mỗi ngày."
+        ] },
+      { pillar: 'creative', skill: "Thoát khỏi giả định", answer: 3, q: "Nhóm tìm cách tăng số người đến hội thảo, và ý nào cũng xoay quanh việc mời khách đến hội trường. Ý tưởng nào thoát khỏi giả định chung đó?",
+        options: [
+          "Thay hình ảnh quảng cáo hội thảo cho bắt mắt hơn.",
+          "Gửi thư mời sớm hơn hai tuần so với mọi năm.",
+          "Nhờ một người nổi tiếng chia sẻ bài mời khách.",
+          "Mang nội dung đến trình bày tại công ty của khách."
+        ] },
+      { pillar: 'creative', skill: "Cải thiện ý tưởng", answer: 0, q: "Nhóm đề xuất ứng dụng điện thoại nhắc công nhân uống nước đều trong ca, nhưng xưởng không cho mang điện thoại vào. Cách cải thiện nào tốt nhất?",
+        options: [
+          "Lắp đèn ở chuyền, cứ mỗi giờ sáng một lần để nhắc.",
+          "Thêm chuông to và màu sắc nổi bật cho ứng dụng.",
+          "Gửi thông báo trước giờ vào ca, khi công nhân còn cầm điện thoại.",
+          "Dán áp phích về lợi ích của việc uống nước ở cổng xưởng."
+        ] },
+      { pillar: 'creative', skill: "Tạo ý và đánh giá", answer: 2, q: "Trong buổi tìm ý tưởng, ý nào vừa nói ra cũng bị chê nên mọi người dần im lặng. Cách nào giúp tốt nhất để có nhiều ý hơn mà vẫn chọn được ý hay?",
+        options: [
+          "Lần sau chỉ mời những người có nhiều kinh nghiệm nhất.",
+          "Bỏ hẳn phần đánh giá để không ai thấy ngại.",
+          "Để mỗi người tự viết ý tưởng trước, sau đó mới cùng đánh giá.",
+          "Nhắc mọi người chê nhẹ nhàng hơn khi nghe ý tưởng mới."
+        ] },
+      { pillar: 'metacognition', skill: "Hiệu chỉnh sự tự tin", answer: 1, q: "Bạn trả lời 20 câu hỏi, câu nào cũng thấy chắc khoảng 90%. Kết quả bạn đúng 13 câu. Nhận xét nào đúng nhất?",
+        options: [
+          "Bạn ước lượng khá chuẩn, vì đã đúng hơn một nửa.",
+          "Bạn tự tin quá mức, vì đáng lẽ phải đúng khoảng 18 câu.",
+          "Bạn thiếu tự tin, vì kết quả tốt hơn bạn nghĩ.",
+          "Bạn không may mắn, vì các câu hỏi quá khó."
+        ] },
+      { pillar: 'metacognition', skill: "Kiểm tra mức hiểu", answer: 3, q: "Bạn đọc một tài liệu ba lần và thấy nội dung rất quen. Cách nào cho biết rõ nhất bạn đã hiểu hay chưa?",
+        options: [
+          "Đọc lại tài liệu đó thêm một lần thật chậm.",
+          "Tô màu những câu quan trọng trong tài liệu.",
+          "Nghe bản tóm tắt tài liệu do AI thực hiện.",
+          "Gấp tài liệu, tự viết các ý chính rồi đối chiếu."
+        ] },
+      { pillar: 'metacognition', skill: "Lập kế hoạch", answer: 0, q: "Bạn sắp viết một báo cáo quan trọng. Việc nào nên làm đầu tiên?",
+        options: [
+          "Xác định ai đọc, họ cần quyết định gì, mình còn thiếu gì.",
+          "Nhờ AI viết luôn một bản nháp đầy đủ để sửa dần.",
+          "Viết đoạn mở đầu thật hay để lấy cảm hứng viết tiếp.",
+          "Chọn mẫu trình bày đẹp và phù hợp với công ty."
+        ] },
+      { pillar: 'metacognition', skill: "Theo dõi khi làm", answer: 2, q: "Bạn đã loay hoay một giờ với một bảng tính mà chưa ra kết quả. Bước nào hợp lý nhất để gỡ được việc này và lần sau không mắc lại?",
+        options: [
+          "Làm tiếp cách này thêm một giờ, vì đổi cách sẽ mất công hơn.",
+          "Nhờ đồng nghiệp làm giúp phần còn lại cho kịp giờ.",
+          "Dừng lại, tìm đúng bước đang mắc rồi thử cách khác.",
+          "Làm lại từ đầu theo cách cũ nhưng cẩn thận hơn."
+        ] },
+      { pillar: 'metacognition', skill: "Đánh giá sau khi làm", answer: 1, q: "Dự án của bạn vượt chỉ tiêu, một phần nhờ thị trường bất ngờ tăng mạnh. Sau dự án, bạn nên làm gì?",
+        options: [
+          "Áp dụng y nguyên cách làm này cho các dự án sau.",
+          "Tách phần do mình làm tốt với phần do gặp may.",
+          "Không cần xem lại, vì kết quả đã vượt chỉ tiêu.",
+          "Chúc mừng cả nhóm rồi bắt đầu ngay dự án mới."
+        ] },
+      { pillar: 'metacognition', skill: "Ước lượng thời gian", answer: 3, q: "Bốn báo cáo gần đây bạn đều dự tính ba ngày, nhưng lần nào cũng mất năm ngày. Lần này là một báo cáo tương tự. Bạn nên báo với sếp thế nào?",
+        options: [
+          "Ba ngày, vì lần này bạn đã có kinh nghiệm hơn.",
+          "Bốn ngày, vì đó là mức nằm giữa ba và năm.",
+          "Hai ngày, để có thêm động lực làm thật nhanh.",
+          "Năm ngày, vì bốn lần trước đều mất chừng đó."
+        ] },
+      { pillar: 'metacognition', skill: "Chọn cách học", answer: 0, q: "Bạn cần nhớ 30 thuật ngữ cho bài kiểm tra sau một tháng nữa. Với cùng tổng thời gian học, cách nào giúp nhớ lâu nhất?",
+        options: [
+          "Vài ngày một lần, tự kiểm tra trong khoảng mười phút.",
+          "Học liền một mạch vào buổi tối trước ngày kiểm tra.",
+          "Mỗi ngày đọc lướt lại cả danh sách một lượt.",
+          "Chép mỗi thuật ngữ thật nhiều lần trong tuần đầu tiên."
+        ] },
+      { pillar: 'metacognition', skill: "Nhìn lại bản thân", answer: 2, q: "Đồng nghiệp góp ý rằng bạn hay ngắt lời người khác khi họp, còn bạn không thấy vậy. Cách nào giúp bạn biết rõ nhất?",
+        options: [
+          "Nhớ lại thật kỹ buổi họp gần nhất xem mình có ngắt lời ai không.",
+          "Hỏi một đồng nghiệp thân xem bạn có hay ngắt lời không.",
+          "Nhờ người đếm giúp vài buổi rồi so với cảm nhận của mình.",
+          "Để ý hơn trong buổi họp tới rồi tự chấm điểm mình."
+        ] }
     ];
 
     // =========================================================
@@ -1309,6 +1526,16 @@
     let bookFilter = 'all';
     let currentQ = 0;
     let answers = new Array(QUESTIONS.length).fill(null);
+
+    // Lưu bài đang làm dở trên máy người làm, để tải lại trang không mất 30 phút
+    const QUIZ_KEY = 'luyentuduy-test48';
+    function saveQuiz() {
+      try { localStorage.setItem(QUIZ_KEY, JSON.stringify(answers)); } catch { /* trình duyệt chặn lưu: vẫn làm được bài */ }
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(QUIZ_KEY));
+      if (Array.isArray(saved) && saved.length === answers.length) answers = saved.map(v => [0, 1, 2, 3].includes(v) ? v : null);
+    } catch { /* như trên */ }
 
     function renderTabBar() {
       const bar = document.getElementById('main-tab-bar');
@@ -1440,7 +1667,7 @@
       const next = nextPuzzle();
       const action = home
         ? (next ? [`renderPuzzle('home-puzzle', '${next}')`, 'Câu tiếp theo →'] : ['renderPuzzleResult()', 'Xem kết quả 6 câu →'])
-        : (next ? [`switchTab('${next}')`, `Thử câu đố ${HOME_CARDS[next][0]} →`] : ['startQuiz()', 'Làm 12 tình huống đi làm →']);
+        : (next ? [`switchTab('${next}')`, `Thử câu đố ${HOME_CARDS[next][0]} →`] : ['startQuiz()', 'Làm bài test 48 câu →']);
 
       document.getElementById(elId).innerHTML = `
         ${home ? `<div class="flex flex-wrap gap-2 mb-4">${PILLAR_ORDER.map(id => `
@@ -1485,9 +1712,9 @@
               <span class="block text-sm font-bold"><span style="color:${puzzleRight(id) ? '#34D399' : '#FB7185'};">${puzzleRight(id) ? '✓' : '✕'}</span> ${HOME_CARDS[id][0]}</span>
               <span class="block text-xs text-[var(--muted-foreground)] mt-1">${puzzleRight(id) ? 'Bạn đã tránh được cái bẫy ở câu này.' : 'Bấm vào đây để xem cách tập.'}</span>
             </button>`).join('')}</div>
-          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Đây chỉ là cảm nhận ban đầu, chưa phải thước đo trí thông minh, vì mỗi loại tư duy bạn mới thử một câu. Bạn làm tiếp 12 tình huống đi làm để thấy rõ hơn mình mạnh ở đâu.</p>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Đây chỉ là cảm nhận ban đầu, chưa phải thước đo trí thông minh, vì mỗi loại tư duy bạn mới thử một câu. Bạn làm tiếp bài test 48 câu để thấy rõ hơn mình mạnh ở đâu.</p>
           <div class="flex flex-wrap gap-3">
-            <button onclick="startQuiz()" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">Làm 12 tình huống (3 phút) →</button>
+            <button onclick="startQuiz()" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 cursor-pointer" style="background-color:#4F46E5;">Làm bài test 48 câu (khoảng 30 phút) →</button>
             <button onclick="PILLAR_ORDER.forEach(id => delete puzzleAnswers[id]); renderHomePuzzle()" class="px-5 py-3 rounded-xl border border-[var(--border)] font-semibold text-sm hover:bg-[var(--secondary)] cursor-pointer">Chơi lại</button>
           </div>
         </div>`;
@@ -1993,14 +2220,14 @@
           <p class="font-bold" style="color:${picked === c.best ? '#34D399' : '#FBBF24'};">${picked === c.best ? 'Cách này ổn nhất trong ba cách.' : 'Nhiều khi ta cũng làm vậy, nhưng có một rủi ro.'}</p>
           <p class="text-[var(--muted-foreground)] leading-relaxed">${c.options[picked][1]}${picked === c.best ? '' : ` Bạn thử cách ${'ABC'[c.best]} xem.`}</p>
           <p class="text-[var(--muted-foreground)]">Phỏng theo chuyện trên <a href="${c.source[1]}" target="_blank" rel="noopener noreferrer" class="underline">${c.source[0]} ↗</a></p>
-          <button onclick="${last ? 'startQuiz()' : `renderHeroCase(${n + 1})`}" class="font-bold hover:underline cursor-pointer" style="color: var(--link);">${last ? 'Làm tiếp 12 tình huống, xem mình hay mắc bẫy nào →' : 'Tình huống tiếp theo →'}</button>
+          <button onclick="${last ? 'startQuiz()' : `renderHeroCase(${n + 1})`}" class="font-bold hover:underline cursor-pointer" style="color: var(--link);">${last ? 'Làm bài test 48 câu, xem mình hay sai ở đâu →' : 'Tình huống tiếp theo →'}</button>
         </div>` : ''}`;
       if (done) document.getElementById('hero-case-feedback').focus({ preventScroll: true });
     }
 
     function startQuiz() {
-      currentQ = 0;
-      answers = new Array(QUESTIONS.length).fill(null);
+      currentQ = answers.indexOf(null);
+      if (currentQ < 0) { currentQ = 0; answers = new Array(QUESTIONS.length).fill(null); }
       hideAllSections();
       document.getElementById('tab-quiz').classList.remove('hidden');
       renderQuestion();
@@ -2022,24 +2249,20 @@
       const bar = document.getElementById('quiz-progress-bar');
       bar.style.width = pct + '%';
 
-      const ctx = document.getElementById('quiz-context-tag');
-      ctx.textContent = qObj.context;
-      ctx.style.backgroundColor = p.color + '18';
-      ctx.style.color = tint(p.color);
-
       document.getElementById('quiz-question').textContent = qObj.q;
 
       const optC = document.getElementById('quiz-options');
       optC.innerHTML = '';
-      ['A', 'B', 'C'].forEach((ltr, i) => {
+      ['A', 'B', 'C', 'D'].forEach((ltr, i) => {
         const isSel = answers[currentQ] === i;
         const btn = document.createElement('button');
         btn.className = 'w-full text-left p-4 rounded-xl border transition cursor-pointer flex items-start gap-3 text-sm leading-relaxed';
         btn.style.borderColor = isSel ? '#4F46E5' : 'var(--border)';
         btn.style.backgroundColor = isSel ? 'rgba(79,70,229,0.18)' : 'var(--background)';
-        btn.innerHTML = `<span class="w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${ltr}</span><span>${qObj.options[i].text}</span>`;
+        btn.innerHTML = `<span class="w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${ltr}</span><span>${qObj.options[i]}</span>`;
         btn.onclick = () => {
           answers[currentQ] = i;
+          saveQuiz();
           if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
           else runAnalyzing();
         };
@@ -2064,47 +2287,30 @@
     }
 
     function computeResults() {
-      const sums = {}, cnts = {}, traps = [];
-      PILLAR_ORDER.forEach(id => { sums[id] = 0; cnts[id] = 0; });
+      const PER = QUESTIONS.length / PILLAR_ORDER.length;
+      const right = {}, pctScores = {}, wrong = [];
+      PILLAR_ORDER.forEach(id => { right[id] = 0; });
       QUESTIONS.forEach((q, i) => {
-        const chosen = q.options[answers[i] !== null ? answers[i] : 0];
-        sums[q.pillar] += chosen.score;
-        cnts[q.pillar]++;
-        if (chosen.score < 100) {
-          traps.push({
-            qNum: i + 1,
-            pillarId: q.pillar,
-            pillarName: PILLAR_DATA[q.pillar].name,
-            color: PILLAR_DATA[q.pillar].color,
-            context: q.context,
-            chosenText: chosen.text,
-            bias: chosen.bias,
-            sharpInsight: q.sharpInsight
-          });
-        }
+        if (answers[i] === q.answer) right[q.pillar]++;
+        else wrong.push({ num: i + 1, pillar: PILLAR_DATA[q.pillar], skill: q.skill, q: q.q, chosen: q.options[answers[i]] });
       });
+      PILLAR_ORDER.forEach(id => { pctScores[id] = Math.round(right[id] / PER * 100); });
 
-      const pctScores = {};
-      let totalSum = 0;
-      PILLAR_ORDER.forEach(id => {
-        pctScores[id] = Math.round(sums[id] / cnts[id]);
-        totalSum += pctScores[id];
-      });
-      const total = Math.round(totalSum / PILLAR_ORDER.length);
-      const sorted = [...PILLAR_ORDER].sort((a, b) => pctScores[a] - pctScores[b]);
-      const weakest = PILLAR_DATA[sorted[0]];
-      const strongest = PILLAR_DATA[sorted[sorted.length - 1]];
-
-      let archetype = total >= 85 ? 'Bộ Não Đa Chiều Sắc Bén'
-        : total >= 62 ? 'Người Thực Chiến Giàu Tiềm Năng — Lệch Nhịp Hệ Thống'
-        : 'Người Phản Xạ Nhanh — Dễ Dính Bẫy Nhận Thức';
-      let summary = `Thế mạnh nổi bật nhất của bạn là ${strongest.name} (${pctScores[strongest.id]}/100), nhưng điểm nghẽn lớn nhất hiện tại nằm ở ${weakest.name} (${pctScores[weakest.id]}/100).`;
-      return { pctScores, total, traps, weakest, strongest, archetype, summary };
+      const total = QUESTIONS.length - wrong.length;
+      const hi = Math.max(...Object.values(right)), lo = Math.min(...Object.values(right));
+      const names = n => PILLAR_ORDER.filter(id => right[id] === n).map(id => HOME_CARDS[id][0]).join(', ');
+      const weakest = PILLAR_DATA[PILLAR_ORDER.find(id => right[id] === lo)];
+      // Mỗi loại chỉ có 8 câu: chênh nhau một câu chưa nói lên điều gì
+      const even = hi - lo <= 1;
+      const summary = even
+        ? 'Sáu loại tư duy của bạn khá đều nhau, chưa thấy loại nào nổi hẳn lên hay yếu hẳn đi.'
+        : `Bạn làm tốt nhất ở: ${names(hi)} (đúng ${hi}/${PER} câu). Bạn sai nhiều nhất ở: ${names(lo)} (đúng ${lo}/${PER} câu).`;
+      return { right, pctScores, total, wrong, weakest, lo, even, PER, summary };
     }
 
     function renderFullReport() {
       const res = computeResults();
-      document.getElementById('rp-archetype').textContent = res.archetype;
+      document.getElementById('rp-archetype').textContent = `Bạn đúng ${res.total} trên ${QUESTIONS.length} câu`;
       document.getElementById('rp-summary').textContent = res.summary;
       document.getElementById('rp-total').textContent = res.total;
       document.getElementById('rp-radar-container').innerHTML = buildHexRadarSVG(res.pctScores);
@@ -2114,20 +2320,20 @@
       PILLAR_ORDER.forEach(id => {
         const p = PILLAR_DATA[id];
         const val = res.pctScores[id];
-        const isWeak = id === res.weakest.id;
+        const isWeak = !res.even && res.right[id] === res.lo;
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 border-l-4';
         card.style.borderLeftColor = p.color + '80';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <button onclick="switchTab('${id}')" class="font-bold text-xs hover:underline text-left cursor-pointer">${p.name}</button>
-            <span class="font-mono font-bold text-xs" style="color:${tint(p.color)};">${val}/100</span>
+            <span class="font-mono font-bold text-xs whitespace-nowrap shrink-0" style="color:${tint(p.color)};">${res.right[id]}/${res.PER} câu</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
             <div class="h-full rounded-full" style="width:${val}%; background-color:${p.color}CC;"></div>
           </div>
           <div class="flex items-center justify-between text-xs">
-            <span class="text-[var(--muted-foreground)]">${isWeak ? '⚠️ Ưu tiên rèn trước' : val >= 80 ? '✓ Thế mạnh' : 'Cần củng cố'}</span>
+            <span class="text-[var(--muted-foreground)]">${isWeak ? '⚠️ Nên tập trước' : val >= 75 ? '✓ Làm tốt' : 'Tập thêm'}</span>
             <button onclick="openBookCategory('${id}')" class="font-semibold hover:underline cursor-pointer" style="color:${tint('#B45309')};">Sách gợi ý →</button>
           </div>
         `;
@@ -2135,18 +2341,13 @@
       });
 
       const autopsy = document.getElementById('rp-autopsy-list');
-      autopsy.innerHTML = res.traps.length === 0
-        ? `<div class="p-4 rounded-xl border text-xs" style="border-color:#10B981; background-color:rgba(16,185,129,0.08);"><strong>Ấn tượng!</strong> Bạn đã vượt qua cả 12/12 bẫy tư duy cơ bản.</div>`
-        : res.traps.map(t => `
-          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4" style="border-left-color:${t.color}80;">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-[var(--muted-foreground)]">Câu ${t.qNum} · ${t.pillarName} (${t.context})</span>
-              <span class="font-bold px-2.5 py-0.5 rounded-full" style="background-color:rgba(225,29,72,0.12); color:#FB7185;">Bẫy: ${t.bias}</span>
-            </div>
-            <div class="text-xs"><strong>Bạn vừa chọn:</strong> ${t.chosenText}</div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-              <strong style="color:${tint(t.color)};">💡 Mô hình sửa lỗi:</strong> ${t.sharpInsight}
-            </div>
+      autopsy.innerHTML = res.wrong.length === 0
+        ? `<div class="p-4 rounded-xl border text-sm" style="border-color:#10B981; background-color:rgba(16,185,129,0.08);">Bạn trả lời đúng cả ${QUESTIONS.length} câu.</div>`
+        : res.wrong.map(w => `
+          <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2 border-l-4 text-sm leading-relaxed" style="border-left-color:${w.pillar.color}80;">
+            <div class="text-xs font-semibold" style="color:${tint(w.pillar.color)};">Câu ${w.num} · ${w.pillar.short} · ${w.skill}</div>
+            <p>${w.q}</p>
+            <p class="text-[var(--muted-foreground)]">Bạn đã chọn: ${w.chosen}</p>
           </div>
         `).join('');
 
