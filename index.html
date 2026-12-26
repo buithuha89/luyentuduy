@@ -680,6 +680,7 @@
           </button>
         </div>
       </div>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Câu trả lời và thời gian làm từng câu được gửi ẩn danh về LuyenTuDuy để cải thiện bài test. Trang không hỏi tên hay số điện thoại khi bạn làm bài.</p>
     </section>
 
     <!-- ANALYZING SCREEN -->
@@ -733,6 +734,43 @@
 
       <!-- Việc cần tập trong tuần cho năng lực thấp điểm nhất -->
       <div id="rp-habits"></div>
+
+      <!-- Góp ý về bài test -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-5">
+        <div class="space-y-1">
+          <h3 class="text-xl font-bold">Bạn thấy bài test thế nào?</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Bài test còn mới nên mình rất cần nghe chỗ chưa ổn. Câu nào không có ý kiến thì bạn bỏ trống.</p>
+        </div>
+        <form id="fb-form" onsubmit="sendFeedback(event)" class="space-y-4">
+          <label class="block space-y-1.5" for="fb-unclear">
+            <span class="block text-sm font-semibold">Câu số mấy khó hiểu, hoặc có hai đáp án đều đúng?</span>
+            <textarea id="fb-unclear" name="unclear" rows="2" maxlength="1000" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base"></textarea>
+          </label>
+          <label class="block space-y-1.5" for="fb-unreal">
+            <span class="block text-sm font-semibold">Câu số mấy không giống chuyện đi làm thật?</span>
+            <textarea id="fb-unreal" name="unreal" rows="2" maxlength="1000" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base"></textarea>
+          </label>
+          <fieldset class="space-y-1.5">
+            <legend class="text-sm font-semibold">Kết quả có giống bạn nghĩ về mình không?</legend>
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              <label class="flex items-center gap-2 py-2 cursor-pointer"><input type="radio" name="fit" value="giong" /> Giống</label>
+              <label class="flex items-center gap-2 py-2 cursor-pointer"><input type="radio" name="fit" value="mot_phan" /> Giống một phần</label>
+              <label class="flex items-center gap-2 py-2 cursor-pointer"><input type="radio" name="fit" value="khong" /> Không giống</label>
+            </div>
+          </fieldset>
+          <label class="block space-y-1.5" for="fb-want">
+            <span class="block text-sm font-semibold">Xem kết quả xong, bạn muốn biết thêm điều gì nhất?</span>
+            <textarea id="fb-want" name="want" rows="2" maxlength="1000" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base"></textarea>
+          </label>
+          <label class="block space-y-1.5" for="fb-contact">
+            <span class="block text-sm font-semibold">Tên và số Zalo, nếu bạn muốn mình nhắn lại (không bắt buộc)</span>
+            <input id="fb-contact" name="contact" type="text" maxlength="200" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base" />
+          </label>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Nếu bạn để lại tên hoặc số Zalo, mình sẽ biết bài làm này là của bạn. Mình chỉ dùng để nhắn lại về bài test.</p>
+          <button id="fb-send" type="submit" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 disabled:opacity-50 cursor-pointer" style="background-color:#4F46E5;">Gửi góp ý</button>
+        </form>
+        <p id="fb-status" class="text-sm font-semibold" role="status"></p>
+      </div>
 
     </section>
 
@@ -1537,6 +1575,66 @@
       if (Array.isArray(saved) && saved.length === answers.length) answers = saved.map(v => [0, 1, 2, 3].includes(v) ? v : null);
     } catch { /* như trên */ }
 
+    // Gửi kết quả ẩn danh: mỗi khi xong 8 câu của một loại tư duy thì gửi một lần,
+    // nhờ vậy biết được người làm dừng ở phần nào. Khóa này được phép công khai: chỉ ghi thêm, không đọc được.
+    const DATA_URL = '__URL__/rest/v1/';
+    const DATA_KEY = '__KEY__';
+    const RUN_KEY = 'luyentuduy-test48-run';
+    const BLOCK = 8;
+    let run = { id: null, secs: [], unsent: [] };
+    try { run = JSON.parse(localStorage.getItem(RUN_KEY)) || run; } catch { /* như trên */ }
+    let shownAt = 0;
+    function saveRun() {
+      try { localStorage.setItem(RUN_KEY, JSON.stringify(run)); } catch { /* như trên */ }
+    }
+
+    function newRun() {
+      // randomUUID không có trên trình duyệt cũ
+      const id = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+      run = { id, secs: new Array(QUESTIONS.length).fill(0), unsent: [] };
+    }
+
+    async function postData(table, row) {
+      const res = await fetch(DATA_URL + table, {
+        method: 'POST', keepalive: true,
+        headers: { apikey: DATA_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(row)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    }
+
+    // Ghi thời gian câu vừa làm, rồi gửi phần 8 câu nếu đã đủ. Gửi lỗi thì lần sau gửi lại.
+    function recordAnswer(q) {
+      run.secs[q] = Math.min(3600, run.secs[q] + Math.round((Date.now() - shownAt) / 1000));
+      const cut = (a, n) => a.slice(n * BLOCK, (n + 1) * BLOCK);
+      const b = Math.floor(q / BLOCK), cur = run;
+      if (!cut(answers, b).includes(null) && !cur.unsent.includes(b)) cur.unsent.push(b);
+      saveRun();
+      const device = matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop';
+      cur.unsent.forEach(n => {
+        postData('ltd_test48_blocks', { run_id: cur.id, block: n + 1, answers: cut(answers, n), seconds: cut(cur.secs, n), device })
+          .then(() => { cur.unsent = cur.unsent.filter(x => x !== n); if (cur === run) saveRun(); })
+          .catch(() => { /* còn trong unsent: gửi lại ở câu sau */ });
+      });
+    }
+
+    async function sendFeedback(e) {
+      e.preventDefault();
+      const status = document.getElementById('fb-status'), btn = document.getElementById('fb-send');
+      const row = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]).filter(([, v]) => v));
+      if (!Object.keys(row).length) { status.textContent = 'Bạn điền ít nhất một ô rồi gửi nhé.'; return; }
+      btn.disabled = true;
+      status.textContent = 'Đang gửi...';
+      try {
+        await postData('ltd_test48_feedback', { run_id: run.id, ...row });
+        e.target.classList.add('hidden');
+        status.textContent = 'Mình đã nhận được góp ý. Cảm ơn bạn!';
+      } catch {
+        status.textContent = 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé.';
+      }
+      btn.disabled = false;
+    }
+
     function renderTabBar() {
       const bar = document.getElementById('main-tab-bar');
       bar.innerHTML = '';
@@ -2228,6 +2326,7 @@
     function startQuiz() {
       currentQ = answers.indexOf(null);
       if (currentQ < 0) { currentQ = 0; answers = new Array(QUESTIONS.length).fill(null); }
+      if (!run.id || answers.every(a => a === null)) newRun();
       hideAllSections();
       document.getElementById('tab-quiz').classList.remove('hidden');
       renderQuestion();
@@ -2250,6 +2349,7 @@
       bar.style.width = pct + '%';
 
       document.getElementById('quiz-question').textContent = qObj.q;
+      shownAt = Date.now();
 
       const optC = document.getElementById('quiz-options');
       optC.innerHTML = '';
@@ -2263,6 +2363,7 @@
         btn.onclick = () => {
           answers[currentQ] = i;
           saveQuiz();
+          recordAnswer(currentQ);
           if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
           else runAnalyzing();
         };
@@ -2352,6 +2453,10 @@
         `).join('');
 
       renderHabits('rp-habits', res.weakest.id);
+      const form = document.getElementById('fb-form');
+      form.reset();
+      form.classList.remove('hidden');
+      document.getElementById('fb-status').textContent = '';
     }
 
     // =========================================================
