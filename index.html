@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LuyenTuDuy.com — Hệ Sinh Thái Rèn Tư Duy Sắc Bén Thời AI</title>
+  <title>Luyện tư duy sắc bén hơn khi làm việc cùng AI | LuyenTuDuy.com</title>
+  <meta name="description" content="Thử 6 câu đố, làm bài test 48 câu miễn phí và biết mình nên tập cách nghĩ nào trước. Không cần đăng nhập." />
+  <link rel="canonical" href="https://luyentuduy.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Cg fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round' transform='translate(4 4)'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="LuyenTuDuy.com" />
+  <meta property="og:url" content="https://luyentuduy.com/" />
+  <meta property="og:title" content="Luyện tư duy sắc bén hơn khi làm việc cùng AI" />
+  <meta property="og:description" content="Thử 6 câu đố, làm bài test 48 câu miễn phí và biết mình nên tập cách nghĩ nào trước. Không cần đăng nhập." />
+  <meta property="og:image" content="https://luyentuduy.com/anh-chia-se.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Luyện tư duy sắc bén hơn khi làm việc cùng AI" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="tailwindcss.min.js"></script>
   <style>
     :root {
@@ -680,7 +694,7 @@
           </button>
         </div>
       </div>
-      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Câu trả lời và thời gian làm từng câu được gửi ẩn danh về LuyenTuDuy để cải thiện bài test. Trang không hỏi tên hay số điện thoại khi bạn làm bài.</p>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Câu trả lời và thời gian làm từng câu được gửi ẩn danh về LuyenTuDuy để cải thiện bài test. Trang không hỏi tên hay số điện thoại khi bạn làm bài. Bạn xem thêm <a href="chinh-sach-rieng-tu.html" target="_blank" rel="noopener" class="underline" style="color: var(--link);">Chính sách riêng tư</a>.</p>
     </section>
 
     <!-- ANALYZING SCREEN -->
@@ -764,9 +778,13 @@
           </label>
           <label class="block space-y-1.5" for="fb-contact">
             <span class="block text-sm font-semibold">Tên và số Zalo, nếu bạn muốn mình nhắn lại (không bắt buộc)</span>
-            <input id="fb-contact" name="contact" type="text" maxlength="200" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base" />
+            <input id="fb-contact" name="contact" type="text" maxlength="200" oninput="document.getElementById('fb-consent').required = !!this.value.trim()" class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-base" />
           </label>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Nếu bạn để lại tên hoặc số Zalo, mình sẽ biết bài làm này là của bạn. Mình chỉ dùng để nhắn lại về bài test.</p>
+          <label class="flex items-start gap-3 text-sm leading-relaxed cursor-pointer">
+            <input id="fb-consent" type="checkbox" class="w-5 h-5 mt-0.5 shrink-0" style="accent-color:#4F46E5;">
+            <span>Mình đồng ý để LuyenTuDuy lưu tên và số Zalo đã điền ở trên, theo <a href="chinh-sach-rieng-tu.html" target="_blank" rel="noopener" class="underline" style="color: var(--link);">Chính sách riêng tư</a>. Bạn chỉ cần tích ô này khi có để lại tên hoặc số Zalo.</span>
+          </label>
           <button id="fb-send" type="submit" class="px-5 py-3 rounded-xl text-white font-bold text-sm hover:opacity-90 disabled:opacity-50 cursor-pointer" style="background-color:#4F46E5;">Gửi góp ý</button>
         </form>
         <p id="fb-status" class="text-sm font-semibold" role="status"></p>
@@ -775,6 +793,13 @@
     </section>
 
   </main>
+
+  <footer class="border-t border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-[var(--muted-foreground)]">
+      <p>LuyenTuDuy.com · Nơi tập cách nghĩ khi làm việc cùng AI</p>
+      <p>Liên hệ: <a href="mailto:luyentuduysacben@gmail.com" class="underline" style="color: var(--link);">luyentuduysacben@gmail.com</a> · <a href="chinh-sach-rieng-tu.html" target="_blank" rel="noopener" class="underline" style="color: var(--link);">Chính sách riêng tư</a></p>
+    </div>
+  </footer>
 
   <!-- UNIVERSAL MODAL -->
   <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1603,6 +1628,16 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
     }
 
+    // Đếm ẩn danh, mỗi việc một lần trong một lượt mở trang. Chỉ đếm trên trang thật.
+    function countEvent(event) {
+      if (location.hostname !== 'luyentuduy.com') return;
+      try {
+        if (sessionStorage.getItem('dem-' + event)) return;
+        sessionStorage.setItem('dem-' + event, '1');
+      } catch { /* trình duyệt chặn lưu: vẫn đếm */ }
+      postData('ltd_events', { event, device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop' }).catch(() => { /* đếm thiếu một lượt không ảnh hưởng người dùng */ });
+    }
+
     // Ghi thời gian câu vừa làm, rồi gửi phần 8 câu nếu đã đủ. Gửi lỗi thì lần sau gửi lại.
     function recordAnswer(q) {
       run.secs[q] = Math.min(3600, run.secs[q] + Math.round((Date.now() - shownAt) / 1000));
@@ -2324,6 +2359,7 @@
     }
 
     function startQuiz() {
+      countEvent('bat_dau_test');
       currentQ = answers.indexOf(null);
       if (currentQ < 0) { currentQ = 0; answers = new Array(QUESTIONS.length).fill(null); }
       if (!run.id || answers.every(a => a === null)) newRun();
@@ -2377,6 +2413,7 @@
     }
 
     function runAnalyzing() {
+      countEvent('xong_test');
       hideAllSections();
       document.getElementById('tab-analyzing').classList.remove('hidden');
       const steps = ['step-a1', 'step-a2', 'step-a3'].map(id => document.getElementById(id));
@@ -2478,6 +2515,7 @@
     renderHomePillars();
     renderHomeTrends();
     switchTab('home');
+    countEvent('vao_trang');
   </script>
 </body>
 </html>
