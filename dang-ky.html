@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Bỏ dòng noindex khi mở bán -->
+  <meta name="robots" content="noindex" />
+  <title>Đăng ký 6 tuần tập tư duy | LuyenTuDuy.com</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #09090b; color: #E4E4E7; font: 16px/1.7 ui-sans-serif, system-ui, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    h1 { font-size: 1.75rem; line-height: 1.35; }
+    h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+    a { color: #818cf8; }
+    .phu { color: #a1a1aa; font-size: .925rem; }
+    .the { background: #131316; border: 1px solid #27272a; border-radius: 1rem; padding: 1.25rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .6rem .5rem .6rem 0; border-bottom: 1px solid #27272a; vertical-align: top; }
+    tr:last-child > * { border-bottom: 0; }
+    td.gia { white-space: nowrap; font-weight: 700; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input:not([type=checkbox]) { width: 100%; margin-top: .35rem; padding: .7rem .8rem; font: inherit; color: inherit; background: #09090b; border: 1px solid #52525b; border-radius: .6rem; }
+    .dong-y { display: flex; gap: .6rem; font-weight: 400; }
+    .dong-y input { width: 1.2rem; height: 1.2rem; margin-top: .25rem; flex: none; }
+    button { font: inherit; cursor: pointer; border-radius: .6rem; padding: .75rem 1.1rem; border: 1px solid #52525b; background: transparent; color: inherit; font-weight: 600; }
+    button.chinh { width: 100%; margin-top: 1.25rem; background: #4F46E5; border-color: #4F46E5; color: #fff; }
+    button.ma { padding: .15rem .6rem; font-size: .875rem; }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    .tong { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0; }
+    .bao { color: #FBBF24; min-height: 1.7em; margin: .5rem 0 0; }
+    #qr { display: block; width: 100%; max-width: 20rem; margin: 0 auto 1rem; background: #fff; border-radius: .75rem; }
+    #don td { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="./">← Về trang chủ</a></p>
+    <h1>6 tuần tập tự nghĩ trước, rồi mới dùng AI</h1>
+    <p>Mỗi ngày 5 phút, bạn giải một câu đố hoặc xử lý một tình huống công sở. Cuối tuần, bạn áp dụng vào một việc thật của mình.</p>
+    <ul>
+      <li>Mỗi tuần tập một trong 6 loại tư duy.</li>
+      <li>Có nhóm chung nhắc nhau tập.</li>
+      <li>Có 2 buổi trực tuyến để cùng gỡ việc thật.</li>
+      <li>Có báo cáo trước và sau để bạn thấy mình tiến bộ ở đâu.</li>
+    </ul>
+    <p class="phu">Đây là đăng ký giữ chỗ. Đợt đầu dự kiến bắt đầu vào tháng 3 năm 2027.</p>
+
+    <div id="dat-cho">
+      <section class="the" aria-labelledby="t-gia">
+        <h2 id="t-gia">Học phí mỗi người</h2>
+        <table>
+          <tr><th scope="row">Đăng ký 1 người</th><td class="gia">399.000đ</td><td></td></tr>
+          <tr><th scope="row">Nhóm từ 3 người</th><td class="gia">299.000đ</td><td><button type="button" class="ma" data-code="NHOM3" data-qty="3">Dùng NHOM3</button></td></tr>
+          <tr><th scope="row">Nhóm từ 10 người</th><td class="gia">249.000đ</td><td><button type="button" class="ma" data-code="NHOM10" data-qty="10">Dùng NHOM10</button></td></tr>
+          <tr><th scope="row">Doanh nghiệp, từ 20 người</th><td class="gia">199.000đ</td><td><button type="button" class="ma" data-code="DOI20" data-qty="20">Dùng DOI20</button></td></tr>
+          <tr><th scope="row">Sinh viên</th><td class="gia">299.000đ</td><td class="phu">Gửi ảnh thẻ sinh viên tới <a href="mailto:luyentuduysacben@gmail.com?subject=Xin%20m%C3%A3%20sinh%20vi%C3%AAn">email của trang</a> để nhận mã. Bạn có thể che số thẻ.</td></tr>
+        </table>
+      </section>
+
+      <form class="the" id="form">
+        <h2>Thông tin đăng ký</h2>
+        <label>Họ tên người đăng ký<input name="name" required minlength="2" maxlength="80" autocomplete="name" /></label>
+        <label>Email hoặc số Zalo<input name="contact" required maxlength="100" /></label>
+        <label>Số người học<input name="qty" type="number" inputmode="numeric" min="1" max="500" value="1" required /></label>
+        <label>Mã giảm giá (nếu có)<input name="code" maxlength="30" autocomplete="off" autocapitalize="characters" /></label>
+        <p class="tong" id="tong" aria-live="polite"></p>
+        <p class="phu" id="chi-tiet"></p>
+        <label class="dong-y"><input type="checkbox" required /><span>Tôi đồng ý để trang dùng thông tin này cho việc đăng ký và liên hệ về đợt học, theo <a href="chinh-sach-rieng-tu.html" target="_blank" rel="noopener">Chính sách riêng tư</a>.</span></label>
+        <button class="chinh" id="gui">Tạo đơn và xem mã chuyển khoản</button>
+        <p class="bao" id="bao" role="status"></p>
+        <p class="phu">Nếu đợt học không mở được, bạn được hoàn lại toàn bộ học phí.</p>
+      </form>
+    </div>
+
+    <section class="the" id="thanh-toan" hidden tabindex="-1" aria-labelledby="t-tt">
+      <h2 id="t-tt">Chuyển khoản để giữ chỗ</h2>
+      <p>Bạn quét mã bằng ứng dụng ngân hàng, hoặc chuyển theo thông tin bên dưới. Bạn giữ nguyên nội dung chuyển khoản để trang nhận ra đơn của bạn.</p>
+      <img id="qr" alt="Mã QR chuyển khoản" referrerpolicy="no-referrer" />
+      <table id="don"></table>
+      <p>Chỗ của bạn được xác nhận khi trang nhận được tiền. Người phụ trách kiểm tra bằng tay rồi nhắn cho bạn. Nếu cần hỏi, bạn viết tới <a href="mailto:luyentuduysacben@gmail.com">luyentuduysacben@gmail.com</a> và ghi kèm mã đơn.</p>
+      <button type="button" id="don-khac">Tạo đơn khác</button>
+    </section>
+  </main>
+
+  <script>
+    // Khóa này được phép công khai. Giá và mã giảm giá do kho dữ liệu kiểm tra.
+    const RPC = 'https://ydyyrhjrnpcyrazndyuy.supabase.co/rest/v1/rpc/';
+    const KEY = 'sb_publishable_QAaRtd4X8yMgFH3MHVCFEQ_vefO2fNY';
+    const ORDER_KEY = 'luyentuduy-don';
+    const $ = id => document.getElementById(id);
+    const form = $('form'), F = form.elements;
+    const vnd = n => n.toLocaleString('vi-VN') + 'đ';
+    const LOI = {
+      ma_sai: () => 'Mã giảm giá chưa đúng hoặc đã hết hạn. Bạn kiểm tra lại giúp mình nhé.',
+      thieu_nguoi: r => `Mã này dành cho nhóm từ ${r.min_qty} người trở lên.`,
+      so_nguoi: () => 'Số người học cần từ 1 đến 500.',
+      ten: () => 'Bạn điền họ tên giúp mình nhé.',
+      lien_he: () => 'Bạn kiểm tra lại email hoặc số Zalo nhé.',
+      chua_mo: () => 'Trang chưa mở nhận đăng ký. Bạn quay lại sau nhé.',
+      qua_tai: () => 'Đang có nhiều người đăng ký cùng lúc. Bạn thử lại sau ít phút nhé.'
+    };
+
+    async function goi(fn, body) {
+      const res = await fetch(RPC + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    let lan = 0, hen;
+    async function tinhGia() {
+      const n = ++lan;
+      $('tong').textContent = 'Đang tính...';
+      $('chi-tiet').textContent = $('bao').textContent = '';
+      try {
+        const r = await goi('ltd_quote', { p_qty: Math.trunc(+F.qty.value) || 0, p_code: F.code.value });
+        if (n !== lan) return; // đã có lần tính mới hơn
+        $('gui').disabled = !!r.error || !r.open;
+        $('tong').textContent = r.error ? '' : 'Tổng: ' + vnd(r.total);
+        $('chi-tiet').textContent = r.error ? '' : `${r.qty} người × ${vnd(r.unit_price)}${r.label ? ` · ${r.label}, tiết kiệm ${vnd(r.list_price * r.qty - r.total)}` : ''}`;
+        $('bao').textContent = r.error ? LOI[r.error](r) : r.open ? '' : LOI.chua_mo();
+      } catch {
+        if (n !== lan) return;
+        $('tong').textContent = '';
+        $('bao').textContent = 'Chưa tính được học phí. Bạn kiểm tra mạng rồi thử lại nhé.';
+      }
+    }
+
+    function hienDon(d) {
+      $('qr').src = `https://img.vietqr.io/image/${encodeURIComponent(d.bank_id)}-${encodeURIComponent(d.account_no)}-compact2.png?amount=${d.total}&addInfo=${d.order_code}&accountName=${encodeURIComponent(d.account_name)}`;
+      $('qr').onerror = () => { $('qr').hidden = true; };
+      $('don').replaceChildren(...[
+        ['Số tiền', vnd(d.total)], ['Nội dung', d.order_code], ['Ngân hàng', d.bank_name || d.bank_id],
+        ['Số tài khoản', d.account_no], ['Chủ tài khoản', d.account_name], ['Số người học', d.qty]
+      ].map(([k, v]) => {
+        const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+        th.scope = 'row'; th.textContent = k; td.textContent = v; tr.append(th, td); return tr;
+      }));
+      $('dat-cho').hidden = true;
+      $('thanh-toan').hidden = false;
+      $('thanh-toan').focus();
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      $('gui').disabled = true;
+      $('bao').textContent = 'Đang tạo đơn...';
+      try {
+        const r = await goi('ltd_order', { p_name: F.name.value, p_contact: F.contact.value, p_qty: Math.trunc(+F.qty.value), p_code: F.code.value });
+        if (r.error) $('bao').textContent = LOI[r.error](r);
+        else {
+          try { localStorage.setItem(ORDER_KEY, JSON.stringify(r)); } catch { /* trình duyệt chặn lưu: vẫn xem được đơn, chỉ mất khi đóng trang */ }
+          $('bao').textContent = '';
+          hienDon(r);
+        }
+      } catch {
+        $('bao').textContent = 'Chưa tạo được đơn. Bạn kiểm tra mạng rồi bấm lại nhé.';
+      }
+      $('gui').disabled = false;
+    });
+
+    F.qty.addEventListener('input', () => { clearTimeout(hen); hen = setTimeout(tinhGia, 400); });
+    F.code.addEventListener('input', () => { clearTimeout(hen); hen = setTimeout(tinhGia, 400); });
+    document.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => {
+      F.code.value = b.dataset.code;
+      F.qty.value = Math.max(+F.qty.value || 1, +b.dataset.qty);
+      tinhGia();
+      form.scrollIntoView({ behavior: 'smooth' });
+    }));
+    $('don-khac').addEventListener('click', () => {
+      try { localStorage.removeItem(ORDER_KEY); } catch { /* như trên */ }
+      location.reload();
+    });
+
+    // Mở lại trang thì vẫn thấy đơn vừa tạo để chuyển khoản.
+    let cu = null;
+    try { cu = JSON.parse(localStorage.getItem(ORDER_KEY)); } catch { /* như trên */ }
+    if (cu && cu.order_code) hienDon(cu); else tinhGia();
+  </script>
+</body>
+</html>
